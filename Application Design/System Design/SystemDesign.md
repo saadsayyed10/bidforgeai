@@ -42,7 +42,7 @@
 4. Unlike Business Logic Server, this server operates over HTTP model for it’s REST API where each operations with the agents have their own APIs.
 5. An LLM and Embedding model are used with Phidata to develop agents and handle vector database operations.
 
-# Databases & Buckets
+# Databases and Buckets
 
 ![Databases & Buckets](assets/DatabaseBuckets.jpg)
 
