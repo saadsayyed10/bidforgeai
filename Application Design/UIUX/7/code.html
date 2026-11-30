@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary": "#2f3033", "on-primary-fixed": "#1a1c1c", "primary-container": "#e2e2e2", "on-primary-fixed-variant": "#454747", "tertiary-fixed-dim": "#c6c5cf", "on-primary-container": "#636565", "secondary-container": "#4a4b4e", "surface-container-highest": "#353534", "on-secondary-fixed": "#1a1c1e", "tertiary-fixed": "#e3e1ec", "error": "#ffb4ab", "outline": "#8e9192", "tertiary-container": "#e3e1ec", "surface-container": "#201f1f", "secondary-fixed-dim": "#c6c6c9", "inverse-primary": "#5d5f5f", "on-primary": "#2f3131", "tertiary": "#ffffff", "surface-tint": "#c6c6c7", "error-container": "#93000a", "inverse-surface": "#e5e2e1", "on-surface-variant": "#c4c7c8", "primary": "#ffffff", "primary-fixed-dim": "#c6c6c7", "surface-container-low": "#1c1b1b", "surface-dim": "#131313", "surface-container-high": "#2a2a2a", "on-error-container": "#ffdad6", "on-surface": "#e5e2e1", "secondary": "#c6c6c9", "on-error": "#690005", "outline-variant": "#444748", "surface-variant": "#353534", "secondary-fixed": "#e2e2e5", "on-tertiary-container": "#63646c", "on-secondary-fixed-variant": "#454749", "surface": "#131313", "on-tertiary": "#2f3038", "inverse-on-surface": "#313030", "surface-bright": "#3a3939", "on-background": "#e5e2e1", "on-secondary-container": "#bbbbbe", "surface-container-lowest": "#0e0e0e", "primary-fixed": "#e2e2e2", "on-tertiary-fixed": "#1a1b22", "on-tertiary-fixed-variant": "#46464e", "background": "#131313" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter": "0.75rem", "space-md": "0.75rem", "space-xs": "0.25rem", "space-lg": "1rem", "space-sm": "0.5rem", "margin": "1rem", "space-xl": "1.5rem" }, "fontFamily": { "label-mono-lg": ["JetBrains Mono"], "display": ["Geist"], "headline-lg": ["Geist"], "headline-sm": ["Geist"], "body-sm": ["Geist"], "data-metric": ["JetBrains Mono"], "label-mono-sm": ["JetBrains Mono"], "body-lg": ["Geist"] }, "fontSize": { "label-mono-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }], "display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.03em", "fontWeight": "600" }], "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }], "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }], "data-metric": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-mono-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }], "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#131313;color:#e5e2e1;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface font-body-lg text-body-lg text-on-surface flex flex-col min-h-screen antialiased"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.6)]"><div class="h-14 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Navigate back" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-on-surface hover:text-primary transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><div class="flex flex-col"><h1 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight truncate max-w-[200px]">Ai Procurement Copilot</h1><span class="font-label-mono-sm text-label-mono-sm uppercase text-on-surface-variant text-[9px]">SECURE COMM PROTOCOL · L4</span></div></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-14 pb-safe bg-surface px-margin"><div class="flex flex-col w-full pb-24">
+<!-- Sovereign Breadcrumb & Classification Bar -->
+<div class="flex items-center justify-between py-space-sm bg-surface-container-lowest px-gutter mb-space-sm">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">folder_open</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase tracking-wider truncate">
+        TNDR-MUN-2024-0988 // STAGE 3: FINALIZING
+      </span>
+</div>
+<span class="inline-flex items-center px-space-xs py-[2px] bg-primary text-on-primary font-label-mono-sm text-label-mono-sm font-semibold uppercase tracking-wider rounded-DEFAULT shrink-0">
+      FINALIZING STAGE (AI EVALUATION)
+    </span>
+</div>
+<!-- Tender Context Card -->
+<div class="flex flex-col bg-surface-container-low p-space-md mb-space-md">
+<div class="flex items-start justify-between gap-space-sm mb-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug">
+        Smart Grid Infrastructure Substation 4B Modernization
+      </h2>
+</div>
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs mt-space-xs bg-surface-container-lowest p-space-sm">
+<div class="flex flex-col">
+<span class="font-label-mono-sm text-label-mono-sm uppercase text-on-surface-variant">Authorized Baseline</span>
+<span class="font-data-metric text-data-metric text-on-surface">€2,450,000</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-mono-sm text-label-mono-sm uppercase text-on-surface-variant">Jurisdiction Dept</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface truncate">Critical Infrastructure</span>
+</div>
+</div>
+</div>
+<!-- Section 1: AI Alignment Report Header -->
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">verified_user</span>
+<h3 class="font-label-mono-lg text-label-mono-lg uppercase text-primary tracking-wider font-semibold">
+        AI Alignment Report · Top 3 Candidates
+      </h3>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">RAG-SYNTHESIZED</span>
+</div>
+<!-- Shortlisted Candidates Stack -->
+<div class="flex flex-col gap-space-sm mb-space-lg">
+<!-- Candidate 1: Lead Candidate (HydraTech) -->
+<div class="flex flex-col bg-surface-container p-space-md relative overflow-hidden">
+<div class="absolute top-0 right-0 left-0 h-[2px] bg-primary"></div>
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs mb-[2px]">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface truncate">
+              HydraTech Solutions GmbH
+            </span>
+<span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div class="flex items-center gap-space-sm font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span>CAGE: DE-CAGE-98211</span>
+<span>•</span>
+<span class="text-primary font-semibold">LEAD CANDIDATE</span>
+</div>
+</div>
+<!-- AI Confidence Indicator: 94% (4 of 4 ticks active) -->
+<div class="flex flex-col items-end shrink-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-data-metric text-data-metric font-semibold text-primary">94%</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">MATCH</span>
+</div>
+<div class="flex items-center gap-[2px] mt-1">
+<span class="w-[6px] h-[3px] bg-primary"></span>
+<span class="w-[6px] h-[3px] bg-primary"></span>
+<span class="w-[6px] h-[3px] bg-primary"></span>
+<span class="w-[6px] h-[3px] bg-primary"></span>
+</div>
+</div>
+</div>
+<!-- Financial Metric Bar -->
+<div class="flex items-baseline justify-between bg-surface-container-lowest p-space-sm mb-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm uppercase text-on-surface-variant">Fixed Quoted Price</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-data-metric text-data-metric text-primary">€2,450,000</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">(Target On-Par)</span>
+</div>
+</div>
+<!-- Verified Specs List -->
+<div class="flex flex-col gap-space-xs mb-space-md">
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-[2px]">check_circle</span>
+<span class="font-body-sm text-body-sm">
+            Mandatory SF6-free switchgear spec: <strong class="text-primary">100% compliant</strong> (Annex 4.2)
+          </span>
+</div>
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-[2px]">check_circle</span>
+<span class="font-body-sm text-body-sm">
+            Delivery window: <strong class="text-primary">45 days</strong> (5 days ahead of mandate)
+          </span>
+</div>
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-[2px]">check_circle</span>
+<span class="font-body-sm text-body-sm">
+            Redundant RTU telemetry module with IEC 61850 protocol verified
+          </span>
+</div>
+</div>
+<!-- Card CTA -->
+<button class="w-full h-10 bg-primary text-on-primary font-headline-sm text-[13px] font-semibold flex items-center justify-center gap-space-xs active:bg-surface-tint transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+        Finalize &amp; Award Bid (€2.45M)
+      </button>
+</div>
+<!-- Candidate 2: Apex Dynamics AG -->
+<div class="flex flex-col bg-surface-container-low p-space-md">
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface truncate">
+            Apex Dynamics AG
+          </span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+            CAGE: CH-CAGE-44109
+          </span>
+</div>
+<!-- AI Confidence Indicator: 81% (3 of 4 ticks active) -->
+<div class="flex flex-col items-end shrink-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-data-metric text-data-metric font-semibold text-on-surface">81%</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">MATCH</span>
+</div>
+<div class="flex items-center gap-[2px] mt-1">
+<span class="w-[6px] h-[3px] bg-primary"></span>
+<span class="w-[6px] h-[3px] bg-primary"></span>
+<span class="w-[6px] h-[3px] bg-primary"></span>
+<span class="w-[6px] h-[3px] bg-surface-container-highest"></span>
+</div>
+</div>
+</div>
+<!-- Financial Metric Bar -->
+<div class="flex items-baseline justify-between bg-surface-container-lowest p-space-sm mb-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm uppercase text-on-surface-variant">Fixed Quoted Price</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-data-metric text-data-metric text-on-surface">€2,580,000</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">(+5.3% Over)</span>
+</div>
+</div>
+<!-- Specs breakdown -->
+<div class="flex flex-col gap-space-xs mb-space-md">
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-[2px]">check_circle</span>
+<span class="font-body-sm text-body-sm">
+            SCADA telemetry integration: 5-year maintenance SLA included
+          </span>
+</div>
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0 mt-[2px]">warning</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            Pricing threshold: Exceeds target baseline by €130,000
+          </span>
+</div>
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-[2px]">check_circle</span>
+<span class="font-body-sm text-body-sm">
+            Full DIN ISO 9001 compliance verified
+          </span>
+</div>
+</div>
+<button class="w-full h-10 bg-surface-container-highest text-on-surface font-headline-sm text-[13px] font-medium flex items-center justify-center gap-space-xs active:bg-surface-bright transition-colors" type="button">
+        Finalize &amp; Award Bid (€2.58M)
+      </button>
+</div>
+<!-- Candidate 3: Bauer Infra Systems -->
+<div class="flex flex-col bg-surface-container-low p-space-md">
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface truncate">
+            Bauer Infra Systems
+          </span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+            CAGE: AT-CAGE-11094
+          </span>
+</div>
+<!-- AI Confidence Indicator: 76% (3 of 4 ticks active) -->
+<div class="flex flex-col items-end shrink-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-data-metric text-data-metric font-semibold text-on-surface">76%</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">MATCH</span>
+</div>
+<div class="flex items-center gap-[2px] mt-1">
+<span class="w-[6px] h-[3px] bg-primary"></span>
+<span class="w-[6px] h-[3px] bg-primary"></span>
+<span class="w-[6px] h-[3px] bg-primary"></span>
+<span class="w-[6px] h-[3px] bg-surface-container-highest"></span>
+</div>
+</div>
+</div>
+<!-- Financial Metric Bar -->
+<div class="flex items-baseline justify-between bg-surface-container-lowest p-space-sm mb-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm uppercase text-on-surface-variant">Fixed Quoted Price</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-data-metric text-data-metric text-on-surface">€2,390,000</span>
+<span class="font-label-mono-sm text-label-mono-sm text-primary font-semibold">(Lowest Quote)</span>
+</div>
+</div>
+<!-- Specs breakdown -->
+<div class="flex flex-col gap-space-xs mb-space-md">
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-[2px]">check_circle</span>
+<span class="font-body-sm text-body-sm">
+            Lowest baseline capex (€60,000 reserve delta)
+          </span>
+</div>
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0 mt-[2px]">warning</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            Delivery lead time 68 days (borderline acceptable)
+          </span>
+</div>
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0 mt-[2px]">warning</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            Requires external municipal subcontractor for SCADA testing
+          </span>
+</div>
+</div>
+<button class="w-full h-10 bg-surface-container-highest text-on-surface font-headline-sm text-[13px] font-medium flex items-center justify-center gap-space-xs active:bg-surface-bright transition-colors" type="button">
+        Finalize &amp; Award Bid (€2.39M)
+      </button>
+</div>
+</div>
+<!-- Section 2: AI Decision Assistant (Interactive RAG Chat Panel) -->
+<div class="flex flex-col bg-surface-container-lowest p-space-md mb-space-md">
+<!-- Header of AI Panel -->
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">smart_toy</span>
+<div class="flex flex-col">
+<span class="font-label-mono-lg text-label-mono-lg text-on-surface uppercase font-semibold">
+            2nd &amp; 3rd AI Agent // Procurement Advisor
+          </span>
+<div class="flex items-center gap-[6px]">
+<span class="w-[6px] h-[6px] rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-mono-sm text-label-mono-sm uppercase text-on-surface-variant tracking-wider">
+              ONLINE • VECTOR RAG ACTIVE
+            </span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">terminal</span>
+</div>
+<!-- Message Thread Stream -->
+<div class="flex flex-col gap-space-sm mb-space-md" id="chat-thread">
+<!-- Officer Message 1 -->
+<div class="flex flex-col self-end max-w-[88%] bg-surface-container-high p-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase mb-[2px]">
+          Procurement Officer · Clearance L4
+        </span>
+<p class="font-body-sm text-body-sm text-on-surface">
+          Agent 3, compare HydraTech and Apex Dynamics regarding long-term maintenance and SCADA integration risks.
+        </p>
+</div>
+<!-- AI Agent Response 1 -->
+<div class="flex flex-col self-start max-w-[95%] bg-surface-container p-space-sm">
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="material-symbols-outlined text-[14px] text-primary">bolt</span>
+<span class="font-label-mono-sm text-label-mono-sm text-primary uppercase font-semibold">
+            AI Agent 3 // Synthesis Report
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mb-space-xs">
+          Based on Section 4.2 of HydraTech's dossier and Annex B of Apex Dynamics:
+        </p>
+<div class="flex flex-col gap-space-xs pl-space-xs mb-space-xs">
+<div class="font-body-sm text-body-sm text-on-surface">
+<span class="text-primary font-semibold">1. HydraTech:</span> Turnkey IEC 61850 native protocol with zero third-party licensing fees and 2h emergency dispatch in Munich.
+          </div>
+<div class="font-body-sm text-body-sm text-on-surface">
+<span class="text-on-surface font-semibold">2. Apex Dynamics:</span> Charges €130k premium but offers a 5-year turnkey SLA.
+          </div>
+</div>
+<div class="bg-surface-container-lowest p-space-xs">
+<p class="font-label-mono-sm text-label-mono-sm text-primary leading-relaxed">
+            RECOMMENDATION: HydraTech offers superior ROI (94% confidence) with lower operational risk for Munich Central.
+          </p>
+</div>
+</div>
+<!-- Officer Message 2 -->
+<div class="flex flex-col self-end max-w-[88%] bg-surface-container-high p-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase mb-[2px]">
+          Procurement Officer · Clearance L4
+        </span>
+<p class="font-body-sm text-body-sm text-on-surface">
+          Are there any compliance red flags in HydraTech's subcontractor disclosure?
+        </p>
+</div>
+<!-- AI Agent Response 2 -->
+<div class="flex flex-col self-start max-w-[95%] bg-surface-container p-space-sm">
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="material-symbols-outlined text-[14px] text-primary">verified</span>
+<span class="font-label-mono-sm text-label-mono-sm text-primary uppercase font-semibold">
+            Compliance Validation Complete
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+          Zero red flags detected. 100% in-house certified technicians. CAGE clearance verified under Fed-Std 810.
+        </p>
+</div>
+</div>
+<!-- Query Input Bar -->
+<div class="flex items-center gap-space-xs bg-surface-container-lowest p-space-xs">
+<input class="flex-1 bg-transparent px-space-xs py-space-xs font-label-mono-sm text-[12px] text-on-surface placeholder:text-on-surface-variant focus:outline-none" id="prompt-input" placeholder="Ask Agent 3 about tender specs, contractor risks, or clauses..." type="text"/>
+<button aria-label="Send Query" class="w-8 h-8 bg-primary text-on-primary flex items-center justify-center shrink-0 active:bg-surface-tint transition-colors" id="send-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+</div>
+</div>
+<!-- Sticky Bottom Sovereign Authorization Bar -->
+<div class="fixed bottom-0 left-0 right-0 p-space-sm bg-surface-dim/95 backdrop-blur-md flex flex-col gap-space-xs z-40">
+<div class="max-w-[480px] mx-auto w-full flex items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">EVALUATION WINNER</span>
+<span class="font-headline-sm text-[14px] font-semibold text-primary truncate">HydraTech Solutions (€2.45M)</span>
+</div>
+<button class="h-11 px-space-lg bg-primary text-on-primary font-headline-sm text-[13px] font-semibold flex items-center gap-space-xs active:bg-surface-tint transition-colors shrink-0 shadow-md" type="button">
+<span class="material-symbols-outlined text-[18px]">shield</span>
+        Finalize Winning Bid
+      </button>
+</div>
+</div>
+<script>
+    (function() {
+      const sendBtn = document.getElementById('send-btn');
+      const promptInput = document.getElementById('prompt-input');
+      const chatThread = document.getElementById('chat-thread');
+
+      if (!sendBtn || !promptInput || !chatThread) return;
+
+      const appendMessage = () => {
+        const text = promptInput.value.trim();
+        if (!text) return;
+
+        // User bubble
+        const userDiv = document.createElement('div');
+        userDiv.className = 'flex flex-col self-end max-w-[88%] bg-surface-container-high p-space-sm';
+        userDiv.innerHTML = `
+          <span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase mb-[2px]">
+            Procurement Officer · Clearance L4
+          </span>
+          <p class="font-body-sm text-body-sm text-on-surface">${text.replace(/</g, '&lt;')}</p>
+        `;
+        chatThread.appendChild(userDiv);
+        promptInput.value = '';
+
+        // Simulated AI immediate acknowledgment
+        setTimeout(() => {
+          const aiDiv = document.createElement('div');
+          aiDiv.className = 'flex flex-col self-start max-w-[95%] bg-surface-container p-space-sm';
+          aiDiv.innerHTML = `
+            <div class="flex items-center gap-space-xs mb-space-xs">
+              <span class="material-symbols-outlined text-[14px] text-primary">smart_toy</span>
+              <span class="font-label-mono-sm text-label-mono-sm text-primary uppercase font-semibold">
+                AI Agent 3 // Query Processed
+              </span>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface">
+              Analysis verified against municipal grid directive MUN-GRID-4B. HydraTech complies with all primary telemetry safety parameters.
+            </p>
+          `;
+          chatThread.appendChild(aiDiv);
+          window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }, 600);
+      };
+
+      sendBtn.addEventListener('click', appendMessage);
+      promptInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') appendMessage();
+      });
+    })();
+  </script>
+</div></main></body></html>

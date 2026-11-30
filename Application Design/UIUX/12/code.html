@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"error":"#ffb4ab","surface-tint":"#c6c6c7","tertiary":"#ffffff","on-tertiary":"#2f3038","secondary":"#c6c6c9","surface-container-low":"#1c1b1b","inverse-primary":"#5d5f5f","primary-fixed":"#e2e2e2","on-surface-variant":"#c4c7c8","background":"#131313","tertiary-fixed":"#e3e1ec","error-container":"#93000a","on-primary":"#2f3131","surface-container-high":"#2a2a2a","on-surface":"#e5e2e1","on-secondary-fixed":"#1a1c1e","on-secondary-container":"#bbbbbe","on-tertiary-fixed":"#1a1b22","surface":"#131313","surface-container":"#201f1f","on-tertiary-container":"#63646c","primary-container":"#e2e2e2","tertiary-container":"#e3e1ec","on-primary-container":"#636565","on-background":"#e5e2e1","on-primary-fixed-variant":"#454747","outline-variant":"#444748","on-secondary":"#2f3033","on-error-container":"#ffdad6","surface-bright":"#3a3939","tertiary-fixed-dim":"#c6c5cf","surface-container-highest":"#353534","surface-dim":"#131313","on-primary-fixed":"#1a1c1c","on-error":"#690005","surface-variant":"#353534","on-secondary-fixed-variant":"#454749","inverse-on-surface":"#313030","secondary-fixed-dim":"#c6c6c9","secondary-container":"#4a4b4e","outline":"#8e9192","surface-container-lowest":"#0e0e0e","primary":"#ffffff","inverse-surface":"#e5e2e1","on-tertiary-fixed-variant":"#46464e","secondary-fixed":"#e2e2e5","primary-fixed-dim":"#c6c6c7"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-lg":"1rem","space-xs":"0.25rem","space-md":"0.75rem","space-xl":"1.5rem","gutter":"0.75rem","margin":"1rem","space-sm":"0.5rem"},"fontFamily":{"data-metric":["JetBrains Mono"],"label-mono-sm":["JetBrains Mono"],"label-mono-lg":["JetBrains Mono"],"display":["Geist"],"headline-lg":["Geist"],"body-sm":["Geist"],"body-lg":["Geist"],"headline-sm":["Geist"]},"fontSize":{"data-metric":["20px",{"lineHeight":"24px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-mono-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.06em","fontWeight":"500"}],"label-mono-lg":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"500"}],"display":["32px",{"lineHeight":"38px","letterSpacing":"-0.03em","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"30px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"body-lg":["15px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-sm flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">shield_lock</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-tight">GOVPROCURE AI</span><span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">CAGE: 8B9K2 • VERIFIED CONTRACTOR</span></div></div><button aria-label="Contractor Profile" class="w-11 h-11 flex items-center justify-end"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></button></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-24 bg-surface flex-1"><div class="flex flex-col w-full gap-space-lg pb-space-xl">
+<!-- Top Header -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs min-w-0">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Past Projects Portfolio</h1>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-mono-sm text-label-mono-sm uppercase">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span id="completed-count-badge">19 COMPLETED</span>
+</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">CHRONOLOGICAL RECORD</span>
+</div>
+</div>
+</div>
+<button class="w-full h-11 rounded-lg bg-primary text-on-primary font-body-sm text-body-sm font-semibold flex items-center justify-center gap-space-xs active:bg-primary-fixed transition-colors" id="scroll-to-form-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Past Project</span>
+</button>
+</div>
+<!-- Chronological List of Completed Project Cards -->
+<div class="flex flex-col gap-space-md" id="projects-list">
+<!-- Project Card 1 -->
+<article class="project-card bg-surface-container rounded-xl p-space-md flex flex-col gap-space-md shadow-md transition-opacity duration-200" data-duration="6 Months" data-location="Munich North" data-title="Substation 12A High-Voltage Switchgear">
+<div class="flex gap-space-md items-start">
+<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-container-lowest shrink-0">
+<img class="w-full h-full object-cover" data-alt="Architectural monochrome photograph of a modern high-voltage electrical substation in Munich North, featuring geometric steel switchgear bays, crisp concrete foundations, and overcast diffused daylight. High-contrast black and white industrial documentary style with sharp metallic reflections and deep charcoal shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUGQSMOEWMNxCvVe6N8sJBW13mtYkLzBTjFVO6jXWI-tmslAaJ_zUMiISERXThThLt2nKxjEKfGMDvo43vnxA5tWJlbz68PnNdzqkNLFoMU3BwnGvisjEF8hr-Nsr_u8VCSnP0t2rZDpyAuOalCUEVuWVJOcbTK6LNNHRdNUzDoAcvLib9h1tuhavi2ALBBWjVgfAFDcMnn1ioFUmHOECfiwZ3IjDkW-M9hrV3ITJ9"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0 gap-space-xs">
+<div class="flex items-start justify-between gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Substation 12A High-Voltage Switchgear</h2>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Edit project" class="edit-project-btn w-8 h-8 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-bright flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+<button aria-label="Delete project" class="delete-project-btn w-8 h-8 rounded-lg bg-surface-container-high text-error hover:bg-error-container hover:text-on-error-container flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-1">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-mono-sm text-label-mono-sm uppercase">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span>Munich North</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-mono-sm text-label-mono-sm uppercase">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>6 Months</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Attached PDF Tags -->
+<div class="flex flex-wrap gap-space-sm pt-space-xs">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface font-label-mono-sm text-label-mono-sm">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">picture_as_pdf</span>
+<span>Tender_Spec_12A.pdf</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface font-label-mono-sm text-label-mono-sm">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">picture_as_pdf</span>
+<span>Winning_Bid_12A.pdf</span>
+</span>
+</div>
+</article>
+<!-- Project Card 2 -->
+<article class="project-card bg-surface-container rounded-xl p-space-md flex flex-col gap-space-md shadow-md transition-opacity duration-200" data-duration="4 Months" data-location="Munich East" data-title="Isar Basin SCADA Telemetry Upgrade">
+<div class="flex gap-space-md items-start">
+<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-container-lowest shrink-0">
+<img class="w-full h-full object-cover" data-alt="Minimalist monochrome photograph of an industrial SCADA telemetry control room and fiber-optic server rack near the Isar Basin in Munich East. Clean brushed aluminum panels, subtle status LEDs, and dramatic overhead studio lighting in a stark black-and-white technical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-iKwrWIxwOJOCNQNJoig8cDNujUArYo28uExZsOyuBW0Qt5V0VQ_77MnyeJN41O5RbmAeUKvj3uO08XFMYkYU7Ll9zzVYlw_loocPOF34O_4CABH1RoWdl504HL8uOkTtjD8NIap1Z11w3JzR6sWTM7uzwuFSFm5griZshOBAtUP9tD6mFSR84vcNkmP-JNgVtQiH8nPcjakO1-IN1cUwRiuPrbdRpPBCyfLf6n04"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0 gap-space-xs">
+<div class="flex items-start justify-between gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Isar Basin SCADA Telemetry Upgrade</h2>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Edit project" class="edit-project-btn w-8 h-8 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-bright flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+<button aria-label="Delete project" class="delete-project-btn w-8 h-8 rounded-lg bg-surface-container-high text-error hover:bg-error-container hover:text-on-error-container flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-1">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-mono-sm text-label-mono-sm uppercase">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span>Munich East</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-mono-sm text-label-mono-sm uppercase">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>4 Months</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Attached PDF Tags -->
+<div class="flex flex-wrap gap-space-sm pt-space-xs">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface font-label-mono-sm text-label-mono-sm">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">picture_as_pdf</span>
+<span>Tender_Isar_09.pdf</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface font-label-mono-sm text-label-mono-sm">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">picture_as_pdf</span>
+<span>Winning_Bid_Isar.pdf</span>
+</span>
+</div>
+</article>
+</div>
+<!-- Bottom / Expanded Form Section -->
+<section class="bg-surface-container-low rounded-xl p-space-lg flex flex-col gap-space-md shadow-md" id="add-project-section">
+<div class="flex items-center justify-between">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">PORTFOLIO ENTRY</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Add Past Project</h2>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">post_add</span>
+</div>
+<form class="flex flex-col gap-space-md" id="add-project-form">
+<!-- Project Title -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase" for="project-title">Project Title</label>
+<input class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-high transition-colors" id="project-title" placeholder="e.g., Bavaria Grid Transformer Retrofit" required="" type="text"/>
+</div>
+<!-- Location & Duration Row -->
+<div class="grid grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase" for="project-location">Location</label>
+<input class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-high transition-colors" id="project-location" placeholder="e.g., Munich South" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase" for="project-duration">Duration</label>
+<input class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-high transition-colors" id="project-duration" placeholder="e.g., 6 Months" required="" type="text"/>
+</div>
+</div>
+<!-- Description Textarea -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase" for="project-description">Description</label>
+<textarea class="w-full p-space-md rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-high transition-colors resize-none" id="project-description" placeholder="Summarize technical scope, compliance standards met, and operational outcomes..." rows="3"></textarea>
+</div>
+<!-- Photo Gallery Upload Dropzone -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">Project Media</span>
+<button class="w-full py-space-lg px-space-md rounded-lg bg-surface-container-lowest hover:bg-surface-container-high text-on-surface flex flex-col items-center justify-center gap-space-xs transition-colors" data-upload-btn="photos" type="button">
+<span class="material-symbols-outlined text-[24px] text-primary">add_a_photo</span>
+<span class="font-body-sm text-body-sm font-medium">+ Upload Project Photos</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">JPG, PNG UP TO 25MB</span>
+</button>
+</div>
+<!-- PDF Uploads -->
+<div class="grid grid-cols-1 gap-space-sm">
+<button class="w-full h-12 px-space-md rounded-lg bg-surface-container-lowest hover:bg-surface-container-high text-on-surface flex items-center justify-between transition-colors" data-upload-btn="tender" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">upload_file</span>
+<span class="font-body-sm text-body-sm truncate">Upload Original Tender PDF</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase shrink-0">PDF</span>
+</button>
+<button class="w-full h-12 px-space-md rounded-lg bg-surface-container-lowest hover:bg-surface-container-high text-on-surface flex items-center justify-between transition-colors" data-upload-btn="bid" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">upload_file</span>
+<span class="font-body-sm text-body-sm truncate">Upload Winning Bidding PDF</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase shrink-0">PDF</span>
+</button>
+</div>
+<!-- Save Project Button -->
+<button class="w-full h-12 mt-space-xs rounded-lg bg-primary text-on-primary font-body-sm text-body-sm font-semibold flex items-center justify-center gap-space-xs active:bg-primary-fixed transition-colors" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save Project to Portfolio</span>
+</button>
+</form>
+<!-- Inline Confirmation Banner -->
+<div class="hidden rounded-lg bg-surface-container-high px-space-md py-space-sm text-on-surface font-label-mono-sm text-label-mono-sm uppercase flex items-center justify-between" id="form-feedback">
+<span id="form-feedback-text">PROJECT SAVED TO PORTFOLIO</span>
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+</div>
+</section>
+</div>
+<script>
+  (function () {
+    const scrollBtn = document.getElementById('scroll-to-form-btn');
+    const formSection = document.getElementById('add-project-section');
+    const titleInput = document.getElementById('project-title');
+    const locationInput = document.getElementById('project-location');
+    const durationInput = document.getElementById('project-duration');
+    const descInput = document.getElementById('project-description');
+    const form = document.getElementById('add-project-form');
+    const projectsList = document.getElementById('projects-list');
+    const countBadge = document.getElementById('completed-count-badge');
+    const feedback = document.getElementById('form-feedback');
+    const feedbackText = document.getElementById('form-feedback-text');
+
+    let completedCount = 19;
+
+    function updateBadge() {
+      countBadge.textContent = `${completedCount} COMPLETED`;
+    }
+
+    scrollBtn.addEventListener('click', () => {
+      formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => titleInput.focus(), 350);
+    });
+
+    document.querySelectorAll('[data-upload-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const type = btn.getAttribute('data-upload-btn');
+        btn.classList.add('bg-surface-container-high');
+        if (type === 'photos') {
+          btn.querySelector('span:nth-child(2)').textContent = '3 Photos Staged (Ready)';
+        } else if (type === 'tender') {
+          btn.querySelector('span.truncate').textContent = 'Tender_Document_Attached.pdf';
+        } else if (type === 'bid') {
+          btn.querySelector('span.truncate').textContent = 'Winning_Bid_Attached.pdf';
+        }
+      });
+    });
+
+    projectsList.addEventListener('click', (e) => {
+      const deleteBtn = e.target.closest('.delete-project-btn');
+      if (deleteBtn) {
+        const card = deleteBtn.closest('.project-card');
+        card.style.opacity = '0';
+        setTimeout(() => {
+          card.remove();
+          completedCount = Math.max(0, completedCount - 1);
+          updateBadge();
+        }, 200);
+        return;
+      }
+
+      const editBtn = e.target.closest('.edit-project-btn');
+      if (editBtn) {
+        const card = editBtn.closest('.project-card');
+        titleInput.value = card.getAttribute('data-title') || '';
+        locationInput.value = card.getAttribute('data-location') || '';
+        durationInput.value = card.getAttribute('data-duration') || '';
+        formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => titleInput.focus(), 350);
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = titleInput.value.trim();
+      const location = locationInput.value.trim();
+      const duration = durationInput.value.trim();
+      if (!title || !location || !duration) return;
+
+      const card = document.createElement('article');
+      card.className = 'project-card bg-surface-container rounded-xl p-space-md flex flex-col gap-space-md shadow-md transition-opacity duration-200';
+      card.setAttribute('data-title', title);
+      card.setAttribute('data-location', location);
+      card.setAttribute('data-duration', duration);
+
+      card.innerHTML = `
+        <div class="flex gap-space-md items-start">
+          <div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-container-lowest shrink-0 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px] text-on-surface-variant">apartment</span>
+          </div>
+          <div class="flex flex-col flex-1 min-w-0 gap-space-xs">
+            <div class="flex items-start justify-between gap-space-xs">
+              <h2 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">${title}</h2>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" class="edit-project-btn w-8 h-8 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-bright flex items-center justify-center transition-colors" aria-label="Edit project">
+                  <span class="material-symbols-outlined text-[16px]">edit</span>
+                </button>
+                <button type="button" class="delete-project-btn w-8 h-8 rounded-lg bg-surface-container-high text-error hover:bg-error-container hover:text-on-error-container flex items-center justify-center transition-colors" aria-label="Delete project">
+                  <span class="material-symbols-outlined text-[16px]">delete</span>
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-space-md gap-y-1">
+              <div class="flex items-center gap-1 text-on-surface-variant font-label-mono-sm text-label-mono-sm uppercase">
+                <span class="material-symbols-outlined text-[14px]">location_on</span>
+                <span>${location}</span>
+              </div>
+              <div class="flex items-center gap-1 text-on-surface-variant font-label-mono-sm text-label-mono-sm uppercase">
+                <span class="material-symbols-outlined text-[14px]">schedule</span>
+                <span>${duration}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-space-sm pt-space-xs">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface font-label-mono-sm text-label-mono-sm">
+            <span class="material-symbols-outlined text-[14px] text-on-surface-variant">picture_as_pdf</span>
+            <span>Tender_Spec_New.pdf</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface font-label-mono-sm text-label-mono-sm">
+            <span class="material-symbols-outlined text-[14px] text-on-surface-variant">picture_as_pdf</span>
+            <span>Winning_Bid_New.pdf</span>
+          </span>
+        </div>
+      `;
+
+      projectsList.prepend(card);
+      completedCount += 1;
+      updateBadge();
+
+      form.reset();
+      feedbackText.textContent = 'PROJECT SAVED TO PORTFOLIO';
+      feedback.classList.remove('hidden');
+      setTimeout(() => feedback.classList.add('hidden'), 3000);
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-margin"><a class="flex flex-col items-center justify-center gap-space-xs min-w-[64px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="feed" href="#"><span class="material-symbols-outlined text-[22px]">assignment</span><span class="font-label-mono-sm text-label-mono-sm uppercase">Feed</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-space-xs min-w-[64px] min-h-[44px] transition-colors text-primary font-bold" data-path="portfolio" href="#"><span class="material-symbols-outlined text-[22px]">folder_managed</span><span class="font-label-mono-sm text-label-mono-sm uppercase">Portfolio</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[64px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="messages" href="#"><span class="material-symbols-outlined text-[22px]">mail</span><span class="font-label-mono-sm text-label-mono-sm uppercase">Messages</span></a></div></nav></body></html>
