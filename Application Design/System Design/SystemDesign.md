@@ -28,3 +28,26 @@
 4. The application uses **Socket.IO** to implement event-driven, bidirectional communication. It enables real-time message exchange, connection management, room-based communication and event handling between users.
 5. **RabbitMQ** acts as the message broker, facilitating asynchronous message processing. Incoming chat messages are published to a queue and consumed by background workers, which handle database persistence and other message-related operations without blocking the real-time communication layer.
 6. The Business Logic Server uses **Prisma ORM** to interact with the relational database. Prisma provides type-safe database queries, schema management, migrations and simplified handling of complex relational structures.
+
+# Multi Agent Server
+
+![Multi Agent Server](assets/MultiAgent.jpg)
+
+1. The Multi Agent Server follows a Monolithic Architecture as well built with FastAPI in Python.
+2. There are 3 types of AI Agent and a Tool.
+   1. AI Agent to Triage
+   2. AI Agent to Evaluate
+   3. AI Agent to Chat with Memory (RAG)
+3. This server also communicates with the Client and the Business Logic Server to store unique data for each user in the vector database.
+4. Unlike Business Logic Server, this server operates over HTTP model for it’s REST API where each operations with the agents have their own APIs.
+5. An LLM and Embedding model are used with Phidata to develop agents and handle vector database operations.
+
+# Databases & Buckets
+
+![Databases & Buckets](assets/DatabaseBuckets.jpg)
+
+1. This applications involves **heavy relational schemas** so **PostgreSQL** as the **main database** which communicates with **Business Logic Server**.
+2. **Prisma** is suitable to handle all types of queries efficiently so instead of writing queries manually an **ORM** is introduced to write efficient codes with seamless database operations as results.
+3. For **vector database**, same **PostgreSQL** main database is used with the extension of **pgVector**, which enables seamless vector data storing in the same database so it becomes easy to manage the data and communicate with the **Multi Agent Server**.
+4. All sorts of documents and media data **(BLOB)** aren’t stored in the database instead they are efficiently managed and stored in buckets in a storage where space is enough and egress is feasible.
+5. **Supabase** provides both **PostgreSQL** database as well **BLOB Storage** to store the **buckets**.
