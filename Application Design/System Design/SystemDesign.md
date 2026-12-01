@@ -51,3 +51,36 @@
 3. For **vector database**, same **PostgreSQL** main database is used with the extension of **pgVector**, which enables seamless vector data storing in the same database so it becomes easy to manage the data and communicate with the **Multi Agent Server**.
 4. All sorts of documents and media data **(BLOB)** aren’t stored in the database instead they are efficiently managed and stored in buckets in a storage where space is enough and egress is feasible.
 5. **Supabase** provides both **PostgreSQL** database as well **BLOB Storage** to store the **buckets**.
+
+# Caching
+
+![Caching](assets/Caching.jpg)
+
+1. This application involves **heavy reading**.
+2. Fetching from the **database** for **every request** would be **heavy on the resources** and **inefficient** for the user experience as well.
+3. Adding a **caching memory** from **Redis** would be feasible as **read-heavy** features like **home feeds**, **chats** will take less time than **mundane fetching**.
+4. **Assign Cache keys** to the **APIs** where heavy reading takes place and fetch from the cache first (**cache hit**), if it is not stored in the cache memory (**cache miss**) fetch from the database then store it in the **cache memory**.
+5. To make home feed fetching more efficient, add a **cron job** that’ll hit database every time cached data **expires from the memory** as per time. This will result in **less loading** and **fast serve** of data every kind of users.
+
+# Tech Stack
+
+**Languages**: TypeScript, Python.
+
+**Environment**: Node.js.
+
+**Frontend**: React Native, Expo, Nativewind, Axios.<br />
+**State Management**: Zustand.<br />
+**BLOB Storage**: Supabase Buckets.
+
+**Business Logic Server**: Express, Socket.io.<br />
+**Message-Broker**: RabbitMQ.<br />
+**Authentication**: Json Web Token (Plain).<br />
+**Caching**: Redis.
+
+**Multi Agent AI Server**: FastAPI.<br />
+**AI Models**: LLM(**OpenAI gpt-oss-20b)**, Embedding Model(**MongoDB** **voyage-4**).<br />
+**Agents & Tools**: Phidata, DuckDuckGo.
+
+**Database & Vector Database**: PostgreSQL + pgVector.
+
+**Deployment**: EAS, Supabase, Render.
