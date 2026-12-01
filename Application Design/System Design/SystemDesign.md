@@ -75,7 +75,8 @@
 **Business Logic Server**: Express, Socket.io.<br />
 **Message-Broker**: RabbitMQ.<br />
 **Authentication**: Json Web Token (Plain).<br />
-**Caching**: Redis.
+**Caching**: Redis.<br />
+**ORM**: Prisma.
 
 **Multi Agent AI Server**: FastAPI.<br />
 **AI Models**: LLM(**OpenAI gpt-oss-20b)**, Embedding Model(**MongoDB** **voyage-4**).<br />
