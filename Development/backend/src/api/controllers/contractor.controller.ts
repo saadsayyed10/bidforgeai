@@ -1,0 +1,47 @@
+/* src\api\controllers\contractor.controller.ts */
+
+import { Request, Response } from "express";
+import * as contractorServices from "../services/contractor.service";
+
+/*
+Method: POST
+Endpoint: /api/contractor/signup
+Header: None
+Authentication: Not Required
+*/
+export const registerContractorController = async (
+  req: Request,
+  res: Response,
+) => {
+  const {
+    name,
+    email,
+    contact,
+    username,
+    agency,
+    password,
+    profilePictureUrl,
+  } = req.body;
+
+  const data = {
+    name,
+    email,
+    contact,
+    username,
+    agency,
+    password,
+    profilePictureUrl,
+  };
+
+  try {
+    await contractorServices.registerContractorService(data);
+    res.status(201).json({
+      success: true,
+      message:
+        "Your account has been created successfully. Please wait until our Team verify you",
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};

@@ -6,7 +6,9 @@ import { RegisterContractorType } from "../../types/contractor.type";
 
 const contractorORM = prisma.contractor;
 
-export const registerOfficerService = async (data: RegisterContractorType) => {
+export const registerContractorService = async (
+  data: RegisterContractorType,
+) => {
   const existingContractor = await contractorORM.findFirst({
     where: {
       OR: [{ email: data.email }, { username: data.username }],
