@@ -1,0 +1,51 @@
+/* src\api\controllers\officer.controller.ts */
+
+import { Request, Response } from "express";
+import * as officerServices from "../services/officer.service";
+
+/*
+Method: POST
+Endpoint: /api/officer/signup
+Header: None
+Authentication: Not Required
+*/
+export const registerOfficerController = async (
+  req: Request,
+  res: Response,
+) => {
+  const {
+    name,
+    email,
+    contact,
+    username,
+    region,
+    branch,
+    password,
+    profilePictureUrl,
+  } = req.body;
+
+  const data = {
+    name,
+    email,
+    contact,
+    username,
+    region,
+    branch,
+    password,
+    profilePictureUrl,
+  };
+
+  try {
+    await officerServices.registerOfficerService(data);
+    res
+      .status(201)
+      .json({
+        success: true,
+        message:
+          "Your account has been created successfully. Please wait until our Team verify you",
+      });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
