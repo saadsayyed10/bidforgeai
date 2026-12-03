@@ -1,6 +1,6 @@
 /* src\types\officer.type.ts */
 
-export interface registerOfficerType {
+export interface RegisterOfficerType {
   name: string;
   email: string;
   contact: number;
