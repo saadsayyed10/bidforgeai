@@ -7,3 +7,28 @@ datasource db {
   url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
 }
+
+model officer {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  contact      Int      @unique
+  username     String   @unique
+  region       String
+  branch       String
+  password     String
+  verification Boolean  @default(false)
+  createdAt    DateTime
+}
+
+model contractor {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  contact      Int      @unique
+  username     String   @unique
+  agency       Json
+  password     String
+  verification Boolean  @default(false)
+  createdAt    DateTime
+}
