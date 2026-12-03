@@ -9,11 +9,7 @@ const officerORM = prisma.officer;
 export const registerOfficerService = async (data: RegisterOfficerType) => {
   const existingOfficer = await officerORM.findFirst({
     where: {
-      OR: [
-        { email: data.email },
-        { username: data.username },
-        { contact: data.contact },
-      ],
+      OR: [{ email: data.email }, { username: data.username }],
     },
   });
 
