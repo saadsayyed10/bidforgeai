@@ -10,3 +10,9 @@ export interface RegisterOfficerType {
   password: string;
   profilePictureUrl?: string;
 }
+
+export interface LoginOfficerType {
+  email: string;
+  username: string;
+  password: string;
+}
