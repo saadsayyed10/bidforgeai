@@ -13,3 +13,9 @@ export interface RegisterContractorType {
   password: string;
   profilePictureUrl?: string;
 }
+
+export interface LoginContractorType {
+  email: string;
+  username: string;
+  password: string;
+}
