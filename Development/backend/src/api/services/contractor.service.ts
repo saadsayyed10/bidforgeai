@@ -2,7 +2,11 @@
 
 import bcrypt from "bcryptjs";
 import prisma from "../../lib/prisma";
-import { RegisterContractorType } from "../../types/contractor.type";
+import {
+  LoginContractorType,
+  RegisterContractorType,
+} from "../../types/contractor.type";
+import { generateContractorToken } from "../../lib/token";
 
 const contractorORM = prisma.contractor;
 
@@ -33,4 +37,30 @@ export const registerContractorService = async (
       profilePictureUrl: data.profilePictureUrl,
     },
   });
+};
+
+export const loginContractorService = async (data: LoginContractorType) => {
+  const contractor = await contractorORM.findFirst({
+    where: {
+      OR: [{ email: data.email }, { username: data.username }],
+    },
+  });
+
+  if (!contractor)
+    throw new Error(
+      "No account was found with this information. Please create your account",
+    );
+
+  const isValidPassword = await bcrypt.compare(
+    data.password,
+    contractor.password,
+  );
+  if (!isValidPassword)
+    throw new Error(
+      "Entered password is incorrect. If you have forgetten your password, please reset your password",
+    );
+
+  const token = generateContractorToken(contractor.id);
+
+  return token;
 };
