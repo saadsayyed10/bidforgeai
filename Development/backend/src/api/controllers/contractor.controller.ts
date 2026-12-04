@@ -45,3 +45,33 @@ export const registerContractorController = async (
     return res.status(500).json({ success: false, error: error.message });
   }
 };
+
+/*
+Method: POST
+Endpoint: /api/contractor/signin
+Header: None
+Authentication: Not Required
+*/
+export const loginContractorController = async (
+  req: Request,
+  res: Response,
+) => {
+  const { email, username, password } = req.body;
+
+  const data = {
+    email,
+    username,
+    password,
+  };
+
+  try {
+    const token = await contractorServices.loginContractorService(data);
+    res.status(200).json({
+      success: true,
+      token,
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
