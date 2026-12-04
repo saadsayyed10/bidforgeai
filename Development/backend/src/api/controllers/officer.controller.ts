@@ -37,13 +37,38 @@ export const registerOfficerController = async (
 
   try {
     await officerServices.registerOfficerService(data);
-    res
-      .status(201)
-      .json({
-        success: true,
-        message:
-          "Your account has been created successfully. Please wait until our Team verify you",
-      });
+    res.status(201).json({
+      success: true,
+      message:
+        "Your account has been created successfully. Please wait until our Team verify you",
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+/*
+Method: POST
+Endpoint: /api/officer/signin
+Header: None
+Authentication: Not Required
+*/
+export const loginOfficerController = async (req: Request, res: Response) => {
+  const { email, username, password } = req.body;
+
+  const data = {
+    email,
+    username,
+    password,
+  };
+
+  try {
+    const token = await officerServices.loginOfficerService(data);
+    res.status(200).json({
+      success: true,
+      token,
+    });
   } catch (error: any) {
     console.log(error.message);
     return res.status(500).json({ success: false, error: error.message });
