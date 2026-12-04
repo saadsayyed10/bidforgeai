@@ -2,7 +2,11 @@
 
 import bcrypt from "bcryptjs";
 import prisma from "../../lib/prisma";
-import { RegisterOfficerType } from "../../types/officer.type";
+import {
+  LoginOfficerType,
+  RegisterOfficerType,
+} from "../../types/officer.type";
+import { generateOfficerToken } from "../../lib/token";
 
 const officerORM = prisma.officer;
 
@@ -32,4 +36,27 @@ export const registerOfficerService = async (data: RegisterOfficerType) => {
       profilePictureUrl: data.profilePictureUrl,
     },
   });
+};
+
+export const loginOfficerService = async (data: LoginOfficerType) => {
+  const officer = await officerORM.findFirst({
+    where: {
+      OR: [{ email: data.email }, { username: data.username }],
+    },
+  });
+
+  if (!officer)
+    throw new Error(
+      "No account was found with this information. Please create your account",
+    );
+
+  const isValidPassword = await bcrypt.compare(data.password, officer.password);
+  if (!isValidPassword)
+    throw new Error(
+      "Entered password is incorrect. If you have forgetten your password, please reset your password",
+    );
+
+  const token = generateOfficerToken(officer.id);
+
+  return token;
 };
