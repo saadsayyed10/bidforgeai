@@ -5,6 +5,7 @@ import {
   loginContractorController,
   registerContractorController,
   getContractorProfileController,
+  checkContractorUsernameController,
 } from "../controllers/contractor.controller";
 import { protectContractorRoute } from "../../middlewares/auth.middleware";
 
@@ -17,5 +18,6 @@ contractorRouter.get(
   protectContractorRoute,
   getContractorProfileController,
 );
+contractorRouter.get("/username/:username", checkContractorUsernameController);
 
 export default contractorRouter;

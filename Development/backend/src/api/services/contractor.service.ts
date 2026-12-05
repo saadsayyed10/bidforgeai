@@ -89,3 +89,16 @@ export const getContractorProfileService = async (contractorId: string) => {
 
   return contractor;
 };
+
+export const checkContractorUsernameService = async (username: string) => {
+  const contractor = await contractorORM.findUnique({
+    where: {
+      username,
+    },
+    select: {
+      id: true,
+    },
+  });
+
+  return !!contractor;
+};

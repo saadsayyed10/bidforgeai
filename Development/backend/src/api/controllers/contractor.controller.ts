@@ -89,12 +89,37 @@ export const getContractorProfileController = async (
   const contractorId = (req as any).user.id;
 
   try {
-    const contractor = await contractorServices.getContractorProfileService(
-      contractorId,
-    );
+    const contractor =
+      await contractorServices.getContractorProfileService(contractorId);
     res.status(200).json({
       success: true,
       data: contractor,
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+/*
+Method: GET
+Endpoint: /api/contractor/username/:username
+Header: None
+Authentication: Not Required
+*/
+export const checkContractorUsernameController = async (
+  req: Request,
+  res: Response,
+) => {
+  const { username } = req.params;
+
+  try {
+    const exists = await contractorServices.checkContractorUsernameService(
+      username as string,
+    );
+    res.status(200).json({
+      success: true,
+      data: { exists },
     });
   } catch (error: any) {
     console.log(error.message);
