@@ -98,3 +98,29 @@ export const getOfficerProfileController = async (
     return res.status(500).json({ success: false, error: error.message });
   }
 };
+
+/*
+Method: GET
+Endpoint: /api/officer/check/username/:username
+Header: None
+Authentication: Not Required
+*/
+export const checkOfficerUsernameController = async (
+  req: Request,
+  res: Response,
+) => {
+  const { username } = req.params;
+
+  try {
+    const exists = await officerServices.checkOfficerUsernameService(
+      username as string,
+    );
+    res.status(200).json({
+      success: true,
+      data: { exists },
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};

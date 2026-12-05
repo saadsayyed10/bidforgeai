@@ -86,3 +86,16 @@ export const getOfficerProfileService = async (officerId: string) => {
 
   return officer;
 };
+
+export const checkOfficerUsernameService = async (username: string) => {
+  const officer = await officerORM.findUnique({
+    where: {
+      username,
+    },
+    select: {
+      id: true,
+    },
+  });
+
+  return !!officer;
+};
