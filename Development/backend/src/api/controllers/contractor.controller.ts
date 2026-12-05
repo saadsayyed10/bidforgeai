@@ -75,3 +75,29 @@ export const loginContractorController = async (
     return res.status(500).json({ success: false, error: error.message });
   }
 };
+
+/*
+Method: GET
+Endpoint: /api/contractor/profile
+Header: Authorization: Bearer <token>
+Authentication: Required
+*/
+export const getContractorProfileController = async (
+  req: Request,
+  res: Response,
+) => {
+  const contractorId = (req as any).user.id;
+
+  try {
+    const contractor = await contractorServices.getContractorProfileService(
+      contractorId,
+    );
+    res.status(200).json({
+      success: true,
+      data: contractor,
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};

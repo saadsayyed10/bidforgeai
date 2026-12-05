@@ -64,3 +64,28 @@ export const loginContractorService = async (data: LoginContractorType) => {
 
   return token;
 };
+
+export const getContractorProfileService = async (contractorId: string) => {
+  const contractor = await contractorORM.findUnique({
+    where: {
+      id: contractorId,
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      contact: true,
+      username: true,
+      agency: true,
+      profilePictureUrl: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+
+  if (!contractor) {
+    throw new Error("Contractor not found");
+  }
+
+  return contractor;
+};
