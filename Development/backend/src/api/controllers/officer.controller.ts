@@ -74,3 +74,27 @@ export const loginOfficerController = async (req: Request, res: Response) => {
     return res.status(500).json({ success: false, error: error.message });
   }
 };
+
+/*
+Method: GET
+Endpoint: /api/officer/profile
+Header: Authorization: Bearer <token>
+Authentication: Required
+*/
+export const getOfficerProfileController = async (
+  req: Request,
+  res: Response,
+) => {
+  const officerId = (req as any).user.id;
+
+  try {
+    const officer = await officerServices.getOfficerProfileService(officerId);
+    res.status(200).json({
+      success: true,
+      data: officer,
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};

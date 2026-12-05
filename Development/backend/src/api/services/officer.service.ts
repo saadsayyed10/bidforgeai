@@ -60,3 +60,29 @@ export const loginOfficerService = async (data: LoginOfficerType) => {
 
   return token;
 };
+
+export const getOfficerProfileService = async (officerId: string) => {
+  const officer = await officerORM.findUnique({
+    where: {
+      id: officerId,
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      contact: true,
+      username: true,
+      region: true,
+      branch: true,
+      profilePictureUrl: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+
+  if (!officer) {
+    throw new Error("Officer not found");
+  }
+
+  return officer;
+};
