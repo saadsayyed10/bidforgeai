@@ -55,20 +55,30 @@ const baseOfficerData = {
   profilePictureUrl: "https://example.com/profile.jpg",
 };
 
+// Counter for generating unique test data
+let testCounter = 0;
+
 /**
  * Generates unique test data to avoid conflicts
- * @param suffix - Unique suffix for email/username
  * @returns Unique officer data object
+ * Uses contact range 9876543210 - 9876544000 (officer range)
  */
-const generateTestOfficerData = (suffix: string) => {
-  // Use suffix to generate unique contact number - wider range
-  const numSuffix = parseInt(suffix, 10) || 1;
+const generateTestOfficerData = () => {
+  testCounter++;
+  const suffix = testCounter.toString();
   return {
     ...baseOfficerData,
     email: `test.officer.${suffix}@example.com`,
     username: `testofficer${suffix}`,
-    contact: 9876543210 + (numSuffix * 100), // Use wider range to avoid conflicts
+    contact: 9876543210 + (testCounter * 100), // Officer range: 9876543310, 9876543410, etc.
   };
+};
+
+/**
+ * Resets the test counter - call in beforeAll to ensure fresh counter per test run
+ */
+const resetTestCounter = () => {
+  testCounter = 0;
 };
 
 /**
@@ -91,7 +101,7 @@ const cleanupTestData = async (): Promise<void> => {
     where: {
       OR: [
         { email: { startsWith: "test.officer." } },
-        { contact: { gte: 9876543210, lte: 9876543300 } },
+        { contact: { gte: 9876543000, lte: 9876550000 } }, // Wider range to cover all test contacts
       ],
     },
   });
@@ -105,6 +115,7 @@ const cleanupTestData = async (): Promise<void> => {
  * Runs before all tests - ensures clean database state
  */
 beforeAll(async () => {
+  resetTestCounter();  // Reset counter for fresh test run
   await cleanupTestData();
 });
 
@@ -114,13 +125,6 @@ beforeAll(async () => {
 afterAll(async () => {
   await cleanupTestData();
   await prisma.$disconnect();  // Close Prisma connection
-});
-
-/**
- * Runs before each test - ensures clean state for each test
- */
-beforeEach(async () => {
-  await cleanupTestData();
 });
 
 // ============================================================================
@@ -138,7 +142,7 @@ describe("Officer Service Layer", () => {
      * Verifies: Officer is created in database with hashed password
      */
     it("should register a new officer successfully", async () => {
-      const testData = generateTestOfficerData("1");
+      const testData = generateTestOfficerData();
 
       // Call the service function
       await officerService.registerOfficerService(testData);
@@ -174,9 +178,8 @@ describe("Officer Service Layer", () => {
      * Verifies: Duplicate email prevention works
      */
     it("should throw error when email already exists", async () => {
-      const testData = generateTestOfficerData("2");
-
-      // First, create an officer
+      // Create first officer
+      const testData = generateTestOfficerData();
       await officerService.registerOfficerService(testData);
 
       // Try to register another officer with same email
@@ -196,9 +199,8 @@ describe("Officer Service Layer", () => {
      * Verifies: Duplicate username prevention works
      */
     it("should throw error when username already exists", async () => {
-      const testData = generateTestOfficerData("3");
-
-      // First, create an officer
+      // Create first officer
+      const testData = generateTestOfficerData();
       await officerService.registerOfficerService(testData);
 
       // Try to register another officer with same username
@@ -218,13 +220,11 @@ describe("Officer Service Layer", () => {
      * Verifies: Optional profilePictureUrl field works correctly
      */
     it("should register officer without profile picture", async () => {
-      const testData = generateTestOfficerData("4");
-      const dataWithoutProfile = {
-        ...testData,
-        profilePictureUrl: undefined,
-      };
+      const testData = generateTestOfficerData();
+      // @ts-ignore - intentionally removing optional field
+      delete testData.profilePictureUrl;
 
-      await officerService.registerOfficerService(dataWithoutProfile);
+      await officerService.registerOfficerService(testData);
 
       const createdOfficer = await prisma.officer.findUnique({
         where: { email: testData.email },
@@ -241,9 +241,10 @@ describe("Officer Service Layer", () => {
 
   describe("loginOfficerService", () => {
     let createdOfficerId: string;
-    const testData = generateTestOfficerData("5");
+    let testData: ReturnType<typeof generateTestOfficerData>;
 
     beforeEach(async () => {
+      testData = generateTestOfficerData();
       await officerService.registerOfficerService(testData);
       const officer = await prisma.officer.findUnique({
         where: { email: testData.email },
@@ -349,9 +350,10 @@ describe("Officer Service Layer", () => {
 
   describe("getOfficerProfileService", () => {
     let createdOfficerId: string;
-    const testData = generateTestOfficerData("6");
+    let testData: ReturnType<typeof generateTestOfficerData>;
 
     beforeEach(async () => {
+      testData = generateTestOfficerData();
       await officerService.registerOfficerService(testData);
       const officer = await prisma.officer.findUnique({
         where: { email: testData.email },
@@ -412,14 +414,13 @@ describe("Officer Service Layer", () => {
   // ---------------------------------------------------------------------------
 
   describe("checkOfficerUsernameService", () => {
-    const testData = generateTestOfficerData("7");
-
     /**
      * Test: Should return true when username exists
      * Verifies: Existing username detection works
      */
     it("should return true when username exists", async () => {
       // First create an officer
+      const testData = generateTestOfficerData();
       await officerService.registerOfficerService(testData);
 
       // Check if username exists
@@ -443,6 +444,7 @@ describe("Officer Service Layer", () => {
      * Verifies: Username check respects case sensitivity
      */
     it("should be case-sensitive", async () => {
+      const testData = generateTestOfficerData();
       await officerService.registerOfficerService(testData);
 
       // Check with different case
@@ -480,13 +482,12 @@ describe("Officer Controller Layer", () => {
   // ---------------------------------------------------------------------------
 
   describe("registerOfficerController", () => {
-    const testData = generateTestOfficerData("8");
-
     /**
      * Test: Should return 201 and success message on successful registration
      * Verifies: Controller calls service and returns proper response
      */
     it("should return 201 and success message on successful registration", async () => {
+      const testData = generateTestOfficerData();
       const req = createMockRequest(testData);
       const { res, json, status } = createMockResponse();
 
@@ -508,6 +509,7 @@ describe("Officer Controller Layer", () => {
      */
     it("should return 500 when service throws error", async () => {
       // Register first officer
+      const testData = generateTestOfficerData();
       await officerService.registerOfficerService(testData);
 
       // Try to register duplicate
@@ -532,9 +534,10 @@ describe("Officer Controller Layer", () => {
   // ---------------------------------------------------------------------------
 
   describe("loginOfficerController", () => {
-    const testData = generateTestOfficerData("9");
+    let testData: ReturnType<typeof generateTestOfficerData>;
 
     beforeEach(async () => {
+      testData = generateTestOfficerData();
       await officerService.registerOfficerService(testData);
     });
 
@@ -597,9 +600,10 @@ describe("Officer Controller Layer", () => {
 
   describe("getOfficerProfileController", () => {
     let createdOfficerId: string;
-    const testData = generateTestOfficerData("10");
+    let testData: ReturnType<typeof generateTestOfficerData>;
 
     beforeEach(async () => {
+      testData = generateTestOfficerData();
       await officerService.registerOfficerService(testData);
       const officer = await prisma.officer.findUnique({
         where: { email: testData.email },
@@ -669,13 +673,12 @@ describe("Officer Controller Layer", () => {
   // ---------------------------------------------------------------------------
 
   describe("checkOfficerUsernameController", () => {
-    const testData = generateTestOfficerData("11");
-
     /**
      * Test: Should return exists: true for existing username
      * Verifies: Controller returns username availability
      */
     it("should return exists: true for existing username", async () => {
+      const testData = generateTestOfficerData();
       await officerService.registerOfficerService(testData);
 
       const req = createMockRequest({}, { username: testData.username });
@@ -723,7 +726,7 @@ describe("Officer Routes / Integration Tests", () => {
   let app: express.Express;
   let createdOfficerId: string;
   let testToken: string;
-  const testData = generateTestOfficerData("12");
+  let testData: ReturnType<typeof generateTestOfficerData>;
 
   // Create fresh app instance for each test suite
   beforeAll(() => {
@@ -731,7 +734,7 @@ describe("Officer Routes / Integration Tests", () => {
   });
 
   beforeEach(async () => {
-    await cleanupTestData();
+    testData = generateTestOfficerData();
     await officerService.registerOfficerService(testData);
     const officer = await prisma.officer.findUnique({
       where: { email: testData.email },
@@ -750,7 +753,7 @@ describe("Officer Routes / Integration Tests", () => {
      * Verifies: Full HTTP request/response cycle for registration
      */
     it("should register new officer and return 201", async () => {
-      const newOfficerData = generateTestOfficerData("13");
+      const newOfficerData = generateTestOfficerData();
 
       const response = await request(app)
         .post("/api/officer/signup")
@@ -791,7 +794,7 @@ describe("Officer Routes / Integration Tests", () => {
      * Verifies: Duplicate username handling in full stack
      */
     it("should return 500 for duplicate username", async () => {
-      const duplicateData = generateTestOfficerData("14");
+      const duplicateData = generateTestOfficerData();
       duplicateData.username = testData.username; // Same username
 
       const response = await request(app)
@@ -810,7 +813,7 @@ describe("Officer Routes / Integration Tests", () => {
      * Verifies: Optional field handling
      */
     it("should register officer without profile picture", async () => {
-      const dataWithoutProfile = generateTestOfficerData("15");
+      const dataWithoutProfile = generateTestOfficerData();
       // @ts-ignore - intentionally removing optional field
       delete dataWithoutProfile.profilePictureUrl;
 
@@ -1032,10 +1035,10 @@ describe("Officer Routes / Integration Tests", () => {
   });
 
   // ---------------------------------------------------------------------------
-  // GET /api/officer/check-username/:username Tests (Public Route)
+  // GET /api/officer/check/username/:username Tests (Public Route)
   // ---------------------------------------------------------------------------
 
-  describe("GET /api/officer/check-username/:username (Public)", () => {
+  describe("GET /api/officer/check/username/:username (Public)", () => {
     /**
      * Test: Should return exists: true for existing username
      * Verifies: Public username availability check
@@ -1105,7 +1108,7 @@ describe("Officer Auth Middleware (protectOfficerRoute)", () => {
   let app: express.Express;
   let createdOfficerId: string;
   let testToken: string;
-  const testData = generateTestOfficerData("16");
+  let testData: ReturnType<typeof generateTestOfficerData>;
 
   beforeAll(() => {
     // Create a test app with a protected test route
@@ -1122,7 +1125,7 @@ describe("Officer Auth Middleware (protectOfficerRoute)", () => {
   });
 
   beforeEach(async () => {
-    await cleanupTestData();
+    testData = generateTestOfficerData();
     await officerService.registerOfficerService(testData);
     const officer = await prisma.officer.findUnique({
       where: { email: testData.email },
