@@ -18,6 +18,7 @@ model officer {
   branch            String
   password          String
   profilePictureUrl String?
+  type              UserType @default(officer)
   verification      Boolean  @default(false)
   createdAt         DateTime @default(now())
 }
@@ -31,6 +32,12 @@ model contractor {
   agency            Json
   password          String
   profilePictureUrl String?
+  type              UserType @default(contractor)
   verification      Boolean  @default(false)
   createdAt         DateTime @default(now())
+}
+
+enum UserType {
+  officer
+  contractor
 }

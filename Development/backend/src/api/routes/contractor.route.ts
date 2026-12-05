@@ -18,6 +18,9 @@ contractorRouter.get(
   protectContractorRoute,
   getContractorProfileController,
 );
-contractorRouter.get("/username/:username", checkContractorUsernameController);
+contractorRouter.get(
+  "/check/username/:username",
+  checkContractorUsernameController,
+);
 
 export default contractorRouter;

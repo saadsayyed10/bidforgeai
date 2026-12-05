@@ -10,10 +10,10 @@
 **4. Register Contractor.**<br />
 **5. Login Contractor.**<br />
 **6. Logout Contractor.**<br /><br />
-**7. Forget Password Procurement Officer.**<br />
-**8. Reset Password Procurement Officer.**<br /><br />
-**9. Forget Password Contractor.**<br />
-**10. Reset Password Contractor.**<br /><br />
+**7. Forget Password Procurement Officer (Opted).**<br />
+**8. Reset Password Procurement Officer (For next Module).**<br /><br />
+**9. Forget Password Contractor (Opted).**<br />
+**10. Reset Password Contractor (For next Module).**<br /><br />
 **11. Fetch Procurement Officer account.**<br />
 **12. Update Procurement Officer account (For next Module).**<br />
 **13. Delete Procurement Officer account (For next Module).**<br /><br />

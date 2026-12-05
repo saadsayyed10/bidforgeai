@@ -79,7 +79,7 @@ export const getContractorProfileService = async (contractorId: string) => {
       agency: true,
       profilePictureUrl: true,
       createdAt: true,
-      updatedAt: true,
+      verification: true,
     },
   });
 
@@ -87,7 +87,11 @@ export const getContractorProfileService = async (contractorId: string) => {
     throw new Error("Contractor not found");
   }
 
-  return contractor;
+  // Convert BigInt to number for JSON serialization
+  return {
+    ...contractor,
+    contact: Number(contractor.contact),
+  };
 };
 
 export const checkContractorUsernameService = async (username: string) => {

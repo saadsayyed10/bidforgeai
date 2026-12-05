@@ -76,7 +76,7 @@ export const getOfficerProfileService = async (officerId: string) => {
       branch: true,
       profilePictureUrl: true,
       createdAt: true,
-      updatedAt: true,
+      verification: true,
     },
   });
 
@@ -84,7 +84,11 @@ export const getOfficerProfileService = async (officerId: string) => {
     throw new Error("Officer not found");
   }
 
-  return officer;
+  // Convert BigInt to number for JSON serialization
+  return {
+    ...officer,
+    contact: Number(officer.contact),
+  };
 };
 
 export const checkOfficerUsernameService = async (username: string) => {

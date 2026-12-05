@@ -14,6 +14,6 @@ const officerRouter = Router();
 officerRouter.post("/signup", registerOfficerController);
 officerRouter.post("/signin", loginOfficerController);
 officerRouter.get("/profile", protectOfficerRoute, getOfficerProfileController);
-officerRouter.get("/username/:username", checkOfficerUsernameController);
+officerRouter.get("/check/username/:username", checkOfficerUsernameController);
 
 export default officerRouter;
