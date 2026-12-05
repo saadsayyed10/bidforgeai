@@ -17,10 +17,10 @@ model officer {
   region            String
   branch            String
   password          String
-  profilePictureUrl String?
-  type              UserType @default(officer)
   verification      Boolean  @default(false)
   createdAt         DateTime @default(now())
+  profilePictureUrl String?
+  type              UserType @default(officer)
 }
 
 model contractor {
@@ -31,10 +31,10 @@ model contractor {
   username          String   @unique
   agency            Json
   password          String
-  profilePictureUrl String?
-  type              UserType @default(contractor)
   verification      Boolean  @default(false)
   createdAt         DateTime @default(now())
+  profilePictureUrl String?
+  type              UserType @default(contractor)
 }
 
 enum UserType {
