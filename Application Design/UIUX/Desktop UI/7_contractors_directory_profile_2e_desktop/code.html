@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GOVPROCURE AI — Contractors Directory &amp; Profile</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#1a1c1e",
+            "secondary-fixed": "#e2e2e5",
+            "outline-variant": "#444748",
+            "on-error": "#690005",
+            "on-secondary-fixed-variant": "#454749",
+            "on-tertiary-fixed-variant": "#46464e",
+            "error": "#ffb4ab",
+            "error-container": "#93000a",
+            "background": "#131313",
+            "on-primary-fixed-variant": "#454747",
+            "on-surface-variant": "#c4c7c8",
+            "on-primary": "#2f3131",
+            "surface-container": "#201f1f",
+            "on-secondary-container": "#bbbbbe",
+            "on-primary-container": "#636565",
+            "on-tertiary-container": "#63646c",
+            "on-error-container": "#ffdad6",
+            "inverse-primary": "#5d5f5f",
+            "tertiary-container": "#e3e1ec",
+            "secondary-fixed-dim": "#c6c6c9",
+            "tertiary-fixed": "#e3e1ec",
+            "on-tertiary-fixed": "#1a1b22",
+            "on-surface": "#e5e2e1",
+            "inverse-on-surface": "#313030",
+            "primary-fixed": "#e2e2e2",
+            "secondary-container": "#4a4b4e",
+            "outline": "#8e9192",
+            "surface-bright": "#3a3939",
+            "on-tertiary": "#2f3038",
+            "primary": "#ffffff",
+            "surface-container-lowest": "#0e0e0e",
+            "primary-container": "#e2e2e2",
+            "surface-container-highest": "#353534",
+            "inverse-surface": "#e5e2e1",
+            "surface-dim": "#131313",
+            "surface-tint": "#c6c6c7",
+            "on-primary-fixed": "#1a1c1c",
+            "surface-container-high": "#2a2a2a",
+            "primary-fixed-dim": "#c6c6c7",
+            "tertiary": "#ffffff",
+            "secondary": "#c6c6c9",
+            "surface": "#131313",
+            "on-background": "#e5e2e1",
+            "on-secondary": "#2f3033",
+            "surface-variant": "#353534",
+            "surface-container-low": "#1c1b1b",
+            "tertiary-fixed-dim": "#c6c5cf"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "1.5rem",
+            "gutter": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-md": "0.75rem",
+            "space-lg": "1rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Geist"],
+            "display": ["Geist"],
+            "label-mono-sm": ["JetBrains Mono"],
+            "data-metric": ["JetBrains Mono"],
+            "body-lg": ["Geist"],
+            "label-mono-lg": ["JetBrains Mono"],
+            "body-sm": ["Geist"],
+            "headline-sm": ["Geist"]
+          },
+          "fontSize": {
+            "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "label-mono-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "data-metric": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-mono-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-sm text-body-sm min-h-screen antialiased selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant sticky top-0 z-40">
+<div class="flex justify-between items-center w-full px-8 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-label-mono-lg text-label-mono-lg font-bold tracking-wider text-primary dark:text-primary flex items-center gap-2" href="#">
+<span class="w-2 h-2 bg-primary inline-block"></span>
+          GOVPROCURE AI
+        </a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-label-mono-sm text-label-mono-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary hover:bg-surface-container dark:hover:bg-surface-container px-2 py-1 rounded transition-colors duration-150" href="#">Feed</a>
+<a class="font-label-mono-sm text-label-mono-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary hover:bg-surface-container dark:hover:bg-surface-container px-2 py-1 rounded transition-colors duration-150" href="#">Post Tender</a>
+<a class="font-label-mono-sm text-label-mono-sm text-primary dark:text-primary border-b-2 border-primary dark:border-primary pb-1 px-2 pt-1 transition-colors duration-150" href="#">Vendors</a>
+<a class="font-label-mono-sm text-label-mono-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary hover:bg-surface-container dark:hover:bg-surface-container px-2 py-1 rounded transition-colors duration-150" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant border border-outline-variant bg-surface-container-low px-2.5 py-1 rounded flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          ENCLAVE: FEDRAMP HIGH
+        </span>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="max-w-7xl mx-auto px-8 py-6">
+<!-- Page Header & Controls -->
+<section class="border-b border-outline-variant pb-5 mb-6">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div class="flex items-center gap-3">
+<h1 class="font-headline-lg text-headline-lg text-primary">Contractors Directory</h1>
+<span class="font-label-mono-sm text-label-mono-sm border border-primary text-primary px-2 py-0.5 rounded-full">REGISTRY ACTIVE</span>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Jurisdiction Selector -->
+<div class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant px-3 py-1.5 rounded">
+<span class="material-symbols-outlined text-on-surface-variant text-base" data-icon="location_on">location_on</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface">City: Munich (Central District)</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Quick-Filter Chips -->
+<div class="flex flex-wrap items-center gap-2 mt-4">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mr-1">FILTERS:</span>
+<button class="filter-chip font-label-mono-sm text-label-mono-sm bg-primary text-on-primary border border-primary px-2.5 py-1 rounded-full transition-colors duration-150" onclick="toggleFilter(this)" type="button">
+          EXPERIENCE: 5+ YRS
+        </button>
+<button class="filter-chip font-label-mono-sm text-label-mono-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:border-outline px-2.5 py-1 rounded-full transition-colors duration-150" onclick="toggleFilter(this)" type="button">
+          PROJECTS: &gt; 20
+        </button>
+<button class="filter-chip font-label-mono-sm text-label-mono-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:border-outline px-2.5 py-1 rounded-full transition-colors duration-150" onclick="toggleFilter(this)" type="button">
+          SLA 99%+
+        </button>
+</div>
+</section>
+<!-- Two-Column Desktop Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Contractor Directory List (7 cols) -->
+<div class="lg:col-span-7 space-y-3" id="contractor-list">
+<!-- Card 1: HydraTech Solutions GmbH (Selected) -->
+<article class="contractor-card cursor-pointer bg-surface-container border border-outline p-4 rounded transition-colors duration-150" onclick="selectContractor('hydratech', this)">
+<div class="flex items-start justify-between gap-4 mb-3">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">CAGE: 8B9K2 • Munich Central</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary">HydraTech Solutions GmbH</h2>
+</div>
+<div class="text-right shrink-0">
+<div class="font-label-mono-lg text-label-mono-lg text-primary">99.4% Fulfillment</div>
+<div aria-label="4 of 4 SLA segments" class="flex items-center justify-end gap-0.5 mt-1">
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 border-y border-outline-variant py-2.5 mb-3">
+<div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant block">TENURE</span>
+<span class="font-label-mono-lg text-label-mono-lg text-on-surface">14 Yrs Exp</span>
+</div>
+<div class="border-l border-outline-variant pl-3">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant block">DELIVERY</span>
+<span class="font-label-mono-lg text-label-mono-lg text-on-surface">38 Projects Done</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5 mb-4">
+<span class="font-label-mono-sm text-label-mono-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded">High-Voltage Grid</span>
+<span class="font-label-mono-sm text-label-mono-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded">SF6-Free</span>
+<span class="font-label-mono-sm text-label-mono-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded">SCADA Telemetry</span>
+</div>
+<div class="flex items-center justify-between gap-3">
+<button class="font-body-sm text-body-sm font-medium bg-surface-container-low border border-outline-variant hover:border-outline text-primary px-3 py-1.5 rounded transition-colors duration-150 flex items-center gap-1.5" onclick="event.stopPropagation(); openChatToast('HydraTech Solutions GmbH')" type="button">
+<span class="material-symbols-outlined text-base" data-icon="chat">chat</span>
+              Message
+            </button>
+<button class="font-body-sm text-body-sm font-semibold bg-primary text-on-primary hover:bg-primary-fixed px-3.5 py-1.5 rounded transition-colors duration-150" onclick="event.stopPropagation(); selectContractor('hydratech', this.closest('.contractor-card'))" type="button">
+              View Full Profile →
+            </button>
+</div>
+</article>
+<!-- Card 2: Apex Dynamics AG -->
+<article class="contractor-card cursor-pointer bg-surface-container-low border border-outline-variant hover:border-outline p-4 rounded transition-colors duration-150" onclick="selectContractor('apex', this)">
+<div class="flex items-start justify-between gap-4 mb-3">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">CAGE: 4M7Q1 • Munich North</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Apex Dynamics AG</h2>
+</div>
+<div class="text-right shrink-0">
+<div class="font-label-mono-lg text-label-mono-lg text-primary">98.2% Fulfillment</div>
+<div aria-label="4 of 4 SLA segments" class="flex items-center justify-end gap-0.5 mt-1">
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 border-y border-outline-variant py-2.5 mb-3">
+<div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant block">TENURE</span>
+<span class="font-label-mono-lg text-label-mono-lg text-on-surface">9 Yrs Exp</span>
+</div>
+<div class="border-l border-outline-variant pl-3">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant block">DELIVERY</span>
+<span class="font-label-mono-lg text-label-mono-lg text-on-surface">24 Projects Done</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5 mb-4">
+<span class="font-label-mono-sm text-label-mono-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded">Automation</span>
+<span class="font-label-mono-sm text-label-mono-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded">SCADA Systems</span>
+<span class="font-label-mono-sm text-label-mono-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded">Fiber Infrastructure</span>
+</div>
+<div class="flex items-center justify-between gap-3">
+<button class="font-body-sm text-body-sm font-medium bg-surface-container border border-outline-variant hover:border-outline text-primary px-3 py-1.5 rounded transition-colors duration-150 flex items-center gap-1.5" onclick="event.stopPropagation(); openChatToast('Apex Dynamics AG')" type="button">
+<span class="material-symbols-outlined text-base" data-icon="chat">chat</span>
+              Message
+            </button>
+<button class="font-body-sm text-body-sm font-semibold bg-surface-container-high text-primary hover:bg-surface-bright border border-outline-variant px-3.5 py-1.5 rounded transition-colors duration-150" onclick="event.stopPropagation(); selectContractor('apex', this.closest('.contractor-card'))" type="button">
+              View Full Profile →
+            </button>
+</div>
+</article>
+<!-- Card 3: Bauer Infra Systems -->
+<article class="contractor-card cursor-pointer bg-surface-container-low border border-outline-variant hover:border-outline p-4 rounded transition-colors duration-150" onclick="selectContractor('bauer', this)">
+<div class="flex items-start justify-between gap-4 mb-3">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">CAGE: 1Z3W0 • Munich East</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Bauer Infra Systems</h2>
+</div>
+<div class="text-right shrink-0">
+<div class="font-label-mono-lg text-label-mono-lg text-primary">96.8% Fulfillment</div>
+<div aria-label="3 of 4 SLA segments" class="flex items-center justify-end gap-0.5 mt-1">
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+<span class="w-1.5 h-0.5 bg-surface-container-highest inline-block"></span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 border-y border-outline-variant py-2.5 mb-3">
+<div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant block">TENURE</span>
+<span class="font-label-mono-lg text-label-mono-lg text-on-surface">8 Yrs Exp</span>
+</div>
+<div class="border-l border-outline-variant pl-3">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant block">DELIVERY</span>
+<span class="font-label-mono-lg text-label-mono-lg text-on-surface">19 Projects Done</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5 mb-4">
+<span class="font-label-mono-sm text-label-mono-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded">Civil Engineering</span>
+<span class="font-label-mono-sm text-label-mono-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded">Heavy Substation Retrofit</span>
+</div>
+<div class="flex items-center justify-between gap-3">
+<button class="font-body-sm text-body-sm font-medium bg-surface-container border border-outline-variant hover:border-outline text-primary px-3 py-1.5 rounded transition-colors duration-150 flex items-center gap-1.5" onclick="event.stopPropagation(); openChatToast('Bauer Infra Systems')" type="button">
+<span class="material-symbols-outlined text-base" data-icon="chat">chat</span>
+              Message
+            </button>
+<button class="font-body-sm text-body-sm font-semibold bg-surface-container-high text-primary hover:bg-surface-bright border border-outline-variant px-3.5 py-1.5 rounded transition-colors duration-150" onclick="event.stopPropagation(); selectContractor('bauer', this.closest('.contractor-card'))" type="button">
+              View Full Profile →
+            </button>
+</div>
+</article>
+</div>
+<!-- Right Column: Profile Preview Panel (5 cols) -->
+<aside class="lg:col-span-5 bg-surface-container-low border border-outline-variant rounded sticky top-20" id="profile-preview">
+<!-- Preview Header -->
+<div class="p-4 border-b border-outline-variant">
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant" id="preview-cage">CAGE: 8B9K2 • MUNICH CENTRAL</span>
+<span class="font-label-mono-sm text-label-mono-sm border border-primary text-primary px-2 py-0.5 rounded-full flex items-center gap-1" id="preview-clearance">
+<span class="material-symbols-outlined text-xs" data-icon="verified_user">verified_user</span>
+              VERIFIED L4 CLEARANCE
+            </span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary" id="preview-name">HydraTech Solutions GmbH</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1" id="preview-summary">
+            Sovereign-grade high-voltage grid engineering, SF6-free switchgear, and hardened SCADA telemetry systems.
+          </p>
+</div>
+<!-- Telemetry & Compliance Grid -->
+<div class="grid grid-cols-3 border-b border-outline-variant">
+<div class="p-3">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant block">FULFILLMENT</span>
+<span class="font-data-metric text-data-metric text-primary" id="preview-sla">99.4%</span>
+</div>
+<div class="p-3 border-l border-outline-variant">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant block">EXPERIENCE</span>
+<span class="font-data-metric text-data-metric text-primary" id="preview-exp">14 YRS</span>
+</div>
+<div class="p-3 border-l border-outline-variant">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant block">PROJECTS</span>
+<span class="font-data-metric text-data-metric text-primary" id="preview-projects">38</span>
+</div>
+</div>
+<!-- Delivered Projects Portfolio -->
+<div class="p-4 border-b border-outline-variant">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">DELIVERED PROJECTS PORTFOLIO</h3>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">SPEC PDFs</span>
+</div>
+<div class="space-y-2" id="preview-portfolio">
+<div class="flex items-center justify-between bg-surface-container-lowest border border-outline-variant p-2.5 rounded">
+<div>
+<div class="font-body-sm text-body-sm text-primary font-medium">Munich Central Substation 110kV</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">MUNICH-SUB-04_SPEC.pdf • 4.2 MB</div>
+</div>
+<button class="font-label-mono-sm text-label-mono-sm text-primary border border-outline-variant hover:border-primary px-2 py-1 rounded flex items-center gap-1 transition-colors duration-150" onclick="downloadSpec('MUNICH-SUB-04_SPEC.pdf')" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                PDF
+              </button>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest border border-outline-variant p-2.5 rounded">
+<div>
+<div class="font-body-sm text-body-sm text-primary font-medium">Bavaria Grid SF6-Free Switchgear</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">BAVARIA-GRID-11_AUDIT.pdf • 2.8 MB</div>
+</div>
+<button class="font-label-mono-sm text-label-mono-sm text-primary border border-outline-variant hover:border-primary px-2 py-1 rounded flex items-center gap-1 transition-colors duration-150" onclick="downloadSpec('BAVARIA-GRID-11_AUDIT.pdf')" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                PDF
+              </button>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest border border-outline-variant p-2.5 rounded">
+<div>
+<div class="font-body-sm text-body-sm text-primary font-medium">Isar SCADA Telemetry Hardening</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">ISAR-TELEMETRY-09_CERT.pdf • 1.9 MB</div>
+</div>
+<button class="font-label-mono-sm text-label-mono-sm text-primary border border-outline-variant hover:border-primary px-2 py-1 rounded flex items-center gap-1 transition-colors duration-150" onclick="downloadSpec('ISAR-TELEMETRY-09_CERT.pdf')" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                PDF
+              </button>
+</div>
+</div>
+</div>
+<!-- Officer Authority Actions -->
+<div class="p-4">
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-3">OFFICER AUTHORITY ACTIONS</div>
+<div class="flex flex-col sm:flex-row gap-2.5">
+<button class="flex-1 font-body-sm text-body-sm font-semibold bg-primary text-on-primary hover:bg-primary-fixed py-2 px-4 rounded transition-colors duration-150 flex items-center justify-center gap-2" onclick="openChatToast(document.getElementById('preview-name').textContent)" type="button">
+<span class="material-symbols-outlined text-base" data-icon="forum">forum</span>
+              Start Direct Chat
+            </button>
+<button class="font-body-sm text-body-sm font-semibold bg-error-container text-on-error-container border border-error hover:opacity-90 py-2 px-4 rounded transition-opacity duration-150 flex items-center justify-center gap-2" onclick="banContractor()" type="button">
+<span class="material-symbols-outlined text-base" data-icon="block">block</span>
+              Ban Contractor
+            </button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Status Toast -->
+<div class="fixed bottom-5 right-5 bg-surface-container border border-outline text-primary font-label-mono-sm text-label-mono-sm px-4 py-2.5 rounded hidden z-50" id="toast"></div>
+<script>
+    const contractors = {
+      hydratech: {
+        name: "HydraTech Solutions GmbH",
+        cage: "CAGE: 8B9K2 • MUNICH CENTRAL",
+        clearance: "VERIFIED L4 CLEARANCE",
+        summary: "Sovereign-grade high-voltage grid engineering, SF6-free switchgear, and hardened SCADA telemetry systems.",
+        sla: "99.4%",
+        exp: "14 YRS",
+        projects: "38",
+        portfolio: [
+          { title: "Munich Central Substation 110kV", file: "MUNICH-SUB-04_SPEC.pdf • 4.2 MB" },
+          { title: "Bavaria Grid SF6-Free Switchgear", file: "BAVARIA-GRID-11_AUDIT.pdf • 2.8 MB" },
+          { title: "Isar SCADA Telemetry Hardening", file: "ISAR-TELEMETRY-09_CERT.pdf • 1.9 MB" }
+        ]
+      },
+      apex: {
+        name: "Apex Dynamics AG",
+        cage: "CAGE: 4M7Q1 • MUNICH NORTH",
+        clearance: "VERIFIED L4 CLEARANCE",
+        summary: "Industrial automation, redundant SCADA control systems, and municipal dark-fiber infrastructure.",
+        sla: "98.2%",
+        exp: "9 YRS",
+        projects: "24",
+        portfolio: [
+          { title: "Munich North Fiber Backbone", file: "MUC-N-FIBER-02_SPEC.pdf • 3.6 MB" },
+          { title: "Automated Grid Telemetry Node", file: "APEX-SCADA-07_AUDIT.pdf • 2.1 MB" }
+        ]
+      },
+      bauer: {
+        name: "Bauer Infra Systems",
+        cage: "CAGE: 1Z3W0 • MUNICH EAST",
+        clearance: "VERIFIED L3 CLEARANCE",
+        summary: "Heavy civil engineering, reinforced substation retrofits, and underground utility corridors.",
+        sla: "96.8%",
+        exp: "8 YRS",
+        projects: "19",
+        portfolio: [
+          { title: "Munich East Substation Retrofit", file: "BAUER-SUB-01_SPEC.pdf • 5.4 MB" },
+          { title: "Reinforced Utility Conduit Phase II", file: "BAUER-CIV-04_CERT.pdf • 3.0 MB" }
+        ]
+      }
+    };
+
+    function selectContractor(id, cardEl) {
+      const data = contractors[id];
+      if (!data) return;
+
+      document.querySelectorAll('.contractor-card').forEach(el => {
+        el.classList.remove('bg-surface-container', 'border-outline');
+        el.classList.add('bg-surface-container-low', 'border-outline-variant');
+      });
+      if (cardEl) {
+        cardEl.classList.remove('bg-surface-container-low', 'border-outline-variant');
+        cardEl.classList.add('bg-surface-container', 'border-outline');
+      }
+
+      document.getElementById('preview-name').textContent = data.name;
+      document.getElementById('preview-cage').textContent = data.cage;
+      document.getElementById('preview-summary').textContent = data.summary;
+      document.getElementById('preview-sla').textContent = data.sla;
+      document.getElementById('preview-exp').textContent = data.exp;
+      document.getElementById('preview-projects').textContent = data.projects;
+
+      const portfolioEl = document.getElementById('preview-portfolio');
+      portfolioEl.innerHTML = data.portfolio.map(item => `
+        <div class="flex items-center justify-between bg-surface-container-lowest border border-outline-variant p-2.5 rounded">
+          <div>
+            <div class="font-body-sm text-body-sm text-primary font-medium">${item.title}</div>
+            <div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">${item.file}</div>
+          </div>
+          <button type="button" onclick="downloadSpec('${item.file.split(' ')[0]}')" class="font-label-mono-sm text-label-mono-sm text-primary border border-outline-variant hover:border-primary px-2 py-1 rounded flex items-center gap-1 transition-colors duration-150">
+            <span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+            PDF
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleFilter(btn) {
+      const isActive = btn.classList.contains('bg-primary');
+      if (isActive) {
+        btn.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+        btn.classList.add('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+      } else {
+        btn.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+        btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function downloadSpec(filename) {
+      showToast('DOWNLOADING ENCRYPTED SPEC: ' + filename);
+    }
+
+    function openChatToast(name) {
+      showToast('OPENING FEDRAMP ENCLAVE CHANNEL: ' + name.toUpperCase());
+    }
+
+    function banContractor() {
+      const name = document.getElementById('preview-name').textContent;
+      showToast('AUTHORITY ACTION LOGGED: BAN REVIEW INITIATED FOR ' + name.toUpperCase());
+    }
+  </script>
+</body></html>
