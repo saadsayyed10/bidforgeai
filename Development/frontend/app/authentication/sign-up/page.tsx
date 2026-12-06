@@ -1,0 +1,420 @@
+"use client";
+
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Camera, ShieldCheck, Loader2 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+
+const SignUp = () => {
+  const [activeRole, setActiveRole] = useState<"officer" | "contractor">(
+    "officer",
+  );
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const containerVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        staggerChildren: 0.08,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5, ease: "easeOut" as const },
+    },
+  };
+
+  const formVariants = {
+    hidden: { opacity: 0, x: 20, filter: "blur(4px)" },
+    visible: {
+      opacity: 1,
+      x: 0,
+      filter: "blur(0px)",
+      transition: { duration: 0.4, ease: "easeOut" as const },
+    },
+    exit: {
+      opacity: 0,
+      x: -20,
+      filter: "blur(4px)",
+      transition: { duration: 0.3, ease: "easeIn" as const },
+    },
+  };
+
+  const buttonVariants = {
+    active: {
+      backgroundColor: "#e5e5e5",
+      color: "#000",
+      boxShadow: "0 0 0 1px #a3a3a3, 0 4px 12px rgba(229, 229, 229, 0.3)",
+      scale: 1,
+    },
+    inactive: {
+      backgroundColor: "#000",
+      color: "#e5e5e5",
+      boxShadow: "0 0 0 1px #525252",
+      scale: 1,
+    },
+    hover: {
+      boxShadow: "0 0 0 1px #a3a3a3, 0 8px 24px rgba(229, 229, 229, 0.4)",
+    },
+    tap: { scale: 0.98 },
+  };
+
+  const RoleButton = ({
+    label,
+    role,
+    icon,
+    description,
+  }: {
+    label: string;
+    role: "officer" | "contractor";
+    icon: React.ReactNode;
+    description: string;
+  }) => {
+    const isActive = activeRole === role;
+
+    return (
+      <motion.button
+        variants={buttonVariants}
+        initial="inactive"
+        animate={isActive ? "active" : "inactive"}
+        whileHover="hover"
+        whileTap="tap"
+        onClick={() => setActiveRole(role)}
+        className="relative flex flex-col items-center gap-2 lg:flex-row lg:items-center lg:gap-4 lg:py-3 lg:px-6 text-left w-full min-h-18 transition-all duration-300"
+        style={{
+          border: "1px solid #525252",
+        }}
+      >
+        <span className="shrink-0 text-neutral-400">{icon}</span>
+        <div className="flex flex-col lg:gap-0.5">
+          <span
+            className={`font-medium tracking-wide ${
+              isActive ? "text-black" : "text-neutral-200"
+            } lg:text-sm`}
+          >
+            {label}
+          </span>
+          <span
+            className={`uppercase text-[10px] lg:text-xs tracking-wider ${
+              isActive ? "text-neutral-600" : "text-neutral-500"
+            }`}
+          >
+            {description}
+          </span>
+        </div>
+        {isActive && (
+          <motion.div
+            layoutId="activeIndicator"
+            className="absolute inset-0 bg-neutral-200/20 pointer-events-none"
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          />
+        )}
+      </motion.button>
+    );
+  };
+
+  return (
+    <div className="flex justify-center items-center w-full min-h-screen bg-neutral-950 text-neutral-200 flex-col lg:gap-y-10 lg:px-24 lg:py-12 px-4 py-8">
+      {/* Header with Role Selection */}
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="w-full max-w-4xl"
+      >
+        <motion.h4
+          variants={itemVariants}
+          className="lg:text-4xl font-medium w-full mb-8 text-center lg:text-left"
+        >
+          Role-based Registration
+        </motion.h4>
+
+        {/* Role Toggle Buttons */}
+        <motion.div
+          variants={itemVariants}
+          className="flex flex-col lg:flex-row gap-3 w-full"
+          role="radiogroup"
+          aria-label="Select registration role"
+        >
+          <RoleButton
+            label="Procurement Officer"
+            role="officer"
+            icon={<ShieldCheck className="w-5 h-5" />}
+            description="Federal & Municipal Acquisition Personnel"
+          />
+          <RoleButton
+            label="Contractor"
+            role="contractor"
+            icon={
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                />
+              </svg>
+            }
+            description="Verified Agency & Independent Contractors"
+          />
+        </motion.div>
+
+        {/* Security Notice - Only for Officer */}
+        <AnimatePresence mode="wait">
+          {activeRole === "officer" && (
+            <motion.div
+              key="officer-notice"
+              variants={itemVariants}
+              className="flex justify-start items-center w-full bg-neutral-800 gap-x-4 border border-neutral-400 lg:py-4 lg:px-6 mt-6"
+            >
+              <span className="shrink-0 p-2 bg-neutral-950 border border-neutral-400">
+                <ShieldCheck color="lightgray" size={20} />
+              </span>
+              <div className="flex justify-start items-start w-full flex-col lg:gap-y-2 lg:text-sm">
+                <p className="font-medium uppercase tracking-wide text-neutral-200">
+                  Public official clearance required
+                </p>
+                <p className="text-neutral-400">
+                  Registration is restricted to verified federal states, and
+                  municipal acquisition personnel. Your official domain will be
+                  cross-checked against the Sovereign Identity Registry.
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Form Container */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeRole}
+            variants={formVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="w-full bg-neutral-800 border border-neutral-400 mt-6 overflow-hidden"
+          >
+            {/* Profile Picture Section */}
+            <div className="flex justify-start items-center w-full gap-x-4 lg:pb-6 lg:px-6 border-b border-neutral-400 px-4 py-4">
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="shrink-0 p-4 bg-neutral-950 border border-neutral-400 cursor-pointer transition-colors hover:border-neutral-300"
+                aria-label="Upload identity photo"
+              >
+                <Camera color="lightgray" size={26} />
+              </motion.button>
+              <div className="flex justify-start items-start w-full flex-col lg:gap-y-1 lg:text-sm">
+                <p className="font-medium tracking-wide text-neutral-200">
+                  +Add Identity Photo
+                </p>
+                <p className="text-neutral-400 uppercase lg:text-xs">
+                  Biometric Badge Format (PNG or JPG with Max 4MB)
+                </p>
+              </div>
+            </div>
+
+            {/* Form Fields */}
+            <div className="lg:px-6 lg:pt-8 px-4 py-4">
+              {/* Row 1: Name & Email */}
+              <div className="flex flex-col lg:flex-row gap-y-6 lg:gap-y-0 lg:gap-x-6 mb-6">
+                <div className="flex flex-col gap-y-2 w-full lg:pr-0">
+                  <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+                    Full Legal Name
+                  </Label>
+                  <Input
+                    className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
+                    placeholder="John A. Doe"
+                  />
+                </div>
+                <div className="flex flex-col gap-y-2 w-full">
+                  <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+                    Official Email
+                  </Label>
+                  <Input
+                    type="email"
+                    className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
+                    placeholder="john.doe@agency.gov"
+                  />
+                </div>
+              </div>
+
+              {/* Row 2: Phone & Username */}
+              <div className="flex flex-col lg:flex-row gap-y-6 lg:gap-y-0 lg:gap-x-6 mb-6 border-t border-b border-neutral-400 py-6">
+                <div className="flex flex-col gap-y-2 w-full lg:pr-0">
+                  <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+                    Contact Phone
+                  </Label>
+                  <Input
+                    type="tel"
+                    className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
+                    placeholder="+1 (555) 000-0000"
+                  />
+                </div>
+                <div className="flex flex-col gap-y-2 w-full">
+                  <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+                    Unique Username
+                  </Label>
+                  <Input
+                    className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
+                    placeholder="jdoe_federal"
+                  />
+                </div>
+              </div>
+
+              {/* Dynamic Row 3: Branch Location (Officer) or Agency Details (Contractor) */}
+              <AnimatePresence mode="wait">
+                {activeRole === "officer" && (
+                  <motion.div
+                    key="officer-location"
+                    variants={itemVariants}
+                    className="flex flex-col lg:flex-row gap-y-6 lg:gap-y-0 lg:gap-x-6 mb-6 border-b border-neutral-400 py-6"
+                  >
+                    <div className="flex flex-col gap-y-2 w-full lg:pr-0">
+                      <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+                        City Region
+                      </Label>
+                      <Input
+                        className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
+                        placeholder="Washington DC Metro"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-y-2 w-full">
+                      <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+                        Government Branch
+                      </Label>
+                      <Input
+                        className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
+                        placeholder="Department of Defense"
+                      />
+                    </div>
+                  </motion.div>
+                )}
+
+                {activeRole === "contractor" && (
+                  <motion.div
+                    key="contractor-agency"
+                    variants={itemVariants}
+                    className="flex flex-col lg:flex-row gap-y-6 lg:gap-y-0 lg:gap-x-6 mb-6 border-b border-neutral-400 py-6"
+                  >
+                    <div className="flex flex-col gap-y-2 w-full lg:pr-0">
+                      <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+                        Agency Name
+                      </Label>
+                      <Input
+                        className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
+                        placeholder="Apex Construction Group"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-y-2 w-full lg:pr-0">
+                      <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+                        Agency Location
+                      </Label>
+                      <Input
+                        className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
+                        placeholder="Arlington, VA"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-y-2 w-full">
+                      <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+                        Years of Experience
+                      </Label>
+                      <Input
+                        type="number"
+                        className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
+                        placeholder="10"
+                        min="0"
+                        max="50"
+                      />
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* Row 4: Password & Confirm */}
+              <div className="flex flex-col lg:flex-row gap-y-6 lg:gap-y-0 lg:gap-x-6 mb-6 border-b border-neutral-400 py-6">
+                <div className="flex flex-col gap-y-2 w-full lg:pr-0">
+                  <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+                    Access Passphrase
+                  </Label>
+                  <Input
+                    type="password"
+                    className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
+                    placeholder="••••••••"
+                  />
+                </div>
+                <div className="flex flex-col gap-y-2 w-full">
+                  <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+                    Confirm Access Passphrase
+                  </Label>
+                  <Input
+                    type="password"
+                    className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
+                    placeholder="••••••••"
+                  />
+                </div>
+              </div>
+
+              {/* Submit Section */}
+              <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-y-4 lg:gap-y-0 lg:px-0 pt-6">
+                <p className="text-neutral-400 lg:max-w-160 uppercase font-medium lg:text-sm text-center lg:text-left leading-relaxed">
+                  By proceeding, you attest to compliance with federal
+                  acquisition regulation (FAR) &amp; Sovereign Protocols.
+                </p>
+                <motion.button
+                  whileHover={{
+                    scale: 1.02,
+                    boxShadow:
+                      "0 0 0 1px #a3a3a3, 0 8px 24px rgba(229, 229, 229, 0.4)",
+                  }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setIsSubmitting(true)}
+                  disabled={isSubmitting}
+                  className="shrink-0 lg:py-3 lg:px-8 bg-neutral-200 text-black cursor-pointer font-medium tracking-wide uppercase lg:text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? (
+                    <span className="flex items-center gap-2">
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Creating...
+                    </span>
+                  ) : activeRole === "officer" ? (
+                    "Create Officer Account"
+                  ) : (
+                    "Create Contractor Account"
+                  )}
+                </motion.button>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Sign In Link */}
+        <motion.div
+          variants={itemVariants}
+          className="flex justify-center items-center w-full lg:gap-x-1 text-neutral-400 lg:text-sm mt-8"
+        >
+          <span>Already hold a verified credential?</span>
+          <span className="border-b border-neutral-200 text-neutral-200 font-medium cursor-pointer transition-colors hover:text-neutral-100">
+            Log In
+          </span>
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+};
+
+export default SignUp;
