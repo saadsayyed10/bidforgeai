@@ -89,7 +89,7 @@ const SignUp = () => {
         whileHover="hover"
         whileTap="tap"
         onClick={() => setActiveRole(role)}
-        className="relative flex flex-col items-center gap-2 lg:flex-row lg:items-center lg:gap-4 lg:py-3 lg:px-6 text-left w-full min-h-18 transition-all duration-300"
+        className="relative flex flex-col items-center gap-2 lg:flex-row lg:items-center lg:gap-4 lg:py-3 lg:px-6 text-left w-full min-h-18 transition-all duration-300 cursor-pointer"
         style={{
           border: "1px solid #525252",
         }}
@@ -205,7 +205,6 @@ const SignUp = () => {
             variants={formVariants}
             initial="hidden"
             animate="visible"
-            exit="exit"
             className="w-full bg-neutral-800 border border-neutral-400 mt-6 overflow-hidden"
           >
             {/* Profile Picture Section */}
@@ -238,7 +237,7 @@ const SignUp = () => {
                   </Label>
                   <Input
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
-                    placeholder="John A. Doe"
+                    placeholder="Saad Sayyed"
                   />
                 </div>
                 <div className="flex flex-col gap-y-2 w-full">
@@ -248,7 +247,7 @@ const SignUp = () => {
                   <Input
                     type="email"
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
-                    placeholder="john.doe@agency.gov"
+                    placeholder="saad.sayyed@grove.gov"
                   />
                 </div>
               </div>
@@ -262,7 +261,7 @@ const SignUp = () => {
                   <Input
                     type="tel"
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
-                    placeholder="+1 (555) 000-0000"
+                    placeholder="+91 7887630243"
                   />
                 </div>
                 <div className="flex flex-col gap-y-2 w-full">
@@ -271,7 +270,7 @@ const SignUp = () => {
                   </Label>
                   <Input
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
-                    placeholder="jdoe_federal"
+                    placeholder="saad.sayyed"
                   />
                 </div>
               </div>
@@ -286,11 +285,11 @@ const SignUp = () => {
                   >
                     <div className="flex flex-col gap-y-2 w-full lg:pr-0">
                       <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
-                        City Region
+                        Region
                       </Label>
                       <Input
                         className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
-                        placeholder="Washington DC Metro"
+                        placeholder="Pune"
                       />
                     </div>
                     <div className="flex flex-col gap-y-2 w-full">
@@ -299,7 +298,7 @@ const SignUp = () => {
                       </Label>
                       <Input
                         className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
-                        placeholder="Department of Defense"
+                        placeholder="Department of Defense (Camp)"
                       />
                     </div>
                   </motion.div>
@@ -317,7 +316,7 @@ const SignUp = () => {
                       </Label>
                       <Input
                         className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
-                        placeholder="Apex Construction Group"
+                        placeholder="Grove Construction Group"
                       />
                     </div>
                     <div className="flex flex-col gap-y-2 w-full lg:pr-0">
@@ -326,7 +325,7 @@ const SignUp = () => {
                       </Label>
                       <Input
                         className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
-                        placeholder="Arlington, VA"
+                        placeholder="Kondhwa, Pune"
                       />
                     </div>
                     <div className="flex flex-col gap-y-2 w-full">
