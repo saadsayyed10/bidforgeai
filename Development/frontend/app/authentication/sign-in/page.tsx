@@ -190,7 +190,6 @@ const SignIn = () => {
             variants={formVariants}
             initial="hidden"
             animate="visible"
-            exit="exit"
             className="w-full bg-neutral-800 border border-neutral-400 overflow-hidden"
           >
             {/* Form Fields */}
