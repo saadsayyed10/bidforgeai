@@ -5,12 +5,15 @@ import { Label } from "@/components/ui/label";
 import { ShieldCheck, Loader2, Lock, AtSign } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 const SignIn = () => {
   const [activeRole, setActiveRole] = useState<"officer" | "contractor">(
     "officer",
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const router = useRouter();
 
   const containerVariants = {
     hidden: { opacity: 0, y: 30 },
@@ -89,7 +92,7 @@ const SignIn = () => {
         whileHover="hover"
         whileTap="tap"
         onClick={() => setActiveRole(role)}
-        className="relative flex flex-col items-center gap-2 lg:flex-row lg:items-center lg:gap-4 lg:py-3 lg:px-6 text-left w-full min-h-18 transition-all duration-300"
+        className="relative flex flex-row items-center gap-3 py-3 px-4 text-left w-full transition-all duration-300 cursor-pointer"
         style={{
           border: "1px solid #525252",
         }}
@@ -123,7 +126,7 @@ const SignIn = () => {
   };
 
   return (
-    <div className="flex justify-center items-center w-full min-h-screen bg-neutral-950 text-neutral-200 flex-col lg:gap-y-10 lg:px-24 lg:py-12 px-4 py-8">
+    <div className="flex justify-center items-center w-full min-h-screen bg-neutral-950 text-neutral-200 flex-col lg:px-24 lg:py-12 px-4 py-8">
       {/* Header with Role Selection */}
       <motion.div
         variants={containerVariants}
@@ -149,7 +152,7 @@ const SignIn = () => {
             label="Procurement Officer"
             role="officer"
             icon={<ShieldCheck className="w-5 h-5" />}
-            description="Federal & Municipal Acquisition Personnel"
+            description=""
           />
           <RoleButton
             label="Contractor"
@@ -169,11 +172,18 @@ const SignIn = () => {
                 />
               </svg>
             }
-            description="Verified Agency & Independent Contractors"
+            description=""
           />
         </motion.div>
+      </motion.div>
 
-        {/* Form Container */}
+      {/* Form Container */}
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="w-full max-w-md mt-6"
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={activeRole}
@@ -181,7 +191,7 @@ const SignIn = () => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="w-full bg-neutral-800 border border-neutral-400 mt-6 overflow-hidden"
+            className="w-full bg-neutral-800 border border-neutral-400 overflow-hidden"
           >
             {/* Form Fields */}
             <div className="lg:px-6 lg:pt-8 px-4 py-4 space-y-6">
@@ -194,11 +204,7 @@ const SignIn = () => {
                   <Input
                     type="text"
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0 pl-10"
-                    placeholder={
-                      activeRole === "officer"
-                        ? "john.doe@agency.gov"
-                        : "jdoe_contractor"
-                    }
+                    placeholder="saad.sayyed"
                     autoComplete="username"
                   />
                   <AtSign className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-500 pointer-events-none" />
@@ -252,7 +258,10 @@ const SignIn = () => {
           className="flex justify-center items-center w-full lg:gap-x-1 text-neutral-400 lg:text-sm mt-8"
         >
           <span>Require a verified credential?</span>
-          <span className="border-b border-neutral-200 text-neutral-200 font-medium cursor-pointer transition-colors hover:text-neutral-100 ml-1">
+          <span
+            onClick={() => router.replace("/authentication/sign-up")}
+            className="border-b border-neutral-200 text-neutral-200 font-medium cursor-pointer transition-colors hover:text-neutral-100 ml-1"
+          >
             Sign Up
           </span>
         </motion.div>

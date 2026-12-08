@@ -5,12 +5,15 @@ import { Label } from "@/components/ui/label";
 import { Camera, ShieldCheck, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 const SignUp = () => {
   const [activeRole, setActiveRole] = useState<"officer" | "contractor">(
     "officer",
   );
+
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const router = useRouter();
 
   const containerVariants = {
     hidden: { opacity: 0, y: 30 },
@@ -247,7 +250,11 @@ const SignUp = () => {
                   <Input
                     type="email"
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
-                    placeholder="saad.sayyed@grove.gov"
+                    placeholder={
+                      activeRole === "officer"
+                        ? "saad.sayyed@grove.gov"
+                        : "saad.sayyed@grove.agency"
+                    }
                   />
                 </div>
               </div>
@@ -407,7 +414,10 @@ const SignUp = () => {
           className="flex justify-center items-center w-full lg:gap-x-1 text-neutral-400 lg:text-sm mt-8"
         >
           <span>Already hold a verified credential?</span>
-          <span className="border-b border-neutral-200 text-neutral-200 font-medium cursor-pointer transition-colors hover:text-neutral-100">
+          <span
+            onClick={() => router.replace("/authentication/sign-in")}
+            className="border-b border-neutral-200 text-neutral-200 font-medium cursor-pointer transition-colors hover:text-neutral-100"
+          >
             Log In
           </span>
         </motion.div>
