@@ -143,6 +143,10 @@ const SignUp = () => {
   };
 
   const handleOfficerSignUp = async () => {
+    if (!name || !email || !contact || !username || !region || !branch) {
+      // TODO: Toast
+    }
+
     setLoading(true);
     try {
       const data = {
