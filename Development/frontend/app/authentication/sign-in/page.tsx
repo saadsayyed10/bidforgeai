@@ -4,15 +4,22 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ShieldCheck, Loader2, Lock, AtSign } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "@/components/ui/toast";
+import { loginOfficerAccountAPI } from "@/api/officer.api";
 
 const SignIn = () => {
+  const [cred, setCred] = useState<string>("");
+
+  const [email, setEmail] = useState<string>("");
+  const [username, setUsername] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+
   const [activeRole, setActiveRole] = useState<"officer" | "contractor">(
     "officer",
   );
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
   const containerVariants = {
@@ -125,6 +132,62 @@ const SignIn = () => {
     );
   };
 
+  useEffect(() => {
+    if (cred.includes("@")) {
+      setEmail(cred);
+    } else {
+      setEmail("");
+    }
+
+    if (!cred.includes("@")) {
+      setUsername(cred);
+    } else {
+      setUsername("");
+    }
+  }, [cred, setEmail, setUsername]);
+
+  const handleLoginOfficer = async () => {
+    if (!cred || !password) {
+      toast.add({
+        type: "error",
+        description:
+          "Please enter your credentials to login to the application.",
+      });
+
+      return;
+    }
+
+    const data = { email, username, password };
+    setLoading(true);
+    try {
+      await loginOfficerAccountAPI(data)
+        .then((res) => {
+          console.log(res.data);
+
+          setCred("");
+          setEmail("");
+          setUsername("");
+          setPassword("");
+
+          // TODO: Assign token
+          router.replace("/account-verification");
+        })
+        .catch((error) => {
+          toast.add({
+            type: "error",
+            description: error?.response?.data?.error + ".",
+          });
+        });
+    } catch (error: any) {
+      toast.add({
+        type: "error",
+        description: error.message,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="flex justify-center items-center w-full min-h-screen bg-neutral-950 text-neutral-200 flex-col lg:px-24 lg:py-12 px-4 py-8">
       {/* Header with Role Selection */}
@@ -201,10 +264,10 @@ const SignIn = () => {
                 </Label>
                 <div className="relative">
                   <Input
-                    type="text"
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0 pl-10"
                     placeholder="saad.sayyed"
-                    autoComplete="username"
+                    value={cred}
+                    onChange={(e) => setCred(e.target.value)}
                   />
                   <AtSign className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-500 pointer-events-none" />
                 </div>
@@ -220,7 +283,8 @@ const SignIn = () => {
                     type="password"
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0 pl-10"
                     placeholder="••••••••"
-                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                   />
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-500 pointer-events-none" />
                 </div>
@@ -234,11 +298,11 @@ const SignIn = () => {
                     "0 0 0 1px #a3a3a3, 0 8px 24px rgba(229, 229, 229, 0.4)",
                 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => setIsSubmitting(true)}
-                disabled={isSubmitting}
+                onClick={handleLoginOfficer}
+                disabled={loading}
                 className="w-full lg:py-3 lg:px-8 bg-neutral-200 text-black cursor-pointer font-medium tracking-wide uppercase lg:text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isSubmitting ? (
+                {loading ? (
                   <span className="flex items-center justify-center gap-2">
                     <Loader2 className="w-4 h-4 animate-spin" />
                     Signing in...
