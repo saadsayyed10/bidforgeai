@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import { Camera, ShieldCheck, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AgencyType } from "@/types/contractor.type";
 import { registerOfficerAccountAPI } from "@/api/officer.api";
@@ -149,6 +149,10 @@ const SignUp = () => {
       </motion.button>
     );
   };
+
+  useEffect(() => {
+    setUsername(email.split("@")[0]);
+  }, [email, username]);
 
   const handleOfficerSignUp = async () => {
     if (!name || !email || !contact || !username || !region || !branch) {
