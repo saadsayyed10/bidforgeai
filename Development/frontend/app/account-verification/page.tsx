@@ -3,10 +3,12 @@
 import { Hourglass, HourglassCog, ShieldCheck, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
 
 const AccountVerification = () => {
+  const { logout } = useAuth();
+
   const [isSigningOut, setIsSigningOut] = useState(false);
-  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const containerVariants = {
     hidden: { opacity: 0, y: 30 },
@@ -27,6 +29,16 @@ const AccountVerification = () => {
       y: 0,
       transition: { duration: 0.5, ease: "easeOut" as const },
     },
+  };
+
+  const handleLogout = async () => {
+    setIsSigningOut(true);
+
+    setTimeout(() => {
+      setIsSigningOut(false);
+    }, 3000);
+
+    logout();
   };
 
   return (
@@ -162,7 +174,7 @@ const AccountVerification = () => {
                 scale: 1.02,
               }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => setIsSigningOut(true)}
+              onClick={handleLogout}
               disabled={isSigningOut}
               className="shrink-0 lg:py-3 lg:px-8 bg-neutral-200 text-black cursor-pointer font-medium tracking-wide uppercase lg:text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed lg:w-60 w-full sm:w-auto"
             >

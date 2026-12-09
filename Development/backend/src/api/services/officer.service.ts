@@ -56,11 +56,6 @@ export const loginOfficerService = async (data: LoginOfficerType) => {
       "Entered password is incorrect. If you have forgetten your password, please reset your password",
     );
 
-  if (officer?.verification === false)
-    throw new Error(
-      "Your account is in verification, please wait until we approve it in 24 to 72 hours",
-    );
-
   const token = generateOfficerToken(officer.id);
 
   return token;
