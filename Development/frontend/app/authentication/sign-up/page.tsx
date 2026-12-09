@@ -150,10 +150,6 @@ const SignUp = () => {
     );
   };
 
-  useEffect(() => {
-    setUsername(email.split("@")[0]);
-  }, [email, username]);
-
   const handleOfficerSignUp = async () => {
     if (!name || !email || !contact || !username || !region || !branch) {
       toast.add({
@@ -269,7 +265,7 @@ const SignUp = () => {
             description: res.data.message,
           });
 
-          router.push("/sign-in");
+          router.replace("/authentication/sign-in");
         })
         .catch((error) => {
           console.log(error?.response?.status);
@@ -446,6 +442,9 @@ const SignUp = () => {
                     placeholder="saad.sayyed"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
+                    onClick={() => {
+                      setUsername(email.split("@")[0]);
+                    }}
                   />
                 </div>
               </div>
