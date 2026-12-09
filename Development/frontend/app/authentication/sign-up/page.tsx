@@ -2,12 +2,20 @@
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Camera, ShieldCheck, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AgencyType } from "@/types/contractor.type";
 import { registerOfficerAccountAPI } from "@/api/officer.api";
+import { toast } from "@/components/ui/toast";
 
 const SignUp = () => {
   const [name, setName] = useState<string>("");
@@ -144,7 +152,83 @@ const SignUp = () => {
 
   const handleOfficerSignUp = async () => {
     if (!name || !email || !contact || !username || !region || !branch) {
-      // TODO: Toast
+      toast.add({
+        type: "error",
+        description: "Please enter all the required details.",
+      });
+
+      return;
+    }
+
+    if (!email.includes("@")) {
+      toast.add({
+        type: "error",
+        description: "Please enter a valid email.",
+      });
+
+      return;
+    }
+
+    if (contact.length != 10) {
+      toast.add({
+        type: "error",
+        description:
+          "Please enter a valid 10-digit Indian mobile phone number.",
+      });
+
+      return;
+    }
+
+    if (!Number(contact)) {
+      toast.add({
+        type: "error",
+        description:
+          "Alphabets or Special signs are not accepted in Indian mobile phone number.",
+      });
+
+      return;
+    }
+
+    if (
+      username.includes("@") ||
+      username.includes("~") ||
+      username.includes("/") ||
+      username.includes("|") ||
+      username.includes("-") ||
+      username.includes("+") ||
+      username.includes("*") ||
+      username.includes("<") ||
+      username.includes(">") ||
+      username.includes(":") ||
+      username.includes(";") ||
+      username.includes("(") ||
+      username.includes(")") ||
+      username.includes("{") ||
+      username.includes("}") ||
+      username.includes("[") ||
+      username.includes("]") ||
+      username.includes("%") ||
+      username.includes("&") ||
+      username.includes("#") ||
+      username.includes("^") ||
+      username.includes("$")
+    ) {
+      toast.add({
+        type: "error",
+        description: `Only "." sign is allowed to be used to set the username.`,
+      });
+
+      return;
+    }
+
+    if (!password || password.length <= 7) {
+      toast.add({
+        type: "error",
+        description:
+          "Please enter a strong password over or more than 8 characters.",
+      });
+
+      return;
     }
 
     setLoading(true);
@@ -175,10 +259,20 @@ const SignUp = () => {
           setPassword("");
           setConfirmPassword("");
           setProfilePictureUrl("");
+
+          toast.add({
+            type: "success",
+            description: res.data.message,
+          });
+
+          router.push("/sign-in");
         })
         .catch((error) => {
           console.log(error?.response?.status);
-          console.log(error?.response?.data?.error);
+          toast.add({
+            type: "error",
+            description: error?.response?.data?.error + ".",
+          });
         });
     } catch (error: any) {
       console.log(error.message);
@@ -273,6 +367,7 @@ const SignUp = () => {
             className="w-full bg-neutral-800 border border-neutral-400 mt-6 overflow-hidden"
           >
             {/* Profile Picture Section */}
+            {/* TODO: Supabase bucket uploading... */}
             <div className="flex justify-start items-center w-full gap-x-4 lg:pb-6 lg:px-6 border-b border-neutral-400 px-4 py-4">
               <motion.button
                 whileHover={{ scale: 1.02 }}
@@ -333,6 +428,7 @@ const SignUp = () => {
                   <Input
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
                     placeholder="+91 7887630243"
+                    maxLength={10}
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
                   />
@@ -362,23 +458,85 @@ const SignUp = () => {
                       <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
                         Region
                       </Label>
-                      <Input
-                        className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
-                        placeholder="Pune"
+                      <Select
                         value={region}
-                        onChange={(e) => setRegion(e.target.value)}
-                      />
+                        onValueChange={(value) => setRegion(value ?? "")}
+                      >
+                        <SelectTrigger className="w-full rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0">
+                          <SelectValue placeholder="Select region" />
+                        </SelectTrigger>
+                        <SelectContent className="rounded-none border-neutral-400 bg-neutral-950 text-neutral-200">
+                          <SelectItem
+                            value="Pune"
+                            className="rounded-none focus:bg-neutral-200 focus:text-neutral-200"
+                          >
+                            Pune
+                          </SelectItem>
+                          <SelectItem
+                            value="Mumbai"
+                            className="rounded-none focus:bg-neutral-200 focus:text-neutral-200"
+                          >
+                            Mumbai
+                          </SelectItem>
+                          <SelectItem
+                            value="Shillong"
+                            className="rounded-none focus:bg-neutral-200 focus:text-neutral-200"
+                          >
+                            Shillong
+                          </SelectItem>
+                          <SelectItem
+                            value="Pelling"
+                            className="rounded-none focus:bg-neutral-200 focus:text-neutral-200"
+                          >
+                            Pelling
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
                     </div>
                     <div className="flex flex-col gap-y-2 w-full">
                       <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
                         Government Branch
                       </Label>
-                      <Input
-                        className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
-                        placeholder="Department of Defense (Camp)"
+                      <Select
                         value={branch}
-                        onChange={(e) => setBranch(e.target.value)}
-                      />
+                        onValueChange={(value) => setBranch(value ?? "")}
+                      >
+                        <SelectTrigger className="w-full rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0">
+                          <SelectValue placeholder="Select branch" />
+                        </SelectTrigger>
+                        <SelectContent className="rounded-none border-neutral-400 bg-neutral-950 text-neutral-200">
+                          <SelectItem
+                            value="Department of Defense"
+                            className="rounded-none focus:bg-neutral-200 focus:text-neutral-200"
+                          >
+                            Department of Defense
+                          </SelectItem>
+                          <SelectItem
+                            value="Department of Health & Human Services"
+                            className="rounded-none focus:bg-neutral-200 focus:text-neutral-200"
+                          >
+                            Department of Health &amp; Human Services
+                          </SelectItem>
+                          <SelectItem
+                            value="Department of Transportation"
+                            className="rounded-none focus:bg-neutral-200 focus:text-neutral-200"
+                          >
+                            Department of Transportation
+                          </SelectItem>
+                          <SelectItem
+                            value="Department of Education"
+                            className="rounded-none focus:bg-neutral-200 focus:text-neutral-200"
+                          >
+                            Department of Education
+                          </SelectItem>
+                          <SelectItem
+                            value="Department of Energy"
+                            className="rounded-none focus:bg-neutral-200 focus:text-neutral-200"
+                          >
+                            Department of Energy
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
                     </div>
                   </motion.div>
                 )}
