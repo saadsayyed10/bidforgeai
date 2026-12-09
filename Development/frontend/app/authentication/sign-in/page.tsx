@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "@/components/ui/toast";
 import { loginOfficerAccountAPI } from "@/api/officer.api";
+import { useAuth } from "@/hooks/useAuth";
 
 const SignIn = () => {
   const [cred, setCred] = useState<string>("");
@@ -15,6 +16,8 @@ const SignIn = () => {
   const [email, setEmail] = useState<string>("");
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+
+  const { setToken } = useAuth();
 
   const [activeRole, setActiveRole] = useState<"officer" | "contractor">(
     "officer",
@@ -169,8 +172,8 @@ const SignIn = () => {
           setUsername("");
           setPassword("");
 
-          // TODO: Assign token
-          router.replace("/account-verification");
+          setToken(res.data.token);
+          router.push("/sso-callback/officer");
         })
         .catch((error) => {
           toast.add({

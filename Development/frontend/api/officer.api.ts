@@ -9,3 +9,11 @@ export const registerOfficerAccountAPI = async (data: RegisterOfficerType) => {
 export const loginOfficerAccountAPI = async (data: LoginOfficerType) => {
   return axios.post(`${apiUrl}/officer/signin`, data);
 };
+
+export const fetchOfficerAccountAPI = async (token: string) => {
+  return axios.get(`${apiUrl}/officer/profile`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+};
