@@ -6,13 +6,30 @@ import { Camera, ShieldCheck, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { AgencyType } from "@/types/contractor.type";
+import { registerOfficerAccountAPI } from "@/api/officer.api";
 
 const SignUp = () => {
+  const [name, setName] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
+  const [contact, setContact] = useState<string>("");
+  const [username, setUsername] = useState<string>("");
+  const [region, setRegion] = useState<string>(""); // Officer only
+  const [branch, setBranch] = useState<string>(""); // Officer only
+  const [agency, setAgency] = useState<AgencyType>({
+    //
+    name: "",
+    yoe: "",
+    location: "",
+  });
+  const [password, setPassword] = useState<string>("");
+  const [confirmPassword, setConfirmPassword] = useState<string>("");
+  const [ProfilePictureUrl, setProfilePictureUrl] = useState<string>("");
+
   const [activeRole, setActiveRole] = useState<"officer" | "contractor">(
     "officer",
   );
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
   const containerVariants = {
@@ -123,6 +140,47 @@ const SignUp = () => {
         )}
       </motion.button>
     );
+  };
+
+  const handleOfficerSignUp = async () => {
+    setLoading(true);
+    try {
+      const data = {
+        name,
+        email,
+        contact: Number(contact),
+        username,
+        region,
+        branch,
+        password,
+        ProfilePictureUrl,
+      };
+
+      await registerOfficerAccountAPI(data)
+        .then((res) => {
+          console.log(res.status);
+          console.log(res.data.message);
+
+          setName("");
+          setEmail("");
+          setContact("");
+          setUsername("");
+          setRegion("");
+          setUsername("");
+          setBranch("");
+          setPassword("");
+          setConfirmPassword("");
+          setProfilePictureUrl("");
+        })
+        .catch((error) => {
+          console.log(error?.response?.status);
+          console.log(error?.response?.data?.error);
+        });
+    } catch (error: any) {
+      console.log(error.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -241,6 +299,8 @@ const SignUp = () => {
                   <Input
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
                     placeholder="Saad Sayyed"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                   />
                 </div>
                 <div className="flex flex-col gap-y-2 w-full">
@@ -248,13 +308,14 @@ const SignUp = () => {
                     Official Email
                   </Label>
                   <Input
-                    type="email"
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
                     placeholder={
                       activeRole === "officer"
                         ? "saad.sayyed@grove.gov"
                         : "saad.sayyed@grove.agency"
                     }
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
               </div>
@@ -266,9 +327,10 @@ const SignUp = () => {
                     Contact Phone
                   </Label>
                   <Input
-                    type="tel"
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
                     placeholder="+91 7887630243"
+                    value={contact}
+                    onChange={(e) => setContact(e.target.value)}
                   />
                 </div>
                 <div className="flex flex-col gap-y-2 w-full">
@@ -278,6 +340,8 @@ const SignUp = () => {
                   <Input
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
                     placeholder="saad.sayyed"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
                   />
                 </div>
               </div>
@@ -297,6 +361,8 @@ const SignUp = () => {
                       <Input
                         className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
                         placeholder="Pune"
+                        value={region}
+                        onChange={(e) => setRegion(e.target.value)}
                       />
                     </div>
                     <div className="flex flex-col gap-y-2 w-full">
@@ -306,6 +372,8 @@ const SignUp = () => {
                       <Input
                         className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
                         placeholder="Department of Defense (Camp)"
+                        value={branch}
+                        onChange={(e) => setBranch(e.target.value)}
                       />
                     </div>
                   </motion.div>
@@ -324,6 +392,8 @@ const SignUp = () => {
                       <Input
                         className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
                         placeholder="Grove Construction Group"
+                        // value={agency.name}
+                        // onChange={(e) => setAgency({ name: e.target.value })}
                       />
                     </div>
                     <div className="flex flex-col gap-y-2 w-full lg:pr-0">
@@ -333,6 +403,10 @@ const SignUp = () => {
                       <Input
                         className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
                         placeholder="Kondhwa, Pune"
+                        // value={agency.location}
+                        // onChange={(e) =>
+                        //   setAgency({ location: e.target.value })
+                        // }
                       />
                     </div>
                     <div className="flex flex-col gap-y-2 w-full">
@@ -345,6 +419,8 @@ const SignUp = () => {
                         placeholder="10"
                         min="0"
                         max="50"
+                        // value={agency.yoe}
+                        // onChange={(e) => setAgency({ yoe: e.target.value })}
                       />
                     </div>
                   </motion.div>
@@ -361,6 +437,8 @@ const SignUp = () => {
                     type="password"
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
                     placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                   />
                 </div>
                 <div className="flex flex-col gap-y-2 w-full">
@@ -371,6 +449,8 @@ const SignUp = () => {
                     type="password"
                     className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
                     placeholder="••••••••"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
                   />
                 </div>
               </div>
@@ -388,14 +468,18 @@ const SignUp = () => {
                       "0 0 0 1px #a3a3a3, 0 8px 24px rgba(229, 229, 229, 0.4)",
                   }}
                   whileTap={{ scale: 0.98 }}
-                  onClick={() => setIsSubmitting(true)}
-                  disabled={isSubmitting}
+                  onClick={
+                    activeRole == "officer"
+                      ? handleOfficerSignUp
+                      : () => console.log("Create handler for contractor")
+                  }
+                  disabled={loading}
                   className="shrink-0 lg:py-3 lg:px-8 bg-neutral-200 text-black cursor-pointer font-medium tracking-wide uppercase lg:text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {isSubmitting ? (
+                  {loading ? (
                     <span className="flex items-center gap-2">
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      Creating...
+                      Creating Account
                     </span>
                   ) : activeRole === "officer" ? (
                     "Create Officer Account"
