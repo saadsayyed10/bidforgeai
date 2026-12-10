@@ -98,6 +98,8 @@ export const useUser = create<User>((set) => ({
   },
 
   hydrate: () => {
+    if (typeof window === "undefined") return;
+
     const id = localStorage.getItem("id");
     const name = localStorage.getItem("name");
     const email = localStorage.getItem("email");
@@ -150,4 +152,6 @@ export const useUser = create<User>((set) => ({
   },
 }));
 
-useUser.getState().hydrate();
+if (typeof window !== "undefined") {
+  useUser.getState().hydrate();
+}
