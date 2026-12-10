@@ -68,7 +68,8 @@
 
 **Environment**: Node.js.
 
-**Frontend**: React Native, Expo, Nativewind, Axios.<br />
+**Frontend**: Next.js, TailwindCSS, ShadCN.<br />
+**Network**: Axios.<br />
 **State Management**: Zustand.<br />
 **BLOB Storage**: Supabase Buckets.
 
@@ -84,4 +85,4 @@
 
 **Database & Vector Database**: PostgreSQL + pgVector.
 
-**Deployment**: EAS, Supabase, Render.
+**Deployment**: Vercel, Supabase, Render.

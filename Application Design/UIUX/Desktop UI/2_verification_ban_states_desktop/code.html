@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GOVPROCURE AI // Verification &amp; Clearance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#ffffff",
+            "on-primary-container": "#636565",
+            "surface-container-low": "#1c1b1b",
+            "secondary-container": "#4a4b4e",
+            "inverse-on-surface": "#313030",
+            "primary-container": "#e2e2e2",
+            "tertiary-container": "#e3e1ec",
+            "on-secondary-fixed-variant": "#454749",
+            "tertiary-fixed": "#e3e1ec",
+            "outline": "#8e9192",
+            "surface": "#131313",
+            "error-container": "#93000a",
+            "on-tertiary-fixed": "#1a1b22",
+            "on-error-container": "#ffdad6",
+            "on-secondary": "#2f3033",
+            "surface-container": "#201f1f",
+            "inverse-primary": "#5d5f5f",
+            "on-secondary-fixed": "#1a1c1e",
+            "error": "#ffb4ab",
+            "outline-variant": "#444748",
+            "on-error": "#690005",
+            "tertiary-fixed-dim": "#c6c5cf",
+            "on-surface-variant": "#c4c7c8",
+            "on-primary": "#2f3131",
+            "surface-container-highest": "#353534",
+            "on-surface": "#e5e2e1",
+            "surface-variant": "#353534",
+            "on-secondary-container": "#bbbbbe",
+            "secondary-fixed": "#e2e2e5",
+            "primary-fixed-dim": "#c6c6c7",
+            "surface-container-lowest": "#0e0e0e",
+            "secondary": "#c6c6c9",
+            "surface-bright": "#3a3939",
+            "tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#454747",
+            "primary-fixed": "#e2e2e2",
+            "on-tertiary-container": "#63646c",
+            "surface-dim": "#131313",
+            "on-tertiary": "#2f3038",
+            "background": "#131313",
+            "on-primary-fixed": "#1a1c1c",
+            "inverse-surface": "#e5e2e1",
+            "surface-container-high": "#2a2a2a",
+            "on-background": "#e5e2e1",
+            "secondary-fixed-dim": "#c6c6c9",
+            "surface-tint": "#c6c6c7",
+            "on-tertiary-fixed-variant": "#46464e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "space-xl": "1.5rem",
+            "space-lg": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "label-mono-lg": ["JetBrains Mono"],
+            "data-metric": ["JetBrains Mono"],
+            "body-sm": ["Geist"],
+            "headline-sm": ["Geist"],
+            "display": ["Geist"],
+            "body-lg": ["Geist"],
+            "label-mono-sm": ["JetBrains Mono"],
+            "headline-lg": ["Geist"]
+          },
+          "fontSize": {
+            "label-mono-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "data-metric": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-mono-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary selection:text-on-primary">
+<header class="bg-surface dark:bg-surface docked full-width top-0 border-b border-outline-variant dark:border-outline-variant flat no shadows sticky z-40">
+<div class="flex justify-between items-center w-full px-8 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">shield</span>
+<span class="font-label-mono-lg text-label-mono-lg font-bold tracking-wider text-primary dark:text-primary">GOVPROCURE AI</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">ENCLAVE: FEDRAMP HIGH</span>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col justify-center w-full max-w-3xl mx-auto px-8 py-12">
+<div class="grid grid-cols-2 border border-outline-variant bg-surface-container-lowest mb-6">
+<button class="py-3 px-4 text-left border-r border-outline-variant bg-surface-container text-primary flex items-center justify-between transition-colors duration-150" id="tab-verification" onclick="switchState('verification')" type="button">
+<span class="font-label-mono-lg text-label-mono-lg">01 // VERIFICATION WAIT</span>
+<span class="w-2 h-2 bg-primary"></span>
+</button>
+<button class="py-3 px-4 text-left bg-surface-container-lowest text-on-surface-variant hover:text-primary hover:bg-surface-container flex items-center justify-between transition-colors duration-150" id="tab-lockout" onclick="switchState('lockout')" type="button">
+<span class="font-label-mono-lg text-label-mono-lg">02 // SECURITY LOCKOUT</span>
+<span class="w-2 h-2 border border-outline-variant"></span>
+</button>
+</div>
+<section class="bg-surface-container-low border border-outline-variant" id="panel-verification">
+<div class="flex items-center justify-between px-6 py-3.5 border-b border-outline-variant bg-surface-container-lowest">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">PROTOCOL 12-REV / CLEARANCE STAGE 02</span>
+<span class="px-2 py-0.5 rounded-full border border-outline bg-surface-container text-on-surface font-label-mono-sm text-label-mono-sm">TRIAGE ACTIVE</span>
+</div>
+<div class="p-8">
+<div class="flex items-center justify-between mb-6 pb-6 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 border border-outline-variant bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[24px]">hourglass_top</span>
+</div>
+<div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1">CLEARANCE PIPELINE</div>
+<div class="flex items-center gap-1.5">
+<span class="w-6 h-1 bg-primary"></span>
+<span class="w-6 h-1 bg-primary"></span>
+<span class="w-6 h-1 bg-surface-container-highest"></span>
+<span class="w-6 h-1 bg-surface-container-highest"></span>
+</div>
+</div>
+</div>
+<span class="font-label-mono-lg text-label-mono-lg text-primary">STAGE 2/4</span>
+</div>
+<div class="mb-8">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Account Pending Authorization</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Your federal procurement credentials are undergoing multi-tier verification by the Application Management Team and Municipal Security Oversight. Standard clearance adjudication completes within 12–24 business hours.
+          </p>
+</div>
+<div class="grid grid-cols-3 border border-outline-variant bg-surface-container-lowest mb-6">
+<div class="p-4 border-r border-outline-variant">
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1">ACCOUNT ID</div>
+<div class="font-label-mono-lg text-label-mono-lg text-primary">GP-8842-OFFICER</div>
+</div>
+<div class="p-4 border-r border-outline-variant">
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1">VERIFICATION QUEUE</div>
+<div class="font-label-mono-lg text-label-mono-lg text-primary">POS #04 // CENT-DIST</div>
+</div>
+<div class="p-4">
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1">ENCLAVE HASH</div>
+<div class="font-label-mono-lg text-label-mono-lg text-primary">0x8F92...C19B</div>
+</div>
+</div>
+<div class="border border-outline-variant bg-surface-container p-4 mb-8 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">verified_user</span>
+<div>
+<div class="font-label-mono-sm text-label-mono-sm text-primary mb-1">HARDWARE SECURE ENCLAVE NOTICE</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Session telemetry and PIV/CAC attestation keys are bound to this hardware enclave. Do not clear local cryptographic storage while clearance is in triage.
+            </p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-3 px-5 bg-primary text-on-primary rounded-lg font-body-sm text-body-sm font-semibold hover:bg-primary-container transition-colors duration-150 flex items-center justify-center gap-2" id="btn-check-status" onclick="pulseStatus()" type="button">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+<span id="status-btn-label">Check Status Update</span>
+</button>
+<button class="py-3 px-5 bg-surface-container-low border border-outline-variant text-primary rounded-lg font-body-sm text-body-sm font-medium hover:bg-surface-container hover:border-outline transition-colors duration-150 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Return to Sign In</span>
+</button>
+</div>
+</div>
+</section>
+<section class="hidden bg-surface-container-low border border-outline-variant" id="panel-lockout">
+<div class="flex items-center justify-between px-6 py-3.5 border-b border-outline-variant bg-surface-container-lowest">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">PROTOCOL 99-SEC / ACCESS TERMINATED</span>
+<span class="px-2 py-0.5 rounded-full border border-error bg-error-container text-on-error-container font-label-mono-sm text-label-mono-sm">LOCKOUT ENFORCED</span>
+</div>
+<div class="p-8">
+<div class="flex items-center justify-between mb-6 pb-6 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 border border-error bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-[24px]">gpp_bad</span>
+</div>
+<div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1">ENCLAVE STATUS</div>
+<div class="flex items-center gap-1.5">
+<span class="w-6 h-1 bg-error"></span>
+<span class="w-6 h-1 bg-surface-container-highest"></span>
+<span class="w-6 h-1 bg-surface-container-highest"></span>
+<span class="w-6 h-1 bg-surface-container-highest"></span>
+</div>
+</div>
+</div>
+<span class="font-label-mono-lg text-label-mono-lg text-error">ERR-403-SEC</span>
+</div>
+<div class="mb-8">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Security Lockout Active</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Access for this officer credential has been suspended following anomalous enclave attestation or failed clearance verification. Escalate to your Agency Security Officer for manual re-provisioning.
+          </p>
+</div>
+<div class="grid grid-cols-3 border border-outline-variant bg-surface-container-lowest mb-6">
+<div class="p-4 border-r border-outline-variant">
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1">ACCOUNT ID</div>
+<div class="font-label-mono-lg text-label-mono-lg text-primary">GP-8842-OFFICER</div>
+</div>
+<div class="p-4 border-r border-outline-variant">
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1">INCIDENT CODE</div>
+<div class="font-label-mono-lg text-label-mono-lg text-error">SEC-REV-099</div>
+</div>
+<div class="p-4">
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1">ENCLAVE HASH</div>
+<div class="font-label-mono-lg text-label-mono-lg text-primary">0x8F92...C19B</div>
+</div>
+</div>
+<div class="border border-dashed border-outline bg-surface-container p-4 mb-8 flex items-start gap-3">
+<span class="material-symbols-outlined text-error text-[18px] mt-0.5">policy</span>
+<div>
+<div class="font-label-mono-sm text-label-mono-sm text-error mb-1">MANDATORY AUDIT LOGGING</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              This lockout event and originating IP fingerprint have been committed to the immutable Federal Procurement Audit Ledger.
+            </p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-3 px-5 bg-surface-container-low border border-dashed border-outline text-primary rounded-lg font-body-sm text-body-sm font-semibold hover:bg-surface-container transition-colors duration-150 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+<span>Request Security Override</span>
+</button>
+<button class="py-3 px-5 bg-surface-container-low border border-outline-variant text-primary rounded-lg font-body-sm text-body-sm font-medium hover:bg-surface-container hover:border-outline transition-colors duration-150 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Return to Sign In</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="border-t border-outline-variant bg-surface-container-lowest py-4 px-8">
+<div class="max-w-7xl mx-auto text-center">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+        GOVPROCURE AUDIT ENCLAVE // LOG RECORDED • FIPS-140-3 COMPLIANT VERIFICATION ENDPOINT
+      </span>
+</div>
+</footer>
+<script>
+    function switchState(state) {
+      const tabVer = document.getElementById('tab-verification');
+      const tabLock = document.getElementById('tab-lockout');
+      const panelVer = document.getElementById('panel-verification');
+      const panelLock = document.getElementById('panel-lockout');
+
+      if (state === 'verification') {
+        panelVer.classList.remove('hidden');
+        panelLock.classList.add('hidden');
+
+        tabVer.classList.add('bg-surface-container', 'text-primary');
+        tabVer.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+        tabVer.querySelector('span:last-child').className = 'w-2 h-2 bg-primary';
+
+        tabLock.classList.remove('bg-surface-container', 'text-primary');
+        tabLock.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        tabLock.querySelector('span:last-child').className = 'w-2 h-2 border border-outline-variant';
+      } else {
+        panelLock.classList.remove('hidden');
+        panelVer.classList.add('hidden');
+
+        tabLock.classList.add('bg-surface-container', 'text-primary');
+        tabLock.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+        tabLock.querySelector('span:last-child').className = 'w-2 h-2 bg-error';
+
+        tabVer.classList.remove('bg-surface-container', 'text-primary');
+        tabVer.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        tabVer.querySelector('span:last-child').className = 'w-2 h-2 border border-outline-variant';
+      }
+    }
+
+    function pulseStatus() {
+      const label = document.getElementById('status-btn-label');
+      label.textContent = 'Querying Enclave...';
+      setTimeout(() => {
+        label.textContent = 'Check Status Update';
+      }, 1000);
+    }
+  </script>
+</body></html>

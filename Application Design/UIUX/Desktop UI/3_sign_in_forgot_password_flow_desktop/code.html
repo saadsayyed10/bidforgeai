@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GOVPROCURE AI — Enclave Authentication &amp; Credential Recovery</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#ffffff",
+            "on-primary-container": "#636565",
+            "surface-container-low": "#1c1b1b",
+            "secondary-container": "#4a4b4e",
+            "inverse-on-surface": "#313030",
+            "primary-container": "#e2e2e2",
+            "tertiary-container": "#e3e1ec",
+            "on-secondary-fixed-variant": "#454749",
+            "tertiary-fixed": "#e3e1ec",
+            "outline": "#8e9192",
+            "surface": "#131313",
+            "error-container": "#93000a",
+            "on-tertiary-fixed": "#1a1b22",
+            "on-error-container": "#ffdad6",
+            "on-secondary": "#2f3033",
+            "surface-container": "#201f1f",
+            "inverse-primary": "#5d5f5f",
+            "on-secondary-fixed": "#1a1c1e",
+            "error": "#ffb4ab",
+            "outline-variant": "#444748",
+            "on-error": "#690005",
+            "tertiary-fixed-dim": "#c6c5cf",
+            "on-surface-variant": "#c4c7c8",
+            "on-primary": "#2f3131",
+            "surface-container-highest": "#353534",
+            "on-surface": "#e5e2e1",
+            "surface-variant": "#353534",
+            "on-secondary-container": "#bbbbbe",
+            "secondary-fixed": "#e2e2e5",
+            "primary-fixed-dim": "#c6c6c7",
+            "surface-container-lowest": "#0e0e0e",
+            "secondary": "#c6c6c9",
+            "surface-bright": "#3a3939",
+            "tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#454747",
+            "primary-fixed": "#e2e2e2",
+            "on-tertiary-container": "#63646c",
+            "surface-dim": "#131313",
+            "on-tertiary": "#2f3038",
+            "background": "#131313",
+            "on-primary-fixed": "#1a1c1c",
+            "inverse-surface": "#e5e2e1",
+            "surface-container-high": "#2a2a2a",
+            "on-background": "#e5e2e1",
+            "secondary-fixed-dim": "#c6c6c9",
+            "surface-tint": "#c6c6c7",
+            "on-tertiary-fixed-variant": "#46464e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "space-xl": "1.5rem",
+            "space-lg": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "label-mono-lg": [
+              "JetBrains Mono"
+            ],
+            "data-metric": [
+              "JetBrains Mono"
+            ],
+            "body-sm": [
+              "Geist"
+            ],
+            "headline-sm": [
+              "Geist"
+            ],
+            "display": [
+              "Geist"
+            ],
+            "body-lg": [
+              "Geist"
+            ],
+            "label-mono-sm": [
+              "JetBrains Mono"
+            ],
+            "headline-lg": [
+              "Geist"
+            ]
+          },
+          "fontSize": {
+            "label-mono-lg": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ],
+            "data-metric": [
+              "20px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "display": [
+              "32px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.03em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "15px",
+              {
+                "lineHeight": "22px",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "label-mono-sm": [
+              "10px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.06em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "24px",
+              {
+                "lineHeight": "30px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-sm text-body-sm min-h-screen flex flex-col antialiased selection:bg-primary selection:text-on-primary">
+<!-- Minimal TopNavBar -->
+<header class="bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant sticky top-0 z-30">
+<div class="flex justify-between items-center w-full px-8 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="shield_lock">shield_lock</span>
+<span class="font-label-mono-lg text-label-mono-lg font-bold tracking-wider text-primary dark:text-primary">GOVPROCURE AI</span>
+</div>
+<div class="flex items-center gap-2 border border-outline-variant px-2.5 py-1 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">ENCLAVE: FEDRAMP HIGH</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex items-center justify-center px-6 py-10">
+<div class="w-full max-w-5xl">
+<!-- Two-Column Side-by-Side Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+<!-- LEFT COLUMN: Sign In Card -->
+<section class="bg-surface-container-low border border-outline-variant rounded p-6 flex flex-col justify-between transition-colors duration-150" id="signin-card">
+<div>
+<!-- Card Header -->
+<div class="flex items-center justify-between border-b border-outline-variant pb-4 mb-5">
+<div>
+<p class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1">GATEWAY NODE :: 04-MUNICH</p>
+<h1 class="font-headline-sm text-headline-sm text-primary font-semibold tracking-tight">SIGN IN TO GOVPROCURE ENCLAVE</h1>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="terminal">terminal</span>
+</div>
+<!-- Prominent Red Inline Error Alert Box -->
+<div class="bg-error-container/30 border border-error rounded p-3 mb-5 flex items-start gap-2.5" role="alert">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5" data-icon="error">error</span>
+<p class="font-label-mono-sm text-label-mono-sm text-on-error-container leading-relaxed">
+                AUTHENTICATION FAILED: Invalid credentials provided. 2 remaining attempts before 15-minute temporary lockout.
+              </p>
+</div>
+<!-- Sign In Form -->
+<form class="space-y-4" id="signin-form" onsubmit="event.preventDefault();">
+<!-- Email or Username -->
+<div>
+<label class="block font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1.5" for="signin-username">
+                  EMAIL OR USERNAME
+                </label>
+<input autocomplete="username" class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded px-3 py-2.5 font-label-mono-lg text-label-mono-lg text-primary placeholder:text-outline transition-colors duration-150" id="signin-username" type="text" value="officer_munich_central"/>
+</div>
+<!-- Password -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block font-label-mono-sm text-label-mono-sm text-on-surface-variant" for="signin-password">
+                    PASSWORD
+                  </label>
+<button class="font-label-mono-sm text-label-mono-sm text-on-surface-variant hover:text-primary underline underline-offset-4 transition-colors duration-150" onclick="focusRecoveryCard()" type="button">
+                    Forgot Password?
+                  </button>
+</div>
+<div class="relative">
+<input autocomplete="current-password" class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded px-3 py-2.5 pr-10 font-label-mono-lg text-label-mono-lg text-primary placeholder:text-outline transition-colors duration-150" id="signin-password" type="password" value="••••••••••••••"/>
+<button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 px-3 flex items-center text-on-surface-variant hover:text-primary transition-colors duration-150" id="toggle-password-btn" onclick="togglePasswordVisibility()" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility" id="toggle-password-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Pre-checked Checkbox -->
+<div class="flex items-center justify-between pt-1">
+<label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+<input checked="" class="w-3.5 h-3.5 rounded border border-outline bg-surface-container-lowest text-primary focus:ring-0 focus:ring-offset-0 cursor-pointer" id="keep-signed-in" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Keep me signed in for 7 days</span>
+</label>
+</div>
+<!-- Primary Action Button -->
+<div class="pt-2 space-y-2.5">
+<button class="w-full bg-primary text-on-primary hover:bg-primary-container active:bg-primary-container font-body-sm text-body-sm font-semibold py-2.5 px-4 rounded transition-colors duration-150 flex items-center justify-center gap-2" type="submit">
+<span>SIGN IN TO TERMINAL</span>
+<span aria-hidden="true">→</span>
+</button>
+<!-- Secondary Action Button -->
+<button class="w-full bg-surface-container-low border border-outline-variant hover:border-outline hover:bg-surface-container text-primary font-body-sm text-body-sm font-medium py-2.5 px-4 rounded transition-colors duration-150 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="key">key</span>
+<span>Hardware Security Key / PIV / CAC Login</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Card Footer -->
+<div class="mt-6 pt-4 border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Don't have an account?
+              <a class="text-primary hover:underline underline-offset-4 font-medium ml-1" href="#request-registration">Request Registration</a>
+</p>
+<div class="inline-flex items-center gap-1.5 border border-outline-variant bg-surface-container-lowest px-2.5 py-1 rounded self-start sm:self-auto">
+<span class="material-symbols-outlined text-primary text-[14px]" data-icon="verified_user">verified_user</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">MUNICIPAL ROOT CA</span>
+</div>
+</div>
+</section>
+<!-- RIGHT COLUMN: Forgot Password / Reset Credentials Card -->
+<section class="bg-surface-container-low border border-outline-variant rounded p-6 flex flex-col justify-between transition-colors duration-150" id="recovery-card">
+<div>
+<!-- Card Header -->
+<div class="flex items-center justify-between border-b border-outline-variant pb-4 mb-5">
+<div>
+<p class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1">CREDENTIAL PROTOCOL :: 04-MUNICH</p>
+<h2 class="font-headline-sm text-headline-sm text-primary font-semibold tracking-tight">RESET CREDENTIALS</h2>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm border border-outline bg-surface-container text-on-surface px-2 py-0.5 rounded-full">
+                RECOVERY
+              </span>
+</div>
+<!-- Explanatory Text -->
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-5">
+              Enter your registered municipal directory identifier. Upon verification against the Munich Enclave Authority, a temporary single-use password will be dispatched to your secure government inbox.
+            </p>
+<!-- Recovery Form -->
+<form class="space-y-4" id="recovery-form" onsubmit="handleRecoverySubmit(event)">
+<div>
+<label class="block font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1.5" for="recovery-identifier">
+                  REGISTERED EMAIL OR USERNAME
+                </label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded px-3 py-2.5 font-label-mono-lg text-label-mono-lg text-primary placeholder:text-outline transition-colors duration-150" id="recovery-identifier" placeholder="e.g. v.adeyemi@munich.gov.de" type="text"/>
+</div>
+<!-- 15-Minute Expiry Notice -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-3 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] shrink-0 mt-0.5" data-icon="schedule">schedule</span>
+<p class="font-label-mono-sm text-label-mono-sm text-on-surface-variant leading-relaxed">
+                  SECURITY NOTICE: Temporary reset tokens expire automatically after 15 minutes and are bound to your originating gateway IP.
+                </p>
+</div>
+<!-- Inline Confirmation Banner (Hidden by default) -->
+<div class="hidden bg-surface-container border border-primary rounded p-3 flex items-start gap-2.5" id="recovery-success">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5" data-icon="check_circle">check_circle</span>
+<p class="font-label-mono-sm text-label-mono-sm text-primary leading-relaxed">
+                  DISPATCHED: If the identifier matches an active municipal record, a single-use reset password has been transmitted.
+                </p>
+</div>
+<!-- Primary Action Button -->
+<div class="pt-2 space-y-2.5">
+<button class="w-full bg-primary text-on-primary hover:bg-primary-container active:bg-primary-container font-body-sm text-body-sm font-semibold py-2.5 px-4 rounded transition-colors duration-150" type="submit">
+                  SEND RESET PASSWORD
+                </button>
+<!-- Return to Sign In Button -->
+<button class="w-full bg-surface-container-low border border-outline-variant hover:border-outline hover:bg-surface-container text-primary font-body-sm text-body-sm font-medium py-2.5 px-4 rounded transition-colors duration-150 flex items-center justify-center gap-2" onclick="focusSignInCard()" type="button">
+<span aria-hidden="true">←</span>
+<span>Cancel / Return to Sign In</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Card Footer -->
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">AUDIT LOGGING: ACTIVE</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">TLS 1.3 :: FIPS 140-3</span>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script>
+    function togglePasswordVisibility() {
+      const input = document.getElementById('signin-password');
+      const icon = document.getElementById('toggle-password-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function focusRecoveryCard() {
+      const recoveryCard = document.getElementById('recovery-card');
+      const recoveryInput = document.getElementById('recovery-identifier');
+      recoveryCard.classList.add('border-primary');
+      setTimeout(() => recoveryCard.classList.remove('border-primary'), 900);
+      recoveryInput.focus();
+    }
+
+    function focusSignInCard() {
+      const signInCard = document.getElementById('signin-card');
+      const signInInput = document.getElementById('signin-username');
+      signInCard.classList.add('border-primary');
+      setTimeout(() => signInCard.classList.remove('border-primary'), 900);
+      signInInput.focus();
+    }
+
+    function handleRecoverySubmit(event) {
+      event.preventDefault();
+      const banner = document.getElementById('recovery-success');
+      banner.classList.remove('hidden');
+    }
+  </script>
+</body></html>

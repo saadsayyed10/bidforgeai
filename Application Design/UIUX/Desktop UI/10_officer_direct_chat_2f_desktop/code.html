@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GOVPROCURE AI // Officer Direct Chat (2F)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#1a1c1e",
+            "secondary-fixed": "#e2e2e5",
+            "outline-variant": "#444748",
+            "on-error": "#690005",
+            "on-secondary-fixed-variant": "#454749",
+            "on-tertiary-fixed-variant": "#46464e",
+            "error": "#ffb4ab",
+            "error-container": "#93000a",
+            "background": "#131313",
+            "on-primary-fixed-variant": "#454747",
+            "on-surface-variant": "#c4c7c8",
+            "on-primary": "#2f3131",
+            "surface-container": "#201f1f",
+            "on-secondary-container": "#bbbbbe",
+            "on-primary-container": "#636565",
+            "on-tertiary-container": "#63646c",
+            "on-error-container": "#ffdad6",
+            "inverse-primary": "#5d5f5f",
+            "tertiary-container": "#e3e1ec",
+            "secondary-fixed-dim": "#c6c6c9",
+            "tertiary-fixed": "#e3e1ec",
+            "on-tertiary-fixed": "#1a1b22",
+            "on-surface": "#e5e2e1",
+            "inverse-on-surface": "#313030",
+            "primary-fixed": "#e2e2e2",
+            "secondary-container": "#4a4b4e",
+            "outline": "#8e9192",
+            "surface-bright": "#3a3939",
+            "on-tertiary": "#2f3038",
+            "primary": "#ffffff",
+            "surface-container-lowest": "#0e0e0e",
+            "primary-container": "#e2e2e2",
+            "surface-container-highest": "#353534",
+            "inverse-surface": "#e5e2e1",
+            "surface-dim": "#131313",
+            "surface-tint": "#c6c6c7",
+            "on-primary-fixed": "#1a1c1c",
+            "surface-container-high": "#2a2a2a",
+            "primary-fixed-dim": "#c6c6c7",
+            "tertiary": "#ffffff",
+            "secondary": "#c6c6c9",
+            "surface": "#131313",
+            "on-background": "#e5e2e1",
+            "on-secondary": "#2f3033",
+            "surface-variant": "#353534",
+            "surface-container-low": "#1c1b1b",
+            "tertiary-fixed-dim": "#c6c5cf"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "1.5rem",
+            "gutter": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-md": "0.75rem",
+            "space-lg": "1rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": [
+              "Geist"
+            ],
+            "display": [
+              "Geist"
+            ],
+            "label-mono-sm": [
+              "JetBrains Mono"
+            ],
+            "data-metric": [
+              "JetBrains Mono"
+            ],
+            "body-lg": [
+              "Geist"
+            ],
+            "label-mono-lg": [
+              "JetBrains Mono"
+            ],
+            "body-sm": [
+              "Geist"
+            ],
+            "headline-sm": [
+              "Geist"
+            ]
+          },
+          "fontSize": {
+            "headline-lg": [
+              "24px",
+              {
+                "lineHeight": "30px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "display": [
+              "32px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.03em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-mono-sm": [
+              "10px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.06em",
+                "fontWeight": "500"
+              }
+            ],
+            "data-metric": [
+              "20px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "15px",
+              {
+                "lineHeight": "22px",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "label-mono-lg": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    /* Custom thin monochrome scrollbar for terminal precision */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0e0e0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #444748;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8e9192;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-sm text-body-sm min-h-screen flex flex-col antialiased selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant sticky top-0 z-40 w-full">
+<div class="flex justify-between items-center w-full px-8 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-6">
+<a class="font-label-mono-lg text-label-mono-lg font-bold tracking-wider text-primary dark:text-primary flex items-center gap-2" href="#">
+<span class="w-2 h-2 bg-primary inline-block"></span>
+          GOVPROCURE AI
+        </a>
+<span class="h-4 w-px bg-outline-variant hidden sm:inline-block"></span>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-150 flex items-center gap-1.5 font-label-mono-sm text-label-mono-sm uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-[14px]">arrow_back</span>
+<span>BACK TO DOSSIER / VENDORS</span>
+</a>
+</div>
+<div class="flex items-center gap-3">
+<div class="px-2.5 py-1 border border-outline-variant bg-surface-container-low flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface">ENCLAVE: FEDRAMP HIGH</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col max-w-4xl w-full mx-auto px-4 sm:px-6 py-6">
+<!-- Chat Container -->
+<section class="flex-1 flex flex-col bg-surface-container-low border border-outline-variant overflow-hidden min-h-[calc(100vh-8.5rem)]">
+<!-- Chat Header -->
+<div class="px-6 py-4 bg-surface-container-lowest border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="space-y-1.5">
+<div class="flex items-center gap-3 flex-wrap">
+<h1 class="font-headline-sm text-headline-sm text-primary">HydraTech Solutions GmbH</h1>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-primary rounded-full font-label-mono-sm text-label-mono-sm text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              ONLINE
+            </span>
+</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant flex items-center gap-2 flex-wrap">
+<span>Lead Rep: Marcus Vance</span>
+<span class="text-outline-variant">•</span>
+<span>CAGE: 8B9K2</span>
+</div>
+<div class="pt-1">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-surface-container border border-outline-variant font-label-mono-sm text-label-mono-sm text-on-surface">
+<span class="material-symbols-outlined text-[13px] text-primary">lock</span>
+              LINKED: TNDR-2024-0988 (SUBSTATION 4B) • E2EE ACTIVE
+            </span>
+</div>
+</div>
+<div class="flex items-start sm:items-center">
+<button class="px-3 py-1.5 border border-error text-error hover:bg-error-container hover:text-on-error-container transition-colors duration-150 font-label-mono-sm text-label-mono-sm uppercase tracking-wider flex items-center gap-1.5 rounded" id="delete-chat-btn" type="button">
+<span class="material-symbols-outlined text-[14px]">delete_forever</span>
+<span>Delete Chat for Both</span>
+</button>
+</div>
+</div>
+<!-- Statutory Notice Banner -->
+<div class="px-6 py-2.5 bg-surface-container border-b border-outline-variant flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant shrink-0">gavel</span>
+<p class="font-label-mono-sm text-label-mono-sm text-on-surface-variant tracking-wide">
+          SECURE OFFICER-INITIATED CHANNEL // RESTRICTED TO TEXTUAL EXCHANGE ONLY. Media attachments and file uploads are disabled by statutory protocol.
+        </p>
+</div>
+<!-- Chat Thread -->
+<div class="flex-1 overflow-y-auto px-6 py-6 space-y-6 bg-surface-container-lowest" id="chat-thread">
+<!-- Timestamp Divider -->
+<div class="flex items-center gap-4">
+<div class="h-px flex-1 bg-outline-variant"></div>
+<span class="font-label-mono-sm text-label-mono-sm text-outline px-2">TODAY, 14:20 UTC</span>
+<div class="h-px flex-1 bg-outline-variant"></div>
+</div>
+<!-- Message 1: Officer (Right-aligned white bubble) -->
+<div class="flex flex-col items-end space-y-1.5">
+<div class="flex items-center gap-2 font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span>OFFICER (YOU)</span>
+<span>•</span>
+<span>14:22</span>
+</div>
+<div class="max-w-xl bg-primary text-on-primary px-4 py-3 rounded border border-primary">
+<p class="font-body-sm text-body-sm leading-relaxed">
+              Mr. Vance, we are reviewing your technical addendum for Substation 4B (TNDR-2024-0988). Please confirm whether the 400kV transformer telemetry module complies with IEC 61850-90-5 encryption standards without requiring third-party middleware.
+            </p>
+</div>
+</div>
+<!-- Message 2: Marcus Vance (Left-aligned dark bubble) -->
+<div class="flex flex-col items-start space-y-1.5">
+<div class="flex items-center gap-2 font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span>MARCUS VANCE • VP OPS</span>
+<span>•</span>
+<span>14:25</span>
+</div>
+<div class="max-w-xl bg-surface-container text-on-surface px-4 py-3 rounded border border-outline-variant">
+<p class="font-body-sm text-body-sm leading-relaxed">
+              Confirmed, Officer. Our Series-9 telemetry module implements native IEC 61850-90-5 GOOSE/SV security directly in hardware firmware. No external middleware or proxy is utilized.
+            </p>
+</div>
+</div>
+<!-- Message 3: Officer (Right-aligned white bubble) -->
+<div class="flex flex-col items-end space-y-1.5">
+<div class="flex items-center gap-2 font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span>OFFICER (YOU)</span>
+<span>•</span>
+<span>14:28</span>
+</div>
+<div class="max-w-xl bg-primary text-on-primary px-4 py-3 rounded border border-primary">
+<p class="font-body-sm text-body-sm leading-relaxed">
+              Acknowledged. Provide the exact firmware revision hash and confirm lead time for 12 units delivered to Sector 4B staging by Q3.
+            </p>
+</div>
+</div>
+<!-- Message 4: Marcus Vance (Left-aligned dark bubble) -->
+<div class="flex flex-col items-start space-y-1.5">
+<div class="flex items-center gap-2 font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span>MARCUS VANCE • VP OPS</span>
+<span>•</span>
+<span>14:31</span>
+</div>
+<div class="max-w-xl bg-surface-container text-on-surface px-4 py-3 rounded border border-outline-variant">
+<p class="font-body-sm text-body-sm leading-relaxed">
+              Firmware revision is v4.12.8-SOV (SHA-256: 9f84c2e1...7a0b). Current lead time for 12 units is 6 weeks ex-works Munich, putting delivery well ahead of the Q3 Sector 4B staging window.
+            </p>
+</div>
+</div>
+</div>
+<!-- Bottom Input Bar & Compliance Footnote -->
+<div class="p-4 bg-surface-container-low border-t border-outline-variant space-y-2.5">
+<form class="flex items-center gap-3" id="chat-form">
+<input autocomplete="off" class="flex-1 bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 text-on-surface placeholder-outline font-label-mono-lg text-label-mono-lg px-3.5 py-2.5 rounded transition-colors duration-150" id="message-input" placeholder="Write official message to contractor..." type="text"/>
+<button class="px-5 py-2.5 bg-primary text-on-primary hover:bg-primary-container font-body-sm text-body-sm font-semibold rounded transition-colors duration-150 shrink-0" type="submit">
+            SEND
+          </button>
+</form>
+<div class="flex items-center justify-center gap-1.5 pt-0.5">
+<span class="material-symbols-outlined text-[12px] text-outline">verified_user</span>
+<p class="font-label-mono-sm text-label-mono-sm text-outline tracking-wider text-center">
+            MESSAGES ARE CRYPTOGRAPHICALLY LOGGED TO THE SOVEREIGN AUDIT TRAIL.
+          </p>
+</div>
+</div>
+</section>
+</main>
+<!-- Delete Confirmation Modal (Hidden by default) -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-background/85 p-4" id="delete-modal">
+<div class="w-full max-w-md bg-surface-container-low border border-outline p-6 space-y-4">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Confirm Channel Termination</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        You are about to permanently purge this E2EE thread for both <span class="text-primary font-medium">Officer</span> and <span class="text-primary font-medium">HydraTech Solutions GmbH</span>. An immutable termination record will remain in the Sovereign Audit Trail.
+      </p>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 bg-surface-container border border-outline-variant text-primary hover:border-outline font-body-sm text-body-sm rounded transition-colors duration-150" id="cancel-delete-btn" type="button">
+          Cancel
+        </button>
+<button class="px-4 py-2 border border-error bg-error-container text-on-error-container font-body-sm text-body-sm font-semibold rounded transition-colors duration-150" id="confirm-delete-btn" type="button">
+          Confirm Purge
+        </button>
+</div>
+</div>
+</div>
+<script>
+    (function () {
+      const form = document.getElementById('chat-form');
+      const input = document.getElementById('message-input');
+      const thread = document.getElementById('chat-thread');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+
+        const now = new Date();
+        const hh = String(now.getUTCHours()).padStart(2, '0');
+        const mm = String(now.getUTCMinutes()).padStart(2, '0');
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex flex-col items-end space-y-1.5';
+
+        const meta = document.createElement('div');
+        meta.className = 'flex items-center gap-2 font-label-mono-sm text-label-mono-sm text-on-surface-variant';
+        meta.innerHTML = `<span>OFFICER (YOU)</span><span>•</span><span>${hh}:${mm}</span>`;
+
+        const bubble = document.createElement('div');
+        bubble.className = 'max-w-xl bg-primary text-on-primary px-4 py-3 rounded border border-primary';
+        const p = document.createElement('p');
+        p.className = 'font-body-sm text-body-sm leading-relaxed';
+        p.textContent = text;
+        bubble.appendChild(p);
+
+        wrapper.appendChild(meta);
+        wrapper.appendChild(bubble);
+        thread.appendChild(wrapper);
+
+        input.value = '';
+        thread.scrollTop = thread.scrollHeight;
+      });
+
+      const deleteBtn = document.getElementById('delete-chat-btn');
+      const modal = document.getElementById('delete-modal');
+      const cancelBtn = document.getElementById('cancel-delete-btn');
+      const confirmBtn = document.getElementById('confirm-delete-btn');
+
+      deleteBtn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      cancelBtn.addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      confirmBtn.addEventListener('click', () => {
+        thread.innerHTML = `
+          <div class="flex flex-col items-center justify-center h-full py-12 text-center space-y-2">
+            <span class="material-symbols-outlined text-[24px] text-outline">lock_reset</span>
+            <p class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">CHANNEL PURGED BY OFFICER // AUDIT RECORD LOGGED</p>
+          </div>
+        `;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+    })();
+  </script>
+</body></html>
