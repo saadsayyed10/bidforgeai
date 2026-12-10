@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GOVPROCURE AI — Role-Based Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#ffffff",
+            "on-primary-container": "#636565",
+            "surface-container-low": "#1c1b1b",
+            "secondary-container": "#4a4b4e",
+            "inverse-on-surface": "#313030",
+            "primary-container": "#e2e2e2",
+            "tertiary-container": "#e3e1ec",
+            "on-secondary-fixed-variant": "#454749",
+            "tertiary-fixed": "#e3e1ec",
+            "outline": "#8e9192",
+            "surface": "#131313",
+            "error-container": "#93000a",
+            "on-tertiary-fixed": "#1a1b22",
+            "on-error-container": "#ffdad6",
+            "on-secondary": "#2f3033",
+            "surface-container": "#201f1f",
+            "inverse-primary": "#5d5f5f",
+            "on-secondary-fixed": "#1a1c1e",
+            "error": "#ffb4ab",
+            "outline-variant": "#444748",
+            "on-error": "#690005",
+            "tertiary-fixed-dim": "#c6c5cf",
+            "on-surface-variant": "#c4c7c8",
+            "on-primary": "#2f3131",
+            "surface-container-highest": "#353534",
+            "on-surface": "#e5e2e1",
+            "surface-variant": "#353534",
+            "on-secondary-container": "#bbbbbe",
+            "secondary-fixed": "#e2e2e5",
+            "primary-fixed-dim": "#c6c6c7",
+            "surface-container-lowest": "#0e0e0e",
+            "secondary": "#c6c6c9",
+            "surface-bright": "#3a3939",
+            "tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#454747",
+            "primary-fixed": "#e2e2e2",
+            "on-tertiary-container": "#63646c",
+            "surface-dim": "#131313",
+            "on-tertiary": "#2f3038",
+            "background": "#131313",
+            "on-primary-fixed": "#1a1c1c",
+            "inverse-surface": "#e5e2e1",
+            "surface-container-high": "#2a2a2a",
+            "on-background": "#e5e2e1",
+            "secondary-fixed-dim": "#c6c6c9",
+            "surface-tint": "#c6c6c7",
+            "on-tertiary-fixed-variant": "#46464e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "space-xl": "1.5rem",
+            "space-lg": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "label-mono-lg": ["JetBrains Mono"],
+            "data-metric": ["JetBrains Mono"],
+            "body-sm": ["Geist"],
+            "headline-sm": ["Geist"],
+            "display": ["Geist"],
+            "body-lg": ["Geist"],
+            "label-mono-sm": ["JetBrains Mono"],
+            "headline-lg": ["Geist"]
+          },
+          "fontSize": {
+            "label-mono-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "data-metric": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-mono-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-sm text-body-sm min-h-screen flex flex-col antialiased selection:bg-primary selection:text-on-primary">
+<header class="bg-surface dark:bg-surface docked full-width top-0 sticky z-40 border-b border-outline-variant dark:border-outline-variant">
+<div class="flex justify-between items-center w-full px-8 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="shield_lock">shield_lock</span>
+<span class="font-label-mono-lg text-label-mono-lg font-bold tracking-wider text-primary dark:text-primary">GOVPROCURE AI</span>
+</div>
+<div class="flex items-center gap-2 px-2.5 py-1 border border-outline-variant bg-surface-container-lowest rounded-DEFAULT">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">ENCLAVE: FEDRAMP HIGH</span>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-4xl mx-auto px-6 py-8">
+<div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-outline-variant pb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">SOVEREIGN PROCUREMENT PROTOCOL // SCREEN 1A</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Role-Based Registration</h1>
+</div>
+<div aria-label="Account Role" class="inline-flex p-0.5 bg-surface-container-lowest border border-outline-variant rounded-lg" role="tablist">
+<button class="px-4 py-1.5 font-body-sm text-body-sm font-medium rounded-DEFAULT bg-primary text-on-primary transition-colors duration-150" id="tab-officer" onclick="setRole('officer')" type="button">
+          Procurement Officer
+        </button>
+<button class="px-4 py-1.5 font-body-sm text-body-sm font-medium rounded-DEFAULT text-on-surface-variant hover:text-primary transition-colors duration-150" id="tab-contractor" onclick="setRole('contractor')" type="button">
+          Contractor
+        </button>
+</div>
+</div>
+<div class="mb-6 bg-surface-container-low border border-outline-variant p-4 rounded-DEFAULT flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5 shrink-0" data-icon="verified_user">verified_user</span>
+<div class="flex-1">
+<div class="flex items-center justify-between gap-2 mb-0.5">
+<span class="font-label-mono-sm text-label-mono-sm text-primary uppercase">PUBLIC OFFICIAL CLEARANCE REQUIRED</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">TIER-3 AUDIT</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Registration is restricted to verified federal, state, and municipal acquisition personnel. Your official domain will be cross-checked against the Sovereign Identity Registry.
+        </p>
+</div>
+</div>
+<form class="bg-surface-container-low border border-outline-variant rounded-DEFAULT" id="registration-form" onsubmit="event.preventDefault();">
+<div class="p-6 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<label class="group relative w-16 h-16 bg-surface-container-lowest border border-dashed border-outline hover:border-primary rounded-DEFAULT flex flex-col items-center justify-center cursor-pointer transition-colors duration-150 shrink-0" for="identity-photo">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[20px]" data-icon="add_a_photo">add_a_photo</span>
+<input accept="image/*" class="sr-only" id="identity-photo" type="file"/>
+</label>
+<div>
+<div class="font-body-sm text-body-sm text-primary font-medium">+ Add Identity Photo</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mt-0.5">OPTIONAL // BIOMETRIC BADGE FORMAT (PNG, JPG MAX 4MB)</div>
+</div>
+</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant px-2.5 py-1 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT self-start sm:self-center">
+          SESSION ID: 0x8F4A-91C2
+        </div>
+</div>
+<div class="p-6 border-b border-outline-variant">
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase mb-4">01 // OFFICER CREDENTIALS &amp; IDENTITY</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+<div>
+<label class="block font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase mb-1.5" for="full-name">Full Legal Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded-DEFAULT px-3 py-2 font-label-mono-lg text-label-mono-lg text-primary placeholder:text-outline transition-colors duration-150" id="full-name" type="text" value="Dr. Viktor Adeyemi"/>
+</div>
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase" for="gov-email">Official / Gov Email</label>
+<span class="inline-flex items-center gap-1 font-label-mono-sm text-label-mono-sm text-primary">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                DOMAIN VERIFIED
+              </span>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded-DEFAULT pl-3 pr-9 py-2 font-label-mono-lg text-label-mono-lg text-primary placeholder:text-outline transition-colors duration-150" id="gov-email" type="email" value="v.adeyemi@munich.gov.de"/>
+<span class="material-symbols-outlined text-primary text-[16px] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div>
+<label class="block font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase mb-1.5" for="contact-phone">Contact Phone</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded-DEFAULT px-3 py-2 font-label-mono-lg text-label-mono-lg text-primary placeholder:text-outline transition-colors duration-150" id="contact-phone" type="tel" value="+49 89 233-91204"/>
+</div>
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase" for="username">Unique Username</label>
+<span class="font-label-mono-sm text-label-mono-sm px-2 py-0.5 bg-surface-container-highest border border-outline text-primary rounded-full">✓ Available</span>
+</div>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded-DEFAULT pl-3 pr-10 py-2 font-label-mono-lg text-label-mono-lg text-primary placeholder:text-outline transition-colors duration-150" id="username" type="text" value="v_adeyemi_munich"/>
+<button class="absolute right-2 p-1 text-on-surface-variant hover:text-primary transition-colors duration-150" onclick="refreshUsername()" title="Regenerate handle" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="refresh">refresh</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 border-b border-outline-variant">
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase mb-4">02 // PUBLIC ADMINISTRATION SCOPE</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+<div>
+<label class="block font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase mb-1.5" for="city-region">City Region</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded-DEFAULT px-3 py-2 font-label-mono-lg text-label-mono-lg text-primary transition-colors duration-150" id="city-region">
+<option selected="">Munich (Central Metropolitan Territory - DE)</option>
+<option>Berlin (Federal Capital District - DE)</option>
+<option>Frankfurt (Financial &amp; Logistics Hub - DE)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase mb-1.5" for="gov-branch">Government Branch / Ministry</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded-DEFAULT px-3 py-2 font-label-mono-lg text-label-mono-lg text-primary transition-colors duration-150" id="gov-branch">
+<option selected="">Dept. of Critical Infrastructure &amp; Public Works</option>
+<option>Ministry of Digital Sovereignty &amp; Cyber Defense</option>
+<option>Federal Office of Acquisition &amp; Logistics</option>
+</select>
+</div>
+</div>
+</div>
+<div class="p-6 border-b border-outline-variant">
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase mb-4">03 // CRYPTOGRAPHIC ACCESS PASSPHRASE</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+<div>
+<label class="block font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase mb-1.5" for="passphrase">Access Passphrase</label>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded-DEFAULT pl-3 pr-10 py-2 font-label-mono-lg text-label-mono-lg text-primary placeholder:text-outline transition-colors duration-150" id="passphrase" type="password" value="Sovereign#2025!Munich"/>
+<button aria-label="Toggle passphrase visibility" class="absolute right-2 p-1 text-on-surface-variant hover:text-primary transition-colors duration-150" onclick="togglePassphrase()" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility" id="eye-icon">visibility</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-DEFAULT">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">ENTROPY RATING</span>
+<span class="font-label-mono-sm text-label-mono-sm text-primary">STRONG // FIPS 140-3 CERTIFIED</span>
+</div>
+<div class="grid grid-cols-4 gap-1.5">
+<div class="h-1 bg-primary rounded-DEFAULT"></div>
+<div class="h-1 bg-primary rounded-DEFAULT"></div>
+<div class="h-1 bg-primary rounded-DEFAULT"></div>
+<div class="h-1 bg-primary rounded-DEFAULT"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface-container-lowest">
+<p class="font-label-mono-sm text-label-mono-sm text-on-surface-variant max-w-md">
+          BY PROCEEDING, YOU ATTEST TO COMPLIANCE WITH FEDERAL ACQUISITION REGULATION (FAR) &amp; SOVEREIGN AUDIT PROTOCOLS.
+        </p>
+<button class="px-6 py-2.5 bg-primary text-on-primary hover:bg-primary-container font-body-sm text-body-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap" id="submit-btn" type="submit">
+          Create Officer Account
+        </button>
+</div>
+</form>
+<div class="mt-6 text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Already hold a verified credential?
+        <a class="text-primary font-medium underline underline-offset-4 hover:text-secondary transition-colors duration-150 ml-1" href="#">Sign In</a>
+</p>
+</div>
+</main>
+<script>
+    function setRole(role) {
+      const officerTab = document.getElementById('tab-officer');
+      const contractorTab = document.getElementById('tab-contractor');
+      const submitBtn = document.getElementById('submit-btn');
+
+      if (role === 'officer') {
+        officerTab.className = 'px-4 py-1.5 font-body-sm text-body-sm font-medium rounded-DEFAULT bg-primary text-on-primary transition-colors duration-150';
+        contractorTab.className = 'px-4 py-1.5 font-body-sm text-body-sm font-medium rounded-DEFAULT text-on-surface-variant hover:text-primary transition-colors duration-150';
+        submitBtn.textContent = 'Create Officer Account';
+      } else {
+        contractorTab.className = 'px-4 py-1.5 font-body-sm text-body-sm font-medium rounded-DEFAULT bg-primary text-on-primary transition-colors duration-150';
+        officerTab.className = 'px-4 py-1.5 font-body-sm text-body-sm font-medium rounded-DEFAULT text-on-surface-variant hover:text-primary transition-colors duration-150';
+        submitBtn.textContent = 'Create Contractor Account';
+      }
+    }
+
+    function togglePassphrase() {
+      const input = document.getElementById('passphrase');
+      const icon = document.getElementById('eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function refreshUsername() {
+      const handles = ['v_adeyemi_munich', 'v_adeyemi_de_01', 'adeyemi_procure_muc'];
+      const input = document.getElementById('username');
+      const next = handles[(handles.indexOf(input.value) + 1) % handles.length];
+      input.value = next;
+    }
+  </script>
+</body></html>

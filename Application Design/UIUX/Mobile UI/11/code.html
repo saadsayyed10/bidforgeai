@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"error":"#ffb4ab","surface-tint":"#c6c6c7","tertiary":"#ffffff","on-tertiary":"#2f3038","secondary":"#c6c6c9","surface-container-low":"#1c1b1b","inverse-primary":"#5d5f5f","primary-fixed":"#e2e2e2","on-surface-variant":"#c4c7c8","background":"#131313","tertiary-fixed":"#e3e1ec","error-container":"#93000a","on-primary":"#2f3131","surface-container-high":"#2a2a2a","on-surface":"#e5e2e1","on-secondary-fixed":"#1a1c1e","on-secondary-container":"#bbbbbe","on-tertiary-fixed":"#1a1b22","surface":"#131313","surface-container":"#201f1f","on-tertiary-container":"#63646c","primary-container":"#e2e2e2","tertiary-container":"#e3e1ec","on-primary-container":"#636565","on-background":"#e5e2e1","on-primary-fixed-variant":"#454747","outline-variant":"#444748","on-secondary":"#2f3033","on-error-container":"#ffdad6","surface-bright":"#3a3939","tertiary-fixed-dim":"#c6c5cf","surface-container-highest":"#353534","surface-dim":"#131313","on-primary-fixed":"#1a1c1c","on-error":"#690005","surface-variant":"#353534","on-secondary-fixed-variant":"#454749","inverse-on-surface":"#313030","secondary-fixed-dim":"#c6c6c9","secondary-container":"#4a4b4e","outline":"#8e9192","surface-container-lowest":"#0e0e0e","primary":"#ffffff","inverse-surface":"#e5e2e1","on-tertiary-fixed-variant":"#46464e","secondary-fixed":"#e2e2e5","primary-fixed-dim":"#c6c6c7"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-lg":"1rem","space-xs":"0.25rem","space-md":"0.75rem","space-xl":"1.5rem","gutter":"0.75rem","margin":"1rem","space-sm":"0.5rem"},"fontFamily":{"data-metric":["JetBrains Mono"],"label-mono-sm":["JetBrains Mono"],"label-mono-lg":["JetBrains Mono"],"display":["Geist"],"headline-lg":["Geist"],"body-sm":["Geist"],"body-lg":["Geist"],"headline-sm":["Geist"]},"fontSize":{"data-metric":["20px",{"lineHeight":"24px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-mono-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.06em","fontWeight":"500"}],"label-mono-lg":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"500"}],"display":["32px",{"lineHeight":"38px","letterSpacing":"-0.03em","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"30px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"body-lg":["15px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-sm flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">shield_lock</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-tight">GOVPROCURE AI</span><span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">CAGE: 8B9K2 • VERIFIED CONTRACTOR</span></div></div><button aria-label="Contractor Profile" class="w-11 h-11 flex items-center justify-end"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></button></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-24 bg-surface flex-1"><div class="flex flex-col w-full gap-space-lg">
+<!-- Location & Filter Bar -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<button class="flex items-center gap-space-xs bg-surface-container-high text-on-surface px-space-md py-space-xs rounded-full shadow-sm active:scale-95 transition-transform" id="location-pill" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-label-mono-sm text-label-mono-sm uppercase truncate">Tenders Near Me (Munich Central)</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">expand_more</span>
+</button>
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-sm py-space-xs rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">2 Active</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="relative flex items-center bg-surface-container-lowest rounded-lg px-space-md py-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase mr-space-xs">Branch:</span>
+<select aria-label="Filter by Branch" class="w-full bg-transparent text-on-surface font-label-mono-sm text-label-mono-sm uppercase focus:outline-none appearance-none pr-space-md cursor-pointer" id="branch-filter">
+<option class="bg-surface-container text-on-surface" value="all">All Branches</option>
+<option class="bg-surface-container text-on-surface" value="infra">Critical Infra</option>
+<option class="bg-surface-container text-on-surface" value="water">Water & Utilities</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant pointer-events-none absolute right-2">unfold_more</span>
+</div>
+<div class="relative flex items-center bg-surface-container-lowest rounded-lg px-space-md py-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase mr-space-xs">Stage:</span>
+<select aria-label="Filter by Stage" class="w-full bg-transparent text-on-surface font-label-mono-sm text-label-mono-sm uppercase focus:outline-none appearance-none pr-space-md cursor-pointer" id="stage-filter">
+<option class="bg-surface-container text-on-surface" value="all">All</option>
+<option class="bg-surface-container text-on-surface" value="open">Open</option>
+<option class="bg-surface-container text-on-surface" value="triage">Triage</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant pointer-events-none absolute right-2">unfold_more</span>
+</div>
+</div>
+</section>
+<!-- Vertical Feed of Tender Cards -->
+<section class="flex flex-col gap-space-md" id="tender-feed">
+<!-- Card 1: Open -->
+<article class="tender-card flex flex-col bg-surface-container rounded-xl p-space-md gap-space-md shadow-md" data-branch="infra" data-stage="open">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">ID: MUC-2024-4B</span>
+<span class="inline-flex items-center gap-1 bg-primary text-on-primary px-space-sm py-0.5 rounded-full font-label-mono-sm text-label-mono-sm uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary"></span>
+          OPEN (34h left)
+        </span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Smart Grid Telemetry & Substation 4B Modernization</h2>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px]">verified_user</span>
+<span class="font-body-sm text-body-sm truncate">Officer: Dr. V. Adeyemi (Dept. Critical Infrastructure)</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-xs bg-surface-container-low rounded-lg p-space-sm">
+<div class="flex flex-col">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">Contract Value</span>
+<span class="font-data-metric text-data-metric text-primary">€2,450,000</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">Location</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Munich South District</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-space-xs bg-surface-container-high px-space-sm py-space-xs rounded-full">
+<span class="material-symbols-outlined text-[14px] text-primary">group</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface uppercase">6/10 Slots Filled</span>
+</div>
+<button class="bg-primary text-on-primary px-space-md py-space-sm rounded-lg font-body-sm text-body-sm font-semibold active:scale-95 transition-transform" id="open-drawer-btn" type="button">
+          Submit Bid →
+        </button>
+</div>
+</article>
+<!-- Card 2: Full / Closed -->
+<article class="tender-card flex flex-col bg-surface-container-low rounded-xl p-space-md gap-space-md opacity-75" data-branch="water" data-stage="closed">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">ID: MUC-2024-88W</span>
+<span class="inline-flex items-center bg-surface-container-highest text-on-surface-variant px-space-sm py-0.5 rounded-full font-label-mono-sm text-label-mono-sm uppercase">
+          FULL
+        </span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Civic Water Filtration Secondary Pump Retrofit</h2>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px]">account_balance</span>
+<span class="font-body-sm text-body-sm truncate">Officer: M. Gruber (Municipal Water & Utilities)</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-xs bg-surface-container-lowest rounded-lg p-space-sm">
+<div class="flex flex-col">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">Contract Value</span>
+<span class="font-data-metric text-data-metric text-on-surface-variant">€860,000</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">Location</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Munich Central</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-space-xs bg-surface-container-high px-space-sm py-space-xs rounded-full">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">lock</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">10/10 Slots Filled</span>
+</div>
+<button class="bg-surface-container-highest text-on-surface-variant px-space-md py-space-sm rounded-lg font-body-sm text-body-sm font-semibold cursor-not-allowed" disabled="" type="button">
+          Bidding Closed / Full
+        </button>
+</div>
+</article>
+</section>
+<!-- Tender Detail & Bid Submission Drawer -->
+<section class="flex flex-col bg-surface-container-high rounded-xl p-space-md gap-space-md shadow-xl" id="bid-drawer">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">assignment_turned_in</span>
+<span class="font-label-mono-lg text-label-mono-lg text-primary uppercase">Tender Detail & Bid Submission</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">ACTIVE DOSSIER</span>
+</div>
+<div class="flex flex-col gap-space-xs bg-surface-container rounded-lg p-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">Selected Tender</span>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold">Smart Grid Telemetry & Substation 4B Modernization</p>
+</div>
+<!-- Official Tender PDF Download -->
+<button class="flex items-center justify-between w-full bg-surface-container-lowest text-on-surface px-space-md py-space-sm rounded-lg active:scale-[0.99] transition-transform" id="download-spec-btn" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-[20px] text-primary">picture_as_pdf</span>
+<span class="font-label-mono-lg text-label-mono-lg truncate" id="download-spec-label">Download Tender-Spec-2024.pdf (3.4 MB)</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">download</span>
+</button>
+<!-- Proposal / Cover Message -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase" for="proposal-message">Proposal / Cover Message</label>
+<textarea class="w-full bg-surface-container-lowest text-on-surface font-body-sm text-body-sm rounded-lg p-space-sm focus:outline-none resize-none" id="proposal-message" rows="3">HydraTech Systems GmbH confirms full compliance with IEC 61850 substation telemetry protocols and ISO 27001 critical infrastructure security standards. Our Munich-based engineering unit is ready for immediate mobilization.</textarea>
+</div>
+<!-- Single PDF Uploader -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase">Your Bidding Document (PDF Only)</span>
+<div class="flex items-center justify-between bg-surface-container-lowest rounded-lg p-space-sm gap-space-sm">
+<div class="inline-flex items-center gap-space-xs bg-surface-container-high text-on-surface px-space-sm py-space-xs rounded-full max-w-full" id="uploaded-chip">
+<span class="material-symbols-outlined text-[15px] text-primary">description</span>
+<span class="font-label-mono-sm text-label-mono-sm truncate">HydraTech_Bid_V2.pdf</span>
+<button aria-label="Remove uploaded PDF" class="text-on-surface-variant hover:text-primary flex items-center" id="remove-file-btn" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<label class="font-label-mono-sm text-label-mono-sm text-primary uppercase cursor-pointer shrink-0" for="pdf-upload-input">Replace</label>
+<input accept="application/pdf" class="hidden" id="pdf-upload-input" type="file"/>
+</div>
+</div>
+<!-- Primary Submit Bid CTA -->
+<button class="w-full bg-primary text-on-primary py-space-md rounded-lg font-body-lg text-body-lg font-semibold active:scale-[0.99] transition-transform flex items-center justify-center gap-space-xs" id="submit-bid-btn" type="button">
+<span id="submit-bid-text">Submit Bid</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</section>
+</div>
+<script>
+  (function () {
+    const branchFilter = document.getElementById('branch-filter');
+    const stageFilter = document.getElementById('stage-filter');
+    const cards = document.querySelectorAll('.tender-card');
+    const openDrawerBtn = document.getElementById('open-drawer-btn');
+    const bidDrawer = document.getElementById('bid-drawer');
+    const downloadBtn = document.getElementById('download-spec-btn');
+    const downloadLabel = document.getElementById('download-spec-label');
+    const removeFileBtn = document.getElementById('remove-file-btn');
+    const uploadedChip = document.getElementById('uploaded-chip');
+    const pdfInput = document.getElementById('pdf-upload-input');
+    const submitBidBtn = document.getElementById('submit-bid-btn');
+    const submitBidText = document.getElementById('submit-bid-text');
+
+    function filterCards() {
+      const branch = branchFilter.value;
+      const stage = stageFilter.value;
+      cards.forEach((card) => {
+        const matchBranch = branch === 'all' || card.dataset.branch === branch;
+        const matchStage = stage === 'all' || card.dataset.stage === stage;
+        card.style.display = matchBranch && matchStage ? 'flex' : 'none';
+      });
+    }
+
+    branchFilter.addEventListener('change', filterCards);
+    stageFilter.addEventListener('change', filterCards);
+
+    openDrawerBtn.addEventListener('click', () => {
+      bidDrawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const original = downloadLabel.textContent;
+      downloadLabel.textContent = 'Downloading Tender-Spec-2024.pdf...';
+      setTimeout(() => {
+        downloadLabel.textContent = 'Downloaded: Tender-Spec-2024.pdf';
+        setTimeout(() => {
+          downloadLabel.textContent = original;
+        }, 2000);
+      }, 700);
+    });
+
+    removeFileBtn.addEventListener('click', () => {
+      uploadedChip.style.display = 'none';
+    });
+
+    pdfInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        uploadedChip.style.display = 'inline-flex';
+        uploadedChip.querySelector('span:nth-child(2)').textContent = file.name;
+      }
+    });
+
+    submitBidBtn.addEventListener('click', () => {
+      submitBidBtn.disabled = true;
+      submitBidText.textContent = 'Bid Submitted • CAGE 8B9K2 Verified';
+      submitBidBtn.classList.add('opacity-80');
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-margin"><a aria-current="page" class="flex flex-col items-center justify-center gap-space-xs min-w-[64px] min-h-[44px] transition-colors text-primary font-bold" data-path="feed" href="#"><span class="material-symbols-outlined text-[22px]">assignment</span><span class="font-label-mono-sm text-label-mono-sm uppercase">Feed</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[64px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="portfolio" href="#"><span class="material-symbols-outlined text-[22px]">folder_managed</span><span class="font-label-mono-sm text-label-mono-sm uppercase">Portfolio</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[64px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="messages" href="#"><span class="material-symbols-outlined text-[22px]">mail</span><span class="font-label-mono-sm text-label-mono-sm uppercase">Messages</span></a></div></nav></body></html>

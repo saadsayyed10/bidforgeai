@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; } body { overscroll-behavior: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-bright": "#3a3939", "on-primary-fixed": "#1a1c1c", "surface-container-highest": "#353534", "inverse-primary": "#5d5f5f", "tertiary": "#ffffff", "on-error": "#690005", "surface-container-low": "#1c1b1b", "error-container": "#93000a", "tertiary-fixed": "#e3e1ec", "surface-container-lowest": "#0e0e0e", "on-tertiary-fixed-variant": "#46464e", "background": "#131313", "on-background": "#e5e2e1", "primary": "#ffffff", "error": "#ffb4ab", "secondary-fixed": "#e2e2e5", "on-primary-container": "#636565", "on-secondary-fixed": "#1a1c1e", "on-tertiary-container": "#63646c", "primary-container": "#e2e2e2", "inverse-surface": "#e5e2e1", "on-surface-variant": "#c4c7c8", "tertiary-fixed-dim": "#c6c5cf", "on-secondary": "#2f3033", "primary-fixed": "#e2e2e2", "surface-dim": "#131313", "surface-container": "#201f1f", "on-primary-fixed-variant": "#454747", "on-primary": "#2f3131", "on-tertiary-fixed": "#1a1b22", "outline-variant": "#444748", "on-tertiary": "#2f3038", "secondary-container": "#4a4b4e", "inverse-on-surface": "#313030", "on-secondary-container": "#bbbbbe", "primary-fixed-dim": "#c6c6c7", "surface-variant": "#353534", "tertiary-container": "#e3e1ec", "surface": "#131313", "on-error-container": "#ffdad6", "surface-container-high": "#2a2a2a", "surface-tint": "#c6c6c7", "on-secondary-fixed-variant": "#454749", "outline": "#8e9192", "secondary-fixed-dim": "#c6c6c9", "secondary": "#c6c6c9", "on-surface": "#e5e2e1" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-md": "0.75rem", "margin": "1rem", "space-sm": "0.5rem", "space-xl": "1.5rem", "space-lg": "1rem", "space-xs": "0.25rem", "gutter": "0.75rem" }, "fontFamily": { "body-sm": ["Geist"], "display": ["Geist"], "data-metric": ["JetBrains Mono"], "label-mono-lg": ["JetBrains Mono"], "label-mono-sm": ["JetBrains Mono"], "headline-sm": ["Geist"], "body-lg": ["Geist"], "headline-lg": ["Geist"] }, "fontSize": { "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }], "display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.03em", "fontWeight": "600" }], "data-metric": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-mono-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }], "label-mono-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }], "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }], "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface text-on-surface font-body-sm text-body-sm antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.5)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Navigate back" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-on-surface hover:text-primary transition-colors -ml-space-xs" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><div class="flex flex-col"><h1 class="font-headline-sm text-headline-sm uppercase tracking-tight text-primary">Tender Dossier</h1><span class="font-label-mono-sm text-label-mono-sm uppercase text-on-surface-variant">TERMINAL-NODE // SEC-REV</span></div></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-8 space-y-space-md">
+<!-- Sub-header Operational Bar -->
+<div class="flex items-center justify-between px-margin py-space-xs bg-surface-container-lowest text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-on-surface-variant">NODE: MUN-SPEC-SECURE</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Edit post" class="h-8 px-space-sm flex items-center gap-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit_square</span>
+<span class="font-label-mono-sm text-label-mono-sm uppercase font-semibold">Edit</span>
+</button>
+<button aria-label="Delete Tender" class="h-8 px-space-sm flex items-center gap-1 rounded-lg bg-error-container text-on-error-container hover:bg-error/30 transition-colors" id="delete-tender-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">delete_forever</span>
+<span class="font-label-mono-sm text-label-mono-sm uppercase font-semibold">Delete</span>
+</button>
+</div>
+</div>
+<!-- Tender Overview Header Card -->
+<div class="mx-margin p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase tracking-wider">TNDR-MUN-2024-0988 • DEPT. OF CRITICAL INFRASTRUCTURE</span>
+<h2 class="font-headline-sm text-headline-sm text-primary font-semibold mt-1 leading-snug">Smart Grid Infrastructure Substation 4B Modernization</h2>
+</div>
+<div class="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-highest text-primary font-label-mono-sm text-label-mono-sm uppercase font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+        OPEN (34h 18m)
+      </div>
+</div>
+<!-- 48h Countdown bar -->
+<div class="flex flex-col gap-1.5 pt-1">
+<div class="flex justify-between items-center text-on-surface-variant font-label-mono-sm text-label-mono-sm">
+<span>WINDOW ELAPSED: 13h 42m (28.5%)</span>
+<span class="text-primary font-medium">REMAINING: 34h 18m</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden flex">
+<div class="h-full bg-primary transition-all duration-500" style="width: 28.5%;"></div>
+</div>
+</div>
+<!-- Attached Document & Thumbnails Preview Drawer -->
+<div class="mt-space-xs pt-space-xs flex flex-col gap-space-sm">
+<!-- Attached Spec Card -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[18px]">description</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm text-primary font-medium truncate">Tender-Spec-2024-V4.pdf</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">3.4 MB • SHA256 VERIFIED</span>
+</div>
+</div>
+<button class="h-7 px-space-sm rounded bg-primary text-on-primary font-label-mono-sm text-label-mono-sm uppercase font-semibold hover:bg-secondary-fixed transition-colors flex items-center gap-1 shrink-0" type="button">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+<span>Preview</span>
+</button>
+</div>
+<!-- Schematic & Survey Previews -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-mono-sm text-label-mono-sm uppercase text-on-surface-variant">SURVEY ASSETS &amp; SCHEMATICS (3)</span>
+<div class="grid grid-cols-3 gap-space-xs">
+<div class="relative group rounded-lg overflow-hidden bg-surface-container-highest aspect-[4/3]">
+<img class="w-full h-full object-cover" data-alt="Technical blueprint schematic diagram of an electrical substation transformer layout on high contrast monochrome dark background with white vector grid lines and engineering notations" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa3LWQTJpAMiLp-728dCwxM4VJiyyf20w0uI1Dlwhis6Ms9m1aQzppSQhzVDm4iRBO9YNnfjVLtTM8HtJZ0vWbYwE-_AM9HHnzZG3AQiPaMWLMG7xUy38a-CFiroSzKi1xQU_LWv9n8M0oUzARGqn4x_CabFMBF1ZPE2yCCWtOqCGWp6vzxLRvrwWIXxGgM-GE23AEYsFJeLQBVrTsr8dQW_cqwdUe3Q5f6EO_jz4L"/>
+<span class="absolute bottom-1 left-1.5 font-label-mono-sm text-[9px] uppercase px-1 rounded bg-surface-container-lowest/80 text-primary backdrop-blur-sm">4B-TRANS-A</span>
+</div>
+<div class="relative group rounded-lg overflow-hidden bg-surface-container-highest aspect-[4/3]">
+<img class="w-full h-full object-cover" data-alt="Monochrome architectural site photography of a municipal electrical substation yard with high voltage circuit breakers and steel towers against overcast sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsbT5u8Snlj490vxS7bvsIgmx0_Sh7wIeeVxLc3SFwKsYw4BlpmTCnFA9-qOb0SHKI0g4CL2yg85tV7JgtY7kM3cZyyWC8bxhWONE4WTxWdqM0xG3sBvcGHeqtdtOVfuKlwwTggsy5HenUAQxvg33kUSsrryU547Iv37kOIlunHBERuaZYyPMotiv0n0xRt7L0y75O9AMHFqxcm1XzGe0pPnejmPCsPUvkPuy1peXR"/>
+<span class="absolute bottom-1 left-1.5 font-label-mono-sm text-[9px] uppercase px-1 rounded bg-surface-container-lowest/80 text-primary backdrop-blur-sm">SITE-NORTH</span>
+</div>
+<div class="relative group rounded-lg overflow-hidden bg-surface-container-highest aspect-[4/3]">
+<img class="w-full h-full object-cover" data-alt="Detailed close-up black and white technical photograph of industrial telemetry terminal box and SCADA wiring conduit inside control bunker" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1IzCnq93zk6hvi-MIVcvXninnIW5jqoXEEbwaRAEeuY7WCCOS4wLrIMjltQbMSGwVOdn1dfptDJxqvKSknw-GdFLWxBV7pblnRVKvf08GIuBeX_eTn0Sg5lK1ln55wmC-ZRUUGQ9AO9TFiYP-0IRrwm8G4bj_A1CFw4N6QwrLJc_KMxEzkNKT4-KgU9uzLm1q05NcPTgZjCD_nJJVdPboilACKbMIFeQjgEWJZnGe"/>
+<span class="absolute bottom-1 left-1.5 font-label-mono-sm text-[9px] uppercase px-1 rounded bg-surface-container-lowest/80 text-primary backdrop-blur-sm">SCADA-BOX</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive State Switcher -->
+<div class="px-margin">
+<div class="p-1 rounded-xl bg-surface-container-lowest flex items-center gap-1">
+<button class="flex-1 py-2 px-space-xs rounded-lg text-center font-label-mono-sm text-label-mono-sm uppercase font-semibold transition-all duration-150 bg-primary text-on-primary shadow-sm flex items-center justify-center gap-1.5" id="tab-stage-1" type="button">
+<span class="material-symbols-outlined text-[15px]">inventory_2</span>
+<span>Stage 1: Open Bidding (8/10)</span>
+</button>
+<button class="flex-1 py-2 px-space-xs rounded-lg text-center font-label-mono-sm text-label-mono-sm uppercase font-semibold transition-all duration-150 text-on-surface-variant hover:text-primary flex items-center justify-center gap-1.5" id="tab-stage-2" type="button">
+<span class="material-symbols-outlined text-[15px]">psychology</span>
+<span>Stage 2: AI Triage (Top 3)</span>
+</button>
+</div>
+</div>
+<!-- SECTION 2: AI TRIAGE AGENT DIAGNOSTIC BANNER (Stage 2 Focus) -->
+<div class="mx-margin p-space-md rounded-xl bg-surface-container-high flex flex-col gap-space-sm relative overflow-hidden" id="ai-triage-panel">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-[15px] leading-tight text-primary font-semibold">1st AI Triage Agent Diagnostic</h3>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">ENGINE: GOV-AUDIT-v9 // STRICT RULESET</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-label-mono-sm text-[10px] uppercase font-bold tracking-wider">
+        ACTIVE
+      </span>
+</div>
+<div class="p-space-xs rounded-lg bg-surface-container-lowest flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">filter_alt</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-tight">
+<strong class="text-primary font-semibold">AUTOMATED TRIAGE ACTIVE:</strong> 5 non-compliant bids rejected. Top 3 qualified for Stage 3 Finalizing.
+      </p>
+</div>
+<!-- Ranked Top 3 Shortlist Chips -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-mono-sm text-label-mono-sm uppercase text-on-surface-variant tracking-wider">SHORTLISTED CANDIDATES (RANKED)</span>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container text-on-surface">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary font-label-mono-sm text-[11px] font-bold flex items-center justify-center">1</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm text-primary font-semibold truncate">HydraTech Solutions GmbH</span>
+<span class="font-label-mono-sm text-[10px] text-on-surface-variant">Fully Aligned • Redundant SF6-Free</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex gap-0.5">
+<span class="w-1.5 h-3 rounded-xs bg-primary"></span>
+<span class="w-1.5 h-3 rounded-xs bg-primary"></span>
+<span class="w-1.5 h-3 rounded-xs bg-primary"></span>
+<span class="w-1.5 h-3 rounded-xs bg-primary"></span>
+</div>
+<span class="font-data-metric text-[13px] text-primary font-bold">96%</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container text-on-surface">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-primary font-label-mono-sm text-[11px] font-bold flex items-center justify-center">2</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm text-primary font-semibold truncate">Apex Dynamics AG</span>
+<span class="font-label-mono-sm text-[10px] text-on-surface-variant">High Compatibility • 5y SCADA SLA</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex gap-0.5">
+<span class="w-1.5 h-3 rounded-xs bg-primary"></span>
+<span class="w-1.5 h-3 rounded-xs bg-primary"></span>
+<span class="w-1.5 h-3 rounded-xs bg-primary"></span>
+<span class="w-1.5 h-3 rounded-xs bg-surface-container-highest"></span>
+</div>
+<span class="font-data-metric text-[13px] text-primary font-bold">89%</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container text-on-surface">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-primary font-label-mono-sm text-[11px] font-bold flex items-center justify-center">3</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm text-primary font-semibold truncate">Bauer Infra Systems</span>
+<span class="font-label-mono-sm text-[10px] text-on-surface-variant">Budget Optimized • 48h SLA</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex gap-0.5">
+<span class="w-1.5 h-3 rounded-xs bg-primary"></span>
+<span class="w-1.5 h-3 rounded-xs bg-primary"></span>
+<span class="w-1.5 h-3 rounded-xs bg-primary"></span>
+<span class="w-1.5 h-3 rounded-xs bg-surface-container-highest"></span>
+</div>
+<span class="font-data-metric text-[13px] text-primary font-bold">85%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Notification dispatch note -->
+<div class="flex items-center gap-1.5 pt-1 text-on-surface-variant font-label-mono-sm text-[11px]">
+<span class="material-symbols-outlined text-[15px] text-primary">send_and_archive</span>
+<span>Automated notifications sent to 5 rejected bids; Top 3 notified for Stage 3.</span>
+</div>
+</div>
+<!-- SECTION 1: SUBMITTED BIDS STREAM (Filtered / Live) -->
+<div class="px-margin flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm uppercase font-semibold text-on-surface-variant" id="bids-section-title">
+        SUBMITTED BIDS (8 RECEIVED)
+      </span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">SORT: PROTOCOL ORDER</span>
+</div>
+<!-- BID CARD 1: HydraTech -->
+<div class="bid-card p-space-md rounded-xl bg-surface-container flex flex-col gap-space-xs transition-colors hover:bg-surface-container-high" data-shortlisted="true">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<h4 class="font-headline-sm text-[15px] text-primary font-semibold truncate">HydraTech Solutions GmbH</h4>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-primary font-label-mono-sm text-[10px] uppercase font-bold">Verified</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">ID: DE-CAGE-98211 • Submitted 6h ago</span>
+</div>
+<div class="text-right shrink-0">
+<span class="font-data-metric text-data-metric text-primary block">€2,450,000</span>
+<span class="font-label-mono-sm text-[10px] text-on-surface-variant uppercase">Fixed Price</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-normal">
+        Certified turnkey execution with redundant SF6-free switchgear. 100% municipal spec compliance.
+      </p>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-lowest text-on-surface font-label-mono-sm text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-primary">picture_as_pdf</span>
+<span class="truncate max-w-[150px]">HydraTech_Bid_V2.pdf</span>
+</div>
+<div class="flex items-center gap-1 text-primary font-label-mono-sm text-label-mono-sm">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="font-semibold">CONFIDENCE 96%</span>
+</div>
+</div>
+</div>
+<!-- BID CARD 2: Apex Dynamics -->
+<div class="bid-card p-space-md rounded-xl bg-surface-container flex flex-col gap-space-xs transition-colors hover:bg-surface-container-high" data-shortlisted="true">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<h4 class="font-headline-sm text-[15px] text-primary font-semibold truncate">Apex Dynamics AG</h4>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">ID: CH-CAGE-44109 • Submitted 11h ago</span>
+</div>
+<div class="text-right shrink-0">
+<span class="font-data-metric text-data-metric text-primary block">€2,580,000</span>
+<span class="font-label-mono-sm text-[10px] text-on-surface-variant uppercase">Turnkey SLA</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-normal">
+        Full telemetry SCADA integration including 5-year SLA maintenance warranty and remote audit terminal.
+      </p>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-lowest text-on-surface font-label-mono-sm text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-primary">picture_as_pdf</span>
+<span class="truncate max-w-[150px]">Apex_Bidding_Dossier.pdf</span>
+</div>
+<div class="flex items-center gap-1 text-primary font-label-mono-sm text-label-mono-sm">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="font-semibold">CONFIDENCE 89%</span>
+</div>
+</div>
+</div>
+<!-- BID CARD 3: Bauer Infra Systems -->
+<div class="bid-card p-space-md rounded-xl bg-surface-container flex flex-col gap-space-xs transition-colors hover:bg-surface-container-high" data-shortlisted="true">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<h4 class="font-headline-sm text-[15px] text-primary font-semibold truncate">Bauer Infra Systems</h4>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">ID: AT-CAGE-11094 • Submitted 19h ago</span>
+</div>
+<div class="text-right shrink-0">
+<span class="font-data-metric text-data-metric text-primary block">€2,390,000</span>
+<span class="font-label-mono-sm text-[10px] text-on-surface-variant uppercase">Lowest Quote</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-normal">
+        Modular substation components with 48h emergency dispatch protocol. Component warranty 36 months.
+      </p>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-lowest text-on-surface font-label-mono-sm text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-primary">picture_as_pdf</span>
+<span class="truncate max-w-[150px]">Bauer_Quote_Spec.pdf</span>
+</div>
+<div class="flex items-center gap-1 text-primary font-label-mono-sm text-label-mono-sm">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="font-semibold">CONFIDENCE 85%</span>
+</div>
+</div>
+</div>
+<!-- BID CARD 4: K-Line Urban Systems (Non-Shortlisted in Stage 2) -->
+<div class="bid-card p-space-md rounded-xl bg-surface-container flex flex-col gap-space-xs transition-colors hover:bg-surface-container-high" data-shortlisted="false">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<h4 class="font-headline-sm text-[15px] text-primary font-semibold truncate">K-Line Urban Systems</h4>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface-variant font-label-mono-sm text-[10px] uppercase">Review Flag</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">ID: DE-CAGE-77621 • Submitted 22h ago</span>
+</div>
+<div class="text-right shrink-0">
+<span class="font-data-metric text-data-metric text-on-surface block">€2,800,000</span>
+<span class="font-label-mono-sm text-[10px] text-on-surface-variant uppercase">Standard</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-normal">
+        Standard grid retrofitting without hardware telemetry modules. Requires secondary municipality vendor for SCADA.
+      </p>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-lowest text-on-surface font-label-mono-sm text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">picture_as_pdf</span>
+<span class="truncate max-w-[150px]">KLine_Substation_Bid.pdf</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-mono-sm text-label-mono-sm">
+<span class="material-symbols-outlined text-[16px]">error_outline</span>
+<span>NON-COMPLIANT</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Footer Actions -->
+<div class="sticky bottom-0 z-40 bg-surface-container-lowest/90 backdrop-blur-md px-margin py-space-sm mt-space-md flex flex-col gap-2">
+<button class="w-full h-11 rounded-lg bg-primary text-on-primary font-headline-sm text-[14px] font-semibold tracking-wide uppercase flex items-center justify-center gap-2 hover:bg-secondary-fixed transition-colors" id="primary-cta-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span id="primary-cta-label">Close Bidding &amp; Trigger Immediate Triage</span>
+</button>
+<div class="flex items-center justify-between px-1 text-on-surface-variant font-label-mono-sm text-[11px]">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+        SECURE PROTOCOL FED-STD 810
+      </span>
+<span>LOGGED: OFF-7491</span>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const tabStage1 = document.getElementById('tab-stage-1');
+    const tabStage2 = document.getElementById('tab-stage-2');
+    const aiTriagePanel = document.getElementById('ai-triage-panel');
+    const bidCards = document.querySelectorAll('.bid-card');
+    const bidsSectionTitle = document.getElementById('bids-section-title');
+    const primaryCtaLabel = document.getElementById('primary-cta-label');
+    const deleteBtn = document.getElementById('delete-tender-btn');
+
+    let currentStage = 1;
+
+    function applyStage(stage) {
+      currentStage = stage;
+      if (stage === 1) {
+        tabStage1.className = "flex-1 py-2 px-space-xs rounded-lg text-center font-label-mono-sm text-label-mono-sm uppercase font-semibold transition-all duration-150 bg-primary text-on-primary shadow-sm flex items-center justify-center gap-1.5";
+        tabStage2.className = "flex-1 py-2 px-space-xs rounded-lg text-center font-label-mono-sm text-label-mono-sm uppercase font-semibold transition-all duration-150 text-on-surface-variant hover:text-primary flex items-center justify-center gap-1.5";
+        
+        // Show all bids
+        bidCards.forEach(card => card.style.display = 'flex');
+        bidsSectionTitle.textContent = "SUBMITTED BIDS (8 RECEIVED)";
+        primaryCtaLabel.textContent = "Close Bidding & Trigger Immediate Triage";
+        
+        // Visual state of triage panel
+        aiTriagePanel.classList.remove('ring-1', 'ring-primary');
+        aiTriagePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        tabStage2.className = "flex-1 py-2 px-space-xs rounded-lg text-center font-label-mono-sm text-label-mono-sm uppercase font-semibold transition-all duration-150 bg-primary text-on-primary shadow-sm flex items-center justify-center gap-1.5";
+        tabStage1.className = "flex-1 py-2 px-space-xs rounded-lg text-center font-label-mono-sm text-label-mono-sm uppercase font-semibold transition-all duration-150 text-on-surface-variant hover:text-primary flex items-center justify-center gap-1.5";
+        
+        // Filter out non-shortlisted
+        bidCards.forEach(card => {
+          if (card.getAttribute('data-shortlisted') === 'true') {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+        bidsSectionTitle.textContent = "FILTERED SHORTLIST (STAGE 2 — 3 ELIGIBLE)";
+        primaryCtaLabel.textContent = "Proceed to Stage 3: Finalizing";
+        aiTriagePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    tabStage1.addEventListener('click', () => applyStage(1));
+    tabStage2.addEventListener('click', () => applyStage(2));
+
+    deleteBtn.addEventListener('click', () => {
+      if (confirm("CONFIRMATION: Revoke and permanently delete Tender TNDR-MUN-2024-0988? This action is immutable.")) {
+        alert("Action Dispatched: Tender marked for sovereign archive purge.");
+      }
+    });
+  })();
+</script></main></body></html>

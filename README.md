@@ -1,8 +1,8 @@
 # BidForge AI
 
-An **AI** powered social media **Mobile** application for **Procurement Officer** to upload **Tender** and select **Contractor’s Bidding** based on **Triage** and **Confidence Evaluation** with **RAG** and **Chatting** features over the **Web Sockets**.
+An **AI** powered social media **Web** application for **Procurement Officer** to upload **Tender** and select **Contractor’s Bidding** based on **Triage** and **Confidence Evaluation** with **RAG** and **Chatting** features over the **Web Sockets**.
 
-!["End to End Flow"](/assets/diagram.jpg)
+!["End to End Flow"](./Application%20Design/assets/diagram.jpg)
 
 1. The application supports two distinct user roles:
    1. Procurement Officer

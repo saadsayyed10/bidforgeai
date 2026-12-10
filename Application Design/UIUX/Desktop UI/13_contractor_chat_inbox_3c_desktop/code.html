@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GOVPROCURE AI — Contractor Chat Inbox</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#8e9192",
+            "on-tertiary-fixed-variant": "#46464e",
+            "on-surface-variant": "#c4c7c8",
+            "primary-fixed": "#e2e2e2",
+            "primary-fixed-dim": "#c6c6c7",
+            "on-primary-fixed": "#1a1c1c",
+            "on-secondary-fixed": "#1a1c1e",
+            "surface-container-high": "#2a2a2a",
+            "on-primary-container": "#636565",
+            "on-primary": "#2f3131",
+            "on-tertiary": "#2f3038",
+            "on-tertiary-fixed": "#1a1b22",
+            "on-secondary-fixed-variant": "#454749",
+            "on-error-container": "#ffdad6",
+            "on-surface": "#e5e2e1",
+            "tertiary-fixed-dim": "#c6c5cf",
+            "background": "#131313",
+            "tertiary-container": "#e3e1ec",
+            "error-container": "#93000a",
+            "on-secondary-container": "#bbbbbe",
+            "surface-container-low": "#1c1b1b",
+            "surface-container-lowest": "#0e0e0e",
+            "inverse-primary": "#5d5f5f",
+            "inverse-surface": "#e5e2e1",
+            "primary-container": "#e2e2e2",
+            "secondary-fixed-dim": "#c6c6c9",
+            "surface-tint": "#c6c6c7",
+            "secondary-fixed": "#e2e2e5",
+            "tertiary-fixed": "#e3e1ec",
+            "on-background": "#e5e2e1",
+            "on-tertiary-container": "#63646c",
+            "primary": "#ffffff",
+            "secondary-container": "#4a4b4e",
+            "surface-container": "#201f1f",
+            "inverse-on-surface": "#313030",
+            "surface-dim": "#131313",
+            "on-secondary": "#2f3033",
+            "secondary": "#c6c6c9",
+            "tertiary": "#ffffff",
+            "on-error": "#690005",
+            "surface-variant": "#353534",
+            "surface-container-highest": "#353534",
+            "surface": "#131313",
+            "outline-variant": "#444748",
+            "surface-bright": "#3a3939",
+            "on-primary-fixed-variant": "#454747",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-md": "0.75rem",
+            "space-lg": "1rem",
+            "space-xl": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-mono-sm": [
+              "JetBrains Mono"
+            ],
+            "data-metric": [
+              "JetBrains Mono"
+            ],
+            "headline-sm": [
+              "Geist"
+            ],
+            "body-lg": [
+              "Geist"
+            ],
+            "headline-lg": [
+              "Geist"
+            ],
+            "body-sm": [
+              "Geist"
+            ],
+            "display": [
+              "Geist"
+            ],
+            "label-mono-lg": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {
+            "label-mono-sm": [
+              "10px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.06em",
+                "fontWeight": "500"
+              }
+            ],
+            "data-metric": [
+              "20px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-lg": [
+              "15px",
+              {
+                "lineHeight": "22px",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "24px",
+              {
+                "lineHeight": "30px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "display": [
+              "32px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.03em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-mono-lg": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-sm text-body-sm antialiased min-h-screen flex flex-col">
+<header class="bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant sticky top-0 z-50 w-full">
+<div class="flex justify-between items-center w-full px-8 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-label-mono-lg text-label-mono-lg font-bold tracking-wider text-primary dark:text-primary" href="#">GOVPROCURE AI</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-label-mono-lg text-label-mono-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary hover:bg-surface-container dark:hover:bg-surface-container px-2 py-1 rounded transition-colors duration-150" href="#">Feed</a>
+<a class="font-label-mono-lg text-label-mono-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary hover:bg-surface-container dark:hover:bg-surface-container px-2 py-1 rounded transition-colors duration-150" href="#">Portfolio</a>
+<a class="font-label-mono-lg text-label-mono-lg text-primary dark:text-primary border-b-2 border-primary dark:border-primary pb-1 px-2 py-1 transition-colors duration-150" href="#">Messages</a>
+</nav>
+</div>
+<div class="flex items-center">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant border border-outline-variant bg-surface-container-low px-3 py-1 rounded-full">CAGE: 8B9K2 • VERIFIED CONTRACTOR</span>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-8 py-6 grid grid-cols-12 gap-6 min-h-0">
+<aside class="col-span-4 flex flex-col gap-4 min-h-0">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2">
+<h1 class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">ENCRYPTED CHANNELS</h1>
+<span class="font-label-mono-sm text-label-mono-sm text-primary">1 ACTIVE</span>
+</div>
+<div class="bg-surface-container border border-outline p-4 rounded-lg cursor-pointer transition-colors duration-150">
+<div class="flex items-start justify-between gap-2 mb-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Dr. Viktor Adeyemi</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Chief Procurement Officer</p>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-primary border border-primary px-2 py-0.5 rounded-full shrink-0">OFFICER-INITIATED</span>
+</div>
+<div class="pt-3 mt-3 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface">TNDR-2024-0988 (Substation 4B) • STAGE 3</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-4 rounded-lg mt-2">
+<div class="flex items-center justify-between mb-2 pb-2 border-b border-outline-variant">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">STANDBY STATE PREVIEW</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">No Active Chats — Procurement Officers will initiate a conversation here once your bid is selected.</p>
+</div>
+</aside>
+<section class="col-span-8 flex flex-col bg-surface-container-low border border-outline-variant rounded-lg overflow-hidden h-[calc(100vh-110px)]">
+<div class="px-6 py-4 bg-surface-container border-b border-outline-variant flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<h2 class="font-headline-sm text-headline-sm text-primary">Dr. Viktor Adeyemi</h2>
+<span class="font-label-mono-sm text-label-mono-sm text-primary border border-primary px-2 py-0.5 rounded-full">OFFICER-INITIATED</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">TNDR-2024-0988 (Substation 4B)</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-6 bg-surface-container-lowest" id="message-stream">
+<div class="flex items-center gap-4">
+<div class="h-px flex-1 bg-outline-variant"></div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">OFFICIAL RECORD • ENCRYPTED CHANNEL</span>
+<div class="h-px flex-1 bg-outline-variant"></div>
+</div>
+<div class="flex flex-col items-start max-w-2xl">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1.5">DR. V. ADEYEMI 14:12 UTC</span>
+<div class="bg-surface-container border border-outline-variant text-on-surface p-4 rounded-lg font-body-sm text-body-sm">
+            Confirming receipt of your Stage 3 technical dossier for Substation 4B. Before we advance to final authorization, please confirm whether your logistics team can guarantee the 45-day delivery window and whether municipal grid blackout permits have already been secured.
+          </div>
+</div>
+<div class="flex flex-col items-end ml-auto max-w-2xl">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1.5">HYDRATECH (YOU) 14:18 UTC</span>
+<div class="bg-primary text-surface-container-lowest p-4 rounded-lg font-body-sm text-body-sm">
+            Confirmed, Dr. Adeyemi. All municipal grid blackout permits (Ref: MGBP-4B-882) are pre-cleared and on file. Our heavy-transport schedule locks in the 45-day delivery window with zero variance.
+          </div>
+</div>
+</div>
+<form class="p-4 bg-surface-container border-t border-outline-variant flex items-center gap-3" id="reply-form">
+<input autocomplete="off" class="flex-1 bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 text-on-surface placeholder-on-surface-variant font-label-mono-lg text-label-mono-lg px-4 py-2.5 rounded-lg transition-colors duration-150" id="reply-input" placeholder="Type an official reply..." type="text"/>
+<button class="bg-primary text-surface-container-lowest hover:bg-primary-fixed font-body-sm text-body-sm font-semibold px-5 py-2.5 rounded-lg transition-colors duration-150 shrink-0" type="submit">
+          Send
+        </button>
+</form>
+</section>
+</main>
+<script>
+    const replyForm = document.getElementById('reply-form');
+    const replyInput = document.getElementById('reply-input');
+    const messageStream = document.getElementById('message-stream');
+
+    replyForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const text = replyInput.value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const hours = String(now.getUTCHours()).padStart(2, '0');
+      const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+      const timestamp = `${hours}:${minutes} UTC`;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex flex-col items-end ml-auto max-w-2xl';
+
+      const meta = document.createElement('span');
+      meta.className = 'font-label-mono-sm text-label-mono-sm text-on-surface-variant mb-1.5';
+      meta.textContent = `HYDRATECH (YOU) ${timestamp}`;
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bg-primary text-surface-container-lowest p-4 rounded-lg font-body-sm text-body-sm';
+      bubble.textContent = text;
+
+      wrapper.appendChild(meta);
+      wrapper.appendChild(bubble);
+      messageStream.appendChild(wrapper);
+
+      replyInput.value = '';
+      messageStream.scrollTop = messageStream.scrollHeight;
+    });
+  </script>
+</body></html>

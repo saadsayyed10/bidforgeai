@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Publish New Tender // GOVPROCURE AI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#e2e2e5",
+            "surface-container-highest": "#353534",
+            "on-primary-fixed-variant": "#454747",
+            "surface-variant": "#353534",
+            "surface-tint": "#c6c6c7",
+            "secondary": "#c6c6c9",
+            "error": "#ffb4ab",
+            "on-secondary-fixed-variant": "#454749",
+            "on-secondary-container": "#bbbbbe",
+            "on-surface": "#e5e2e1",
+            "secondary-fixed-dim": "#c6c6c9",
+            "surface-container-high": "#2a2a2a",
+            "on-primary-container": "#636565",
+            "on-secondary": "#2f3033",
+            "on-surface-variant": "#c4c7c8",
+            "primary-container": "#e2e2e2",
+            "on-secondary-fixed": "#1a1c1e",
+            "on-tertiary": "#2f3038",
+            "primary-fixed": "#e2e2e2",
+            "tertiary": "#ffffff",
+            "primary": "#ffffff",
+            "background": "#131313",
+            "surface": "#131313",
+            "on-tertiary-fixed-variant": "#46464e",
+            "surface-container": "#201f1f",
+            "error-container": "#93000a",
+            "surface-dim": "#131313",
+            "on-tertiary-fixed": "#1a1b22",
+            "tertiary-fixed": "#e3e1ec",
+            "outline": "#8e9192",
+            "primary-fixed-dim": "#c6c6c7",
+            "on-primary-fixed": "#1a1c1c",
+            "on-tertiary-container": "#63646c",
+            "inverse-on-surface": "#313030",
+            "secondary-container": "#4a4b4e",
+            "on-primary": "#2f3131",
+            "surface-bright": "#3a3939",
+            "on-background": "#e5e2e1",
+            "outline-variant": "#444748",
+            "inverse-surface": "#e5e2e1",
+            "surface-container-low": "#1c1b1b",
+            "on-error": "#690005",
+            "tertiary-container": "#e3e1ec",
+            "surface-container-lowest": "#0e0e0e",
+            "inverse-primary": "#5d5f5f",
+            "on-error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#c6c5cf"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "0.75rem",
+            "space-lg": "1rem",
+            "gutter": "0.75rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-xl": "1.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Geist"],
+            "headline-lg": ["Geist"],
+            "label-mono-lg": ["JetBrains Mono"],
+            "headline-sm": ["Geist"],
+            "body-sm": ["Geist"],
+            "display": ["Geist"],
+            "label-mono-sm": ["JetBrains Mono"],
+            "data-metric": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-mono-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "label-mono-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "data-metric": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #131313;
+      color: #e5e2e1;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant sticky top-0 z-40 w-full">
+<div class="flex justify-between items-center w-full px-8 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-label-mono-lg text-label-mono-lg font-bold tracking-wider text-primary dark:text-primary flex items-center gap-2" href="#">
+<span class="w-2 h-2 bg-primary inline-block"></span>
+<span>GOVPROCURE AI</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
+<a class="font-label-mono-lg text-label-mono-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary hover:bg-surface-container dark:hover:bg-surface-container px-2 py-1 rounded transition-colors duration-150" href="#">Feed</a>
+<a aria-current="page" class="font-label-mono-lg text-label-mono-lg text-primary dark:text-primary border-b-2 border-primary dark:border-primary pb-1 px-2 py-1 transition-colors duration-150" href="#">Post Tender</a>
+<a class="font-label-mono-lg text-label-mono-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary hover:bg-surface-container dark:hover:bg-surface-container px-2 py-1 rounded transition-colors duration-150" href="#">Vendors</a>
+<a class="font-label-mono-lg text-label-mono-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary hover:bg-surface-container dark:hover:bg-surface-container px-2 py-1 rounded transition-colors duration-150" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant border border-outline-variant bg-surface-container-low px-2.5 py-1 rounded flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="shield_lock">shield_lock</span>
+<span>ENCLAVE: FEDRAMP HIGH</span>
+</span>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 w-full max-w-5xl mx-auto px-6 py-6 flex flex-col gap-5">
+<!-- Top Directive Banner & Transaction Header -->
+<section class="flex flex-col gap-4">
+<div class="bg-surface-container-low border border-outline-variant px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="gavel">gavel</span>
+<span class="font-label-mono-sm text-label-mono-sm text-primary">GOV NOTICE // DIRECTIVE 402-B</span>
+<span class="text-outline-variant">|</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">All published dossiers are cryptographically hashed and anchored to the sovereign acquisition ledger.</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">CLEARANCE: LEVEL-4</span>
+</div>
+<div class="flex flex-wrap items-end justify-between gap-4 border-b border-outline-variant pb-4">
+<div class="flex flex-col gap-1">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">SYSTEM_TRANSACTION // ID-8841-DE</span>
+<h1 class="font-headline-lg text-headline-lg text-primary">Publish New Tender</h1>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-mono-sm text-label-mono-sm border border-primary text-primary px-2.5 py-0.5 rounded-full">DRAFTING</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">TIMESTAMP: 2024-10-24T14:22:09Z</span>
+</div>
+</div>
+</section>
+<!-- Two-Column Form Layout -->
+<form class="grid grid-cols-1 lg:grid-cols-12 gap-6" id="tender-form" onsubmit="return false;">
+<!-- Left Column (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-5">
+<!-- 01. TENDER DOSSIER TITLE -->
+<div class="bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<label class="font-label-mono-sm text-label-mono-sm text-on-surface-variant" for="dossier-title">01. TENDER DOSSIER TITLE <span class="text-primary">*</span></label>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant" id="title-counter">48/120</span>
+</div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 text-primary font-label-mono-lg text-label-mono-lg px-3 py-2.5 rounded transition-colors duration-150" id="dossier-title" maxlength="120" placeholder="Enter official tender dossier title..." type="text" value="Autonomous Fleet Maintenance Facility"/>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Must match statutory procurement registry nomenclature.</p>
+</div>
+<!-- 02. OPERATIONAL LOGISTICS DEPOT -->
+<div class="bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">02. OPERATIONAL LOGISTICS DEPOT <span class="text-primary">*</span></span>
+<span class="font-label-mono-sm text-label-mono-sm border border-outline text-primary bg-surface-container px-2 py-0.5 rounded-full">GEO-LOCK: FED-BAVARIA-09</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-3 flex items-center justify-between gap-3">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0" data-icon="location_on">location_on</span>
+<div class="flex flex-col gap-0.5 min-w-0">
+<span class="font-body-sm text-body-sm text-primary font-medium truncate">Munich Central Logistics Depot, Zone 4</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">GPS: 48.1351° N, 11.5820° E // SITE-ELEV: 520m</span>
+</div>
+</div>
+<button class="shrink-0 bg-surface-container border border-outline-variant hover:border-outline text-primary font-label-mono-sm text-label-mono-sm px-3 py-1.5 rounded transition-colors duration-150" type="button">
+              CHANGE
+            </button>
+</div>
+</div>
+<!-- 03. SCOPE DIRECTIVE & AI SYNTHESIS -->
+<div class="bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-3 flex-1">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<label class="font-label-mono-sm text-label-mono-sm text-on-surface-variant" for="scope-directive">03. SCOPE DIRECTIVE &amp; AI SYNTHESIS <span class="text-primary">*</span></label>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1 bg-primary text-on-primary font-label-mono-sm text-label-mono-sm px-2.5 py-1 rounded transition-colors duration-150" id="btn-synthesize" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="auto_awesome">auto_awesome</span>
+<span>SYNTHESIZE AI</span>
+</button>
+<button class="flex items-center gap-1 bg-surface-container border border-outline-variant hover:border-outline text-primary font-label-mono-sm text-label-mono-sm px-2.5 py-1 rounded transition-colors duration-150" id="btn-from-doc" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="description">description</span>
+<span>FROM DOC</span>
+</button>
+</div>
+</div>
+<!-- AI Confidence Indicator -->
+<div class="bg-surface-container-lowest border border-outline-variant px-3 py-2 flex items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-primary">AI SYNTHESIS ACTIVE</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="font-label-mono-lg text-label-mono-lg text-primary">CONF: 99.4%</span>
+<div aria-label="Confidence 99.4%" class="flex items-center gap-0.5">
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+<span class="w-1.5 h-0.5 bg-primary inline-block"></span>
+</div>
+</div>
+</div>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 text-on-surface font-body-sm text-body-sm p-3 rounded leading-relaxed resize-none transition-colors duration-150" id="scope-directive" rows="7">Design, structural reinforcement, and commissioning of an automated heavy-fleet maintenance bay at Munich Central Logistics Depot (Zone 4). Scope includes high-load gantry crane integration (40T capacity), automated diagnostic telemetry conduits, EMP-shielded server room enclosure, and NATO-compliant perimeter access control. All structural steel and concrete grades must meet DIN EN 1993-1-1 and FedRAMP High physical security mandates.</textarea>
+</div>
+</div>
+<!-- Right Column (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-5">
+<!-- 04. VISUAL ISSUE DOCUMENTATION -->
+<div class="bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">04. VISUAL ISSUE DOCUMENTATION</span>
+<div class="flex items-center gap-2">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">MAX 4 SLOTS</span>
+<span class="font-label-mono-sm text-label-mono-sm text-primary border border-outline-variant bg-surface-container px-2 py-0.5 rounded">2/4 Filled</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Populated Slot 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant flex flex-col overflow-hidden group">
+<div class="relative h-28 w-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125" data-alt="High-contrast monochrome architectural CAD blueprint of an industrial fleet maintenance facility elevation, crisp white technical vector lines on pitch black background, structural grid measurements, sovereign defense engineering aesthetic, ultra-sharp minimalist terminal display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvyQC3Sfofawj8dF12QI4fRLMBbIZEv8CR9lmk1wC5kLa_lUkq6qYTyFIkhmkb9SsbYisclOTpNNqVPpowLCXGjaHxU3lDW2ZYbPAIvWaBp3zz6C_78s3GfvP5oBrHwiVUxfQZeGhj3Okk-axO-1gxN7Ujtz2m-2xJzSvHNiHL_Pijg4UHbN4V7bHfjSftoAiQKidbOONNjP7dLZt-yJIvtq8N5GlW00f9efwAJky_"/>
+<span class="absolute top-1.5 left-1.5 bg-surface-container-lowest/90 border border-outline-variant font-label-mono-sm text-label-mono-sm text-primary px-1.5 py-0.5">CAD-REV2</span>
+</div>
+<div class="px-2.5 py-1.5 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant truncate">site_elevation</span>
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<!-- Populated Slot 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant flex flex-col overflow-hidden group">
+<div class="relative h-28 w-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125" data-alt="Stark black and white documentary photograph of an empty reinforced concrete logistics hangar dock bay, dramatic overhead industrial lighting casting sharp geometric shadows, high-contrast monochrome surveillance aesthetic, austere utilitarian defense depot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApGssrqK3-aXNeufDMj_CAHJd-KdAImWVHCyKlKLhawfakqyT06W3kq5lcduE4u1qUthCPkcutBSEWCFsWZTwO8JT6YZCigqOqhT1Ycfev9xIIjw9zyYD4DYtFF0IqYKe4W2_ZKpKGAlyuTF9eXjUT8nEXO6U6Pnvc8i9UjtejvjLl35fRnMfl_spyQiMwFhTIUhugbo4xnDFLQQCuwfZWkdmcBCFHdK_iGwozbyCK"/>
+<span class="absolute top-1.5 left-1.5 bg-surface-container-lowest/90 border border-outline-variant font-label-mono-sm text-label-mono-sm text-primary px-1.5 py-0.5">EVIDENCE</span>
+</div>
+<div class="px-2.5 py-1.5 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant truncate">hangar_dock_bay</span>
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<!-- Empty Dropzone 3 -->
+<button class="h-36 bg-surface-container-lowest border border-dashed border-outline hover:border-primary hover:bg-surface-container flex flex-col items-center justify-center gap-1.5 p-3 text-center transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant" data-icon="add_photo_alternate">add_photo_alternate</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">+ ADD BLUEPRINT / PHOTO</span>
+</button>
+<!-- Empty Dropzone 4 -->
+<button class="h-36 bg-surface-container-lowest border border-dashed border-outline hover:border-primary hover:bg-surface-container flex flex-col items-center justify-center gap-1.5 p-3 text-center transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant" data-icon="add_photo_alternate">add_photo_alternate</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">+ ADD BLUEPRINT / PHOTO</span>
+</button>
+</div>
+</div>
+<!-- 05. OFFICIAL TENDER DOCUMENT (UNIQUE ID CHECK) -->
+<div class="bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-3 flex-1 justify-between">
+<div class="flex flex-col gap-3">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">05. OFFICIAL TENDER DOCUMENT (UNIQUE ID CHECK)</span>
+<div class="bg-surface-container-lowest border border-outline-variant p-3 flex items-start gap-3">
+<div class="w-9 h-9 bg-surface-container border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-primary" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0 flex-1">
+<span class="font-label-mono-lg text-label-mono-lg text-primary truncate">Spec_Dossier_2024_Munich_Infra.pdf</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">14.2 MB // SHA256: d8f4...79a1</span>
+</div>
+</div>
+</div>
+<!-- Verification Badges -->
+<div class="flex flex-wrap items-center gap-2 pt-2 border-t border-outline-variant">
+<span class="font-label-mono-sm text-label-mono-sm border border-primary text-primary px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="verified">verified</span>
+<span>SHA-256 VALID</span>
+</span>
+<span class="font-label-mono-sm text-label-mono-sm border border-outline text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">
+              NO DUPLICATE ID
+            </span>
+<span class="font-label-mono-sm text-label-mono-sm border border-outline text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">
+              100% PARSABLE
+            </span>
+</div>
+</div>
+</div>
+</form>
+<!-- Bottom Statutory Lock Directive & Action Controls -->
+<section class="bg-surface-container-low border border-outline-variant p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-primary mt-0.5 shrink-0" data-icon="lock_clock">lock_clock</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-mono-sm text-label-mono-sm text-primary">STATUTORY LOCK DIRECTIVE</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dossier automatically seals and locks for bid evaluation at <span class="text-primary font-medium">10 bids</span> or <span class="text-primary font-medium">48 hours</span> post-publication.</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end shrink-0">
+<button class="bg-surface-container border border-outline-variant hover:border-outline text-primary font-label-mono-sm text-label-mono-sm px-4 py-2.5 rounded transition-colors duration-150" id="btn-save-draft" type="button">
+          SAVE DRAFT TO CIPHER VAULT
+        </button>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold px-5 py-2.5 rounded flex items-center gap-2 transition-colors duration-150" form="tender-form" id="btn-publish" type="submit">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified_user">verified_user</span>
+<span>Publish Tender (Officer Sign &amp; Seal)</span>
+</button>
+</div>
+</section>
+</main>
+<script>
+    (function () {
+      const titleInput = document.getElementById('dossier-title');
+      const titleCounter = document.getElementById('title-counter');
+      if (titleInput && titleCounter) {
+        const updateCount = () => {
+          titleCounter.textContent = titleInput.value.length + '/120';
+        };
+        titleInput.addEventListener('input', updateCount);
+        updateCount();
+      }
+
+      const publishBtn = document.getElementById('btn-publish');
+      if (publishBtn) {
+        publishBtn.addEventListener('click', () => {
+          publishBtn.textContent = 'SEALED & DISPATCHED // ID-8841-DE';
+          publishBtn.classList.add('opacity-90');
+        });
+      }
+
+      const draftBtn = document.getElementById('btn-save-draft');
+      if (draftBtn) {
+        draftBtn.addEventListener('click', () => {
+          draftBtn.textContent = 'SAVED TO CIPHER VAULT';
+        });
+      }
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,128 @@
+/* src\api\controllers\contractor.controller.ts */
+
+import { Request, Response } from "express";
+import * as contractorServices from "../services/contractor.service";
+
+/*
+Method: POST
+Endpoint: /api/contractor/signup
+Header: None
+Authentication: Not Required
+*/
+export const registerContractorController = async (
+  req: Request,
+  res: Response,
+) => {
+  const {
+    name,
+    email,
+    contact,
+    username,
+    agency,
+    password,
+    profilePictureUrl,
+  } = req.body;
+
+  const data = {
+    name,
+    email,
+    contact,
+    username,
+    agency,
+    password,
+    profilePictureUrl,
+  };
+
+  try {
+    await contractorServices.registerContractorService(data);
+    res.status(201).json({
+      success: true,
+      message:
+        "Your account has been created successfully. Please wait until our Team verify you",
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+/*
+Method: POST
+Endpoint: /api/contractor/signin
+Header: None
+Authentication: Not Required
+*/
+export const loginContractorController = async (
+  req: Request,
+  res: Response,
+) => {
+  const { email, username, password } = req.body;
+
+  const data = {
+    email,
+    username,
+    password,
+  };
+
+  try {
+    const token = await contractorServices.loginContractorService(data);
+    res.status(200).json({
+      success: true,
+      token,
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+/*
+Method: GET
+Endpoint: /api/contractor/profile
+Header: Authorization: Bearer <token>
+Authentication: Required
+*/
+export const getContractorProfileController = async (
+  req: Request,
+  res: Response,
+) => {
+  const contractorId = (req as any).user.id;
+
+  try {
+    const contractor =
+      await contractorServices.getContractorProfileService(contractorId);
+    res.status(200).json({
+      success: true,
+      data: contractor,
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+/*
+Method: GET
+Endpoint: /api/contractor/username/:username
+Header: None
+Authentication: Not Required
+*/
+export const checkContractorUsernameController = async (
+  req: Request,
+  res: Response,
+) => {
+  const { username } = req.params;
+
+  try {
+    const exists = await contractorServices.checkContractorUsernameService(
+      username as string,
+    );
+    res.status(200).json({
+      success: true,
+      data: { exists },
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
