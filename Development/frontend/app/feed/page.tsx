@@ -1,16 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useUser } from "@/hooks/useUser";
 import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const Feed = () => {
   const { token, logout } = useAuth();
   const { id, name, reset } = useUser();
 
   const [loading, setLoading] = useState<boolean>(false);
+  const router = useRouter();
 
   const handleLogout = () => {
     setLoading(true);
@@ -21,6 +23,8 @@ const Feed = () => {
 
     logout();
     reset();
+
+    router.push("/authentication/sign-in");
   };
 
   return (

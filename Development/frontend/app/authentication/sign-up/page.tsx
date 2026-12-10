@@ -11,14 +11,17 @@ import {
 } from "@/components/ui/select";
 import { Camera, ShieldCheck, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AgencyType } from "@/types/contractor.type";
 import { registerOfficerAccountAPI } from "@/api/officer.api";
 import { toast } from "@/components/ui/toast";
 import { registerContractorAccountAPI } from "@/api/contractor.api";
+import { useAuth } from "@/hooks/useAuth";
 
 const SignUp = () => {
+  const { token } = useAuth();
+
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [contact, setContact] = useState<string>("");
@@ -410,6 +413,12 @@ const SignUp = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (token) {
+      router.replace("/feed");
+    }
+  }, [token]);
 
   return (
     <div className="flex justify-center items-center w-full min-h-screen bg-neutral-950 text-neutral-200 flex-col lg:gap-y-10 lg:px-24 lg:py-12 px-4 py-8">

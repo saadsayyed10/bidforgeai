@@ -2,13 +2,16 @@
 
 import { Hourglass, HourglassCog, ShieldCheck, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { useRouter } from "next/navigation";
 
 const AccountVerification = () => {
-  const { logout } = useAuth();
+  const { logout, token } = useAuth();
 
   const [isSigningOut, setIsSigningOut] = useState(false);
+
+  const router = useRouter();
 
   const containerVariants = {
     hidden: { opacity: 0, y: 30 },
@@ -40,6 +43,12 @@ const AccountVerification = () => {
 
     logout();
   };
+
+  useEffect(() => {
+    if (!token) {
+      router.replace("/authentication/sign-in");
+    }
+  }, [token]);
 
   return (
     <div className="flex justify-center items-center w-full min-h-screen bg-neutral-950 px-4 py-8">
