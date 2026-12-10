@@ -22,6 +22,13 @@ interface User {
   branch: string | null;
   setBranch: (branch: string) => void;
 
+  agency: {
+    name: string;
+    yoe: string;
+    location: string;
+  } | null;
+  setAgency: (agency: { name: string; yoe: string; location: string }) => void;
+
   profilePictureUrl: string | null;
   setProfilePictureUrl: (profilePictureUrl: string) => void;
 
@@ -43,6 +50,7 @@ export const useUser = create<User>((set) => ({
   contact: null,
   region: null,
   branch: null,
+  agency: null,
   profilePictureUrl: null,
   verification: null,
   createdAt: null,
@@ -80,6 +88,11 @@ export const useUser = create<User>((set) => ({
   setBranch: (branch) => {
     localStorage.setItem("branch", branch);
     set({ branch });
+  },
+
+  setAgency: (agency) => {
+    localStorage.setItem("agency", String(agency));
+    set({ agency });
   },
 
   setProfilePictureUrl: (profilePictureUrl) => {

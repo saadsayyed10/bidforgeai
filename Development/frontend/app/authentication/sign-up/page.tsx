@@ -11,11 +11,12 @@ import {
 } from "@/components/ui/select";
 import { Camera, ShieldCheck, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AgencyType } from "@/types/contractor.type";
 import { registerOfficerAccountAPI } from "@/api/officer.api";
 import { toast } from "@/components/ui/toast";
+import { registerContractorAccountAPI } from "@/api/contractor.api";
 
 const SignUp = () => {
   const [name, setName] = useState<string>("");
@@ -25,7 +26,7 @@ const SignUp = () => {
   const [region, setRegion] = useState<string>(""); // Officer only
   const [branch, setBranch] = useState<string>(""); // Officer only
   const [agency, setAgency] = useState<AgencyType>({
-    //
+    // Contractor only
     name: "",
     yoe: "",
     location: "",
@@ -257,6 +258,135 @@ const SignUp = () => {
           setUsername("");
           setBranch("");
           setPassword("");
+          setConfirmPassword("");
+          setProfilePictureUrl("");
+
+          toast.add({
+            type: "success",
+            description: res.data.message,
+          });
+
+          router.replace("/authentication/sign-in");
+        })
+        .catch((error) => {
+          console.log(error?.response?.status);
+          toast.add({
+            type: "error",
+            description: error?.response?.data?.error + ".",
+          });
+        });
+    } catch (error: any) {
+      console.log(error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleContractorSignUp = async () => {
+    if (!name || !email || !contact || !username || !agency) {
+      toast.add({
+        type: "error",
+        description: "Please enter all the required details.",
+      });
+
+      return;
+    }
+
+    if (!email.includes("@")) {
+      toast.add({
+        type: "error",
+        description: "Please enter a valid email.",
+      });
+
+      return;
+    }
+
+    if (contact.length != 10) {
+      toast.add({
+        type: "error",
+        description:
+          "Please enter a valid 10-digit Indian mobile phone number.",
+      });
+
+      return;
+    }
+
+    if (!Number(contact)) {
+      toast.add({
+        type: "error",
+        description:
+          "Alphabets or Special signs are not accepted in Indian mobile phone number.",
+      });
+
+      return;
+    }
+
+    if (
+      username.includes("@") ||
+      username.includes("~") ||
+      username.includes("/") ||
+      username.includes("|") ||
+      username.includes("-") ||
+      username.includes("+") ||
+      username.includes("*") ||
+      username.includes("<") ||
+      username.includes(">") ||
+      username.includes(":") ||
+      username.includes(";") ||
+      username.includes("(") ||
+      username.includes(")") ||
+      username.includes("{") ||
+      username.includes("}") ||
+      username.includes("[") ||
+      username.includes("]") ||
+      username.includes("%") ||
+      username.includes("&") ||
+      username.includes("#") ||
+      username.includes("^") ||
+      username.includes("$")
+    ) {
+      toast.add({
+        type: "error",
+        description: `Only "." sign is allowed to be used to set the username.`,
+      });
+
+      return;
+    }
+
+    if (!password || password.length <= 7) {
+      toast.add({
+        type: "error",
+        description:
+          "Please enter a strong password over or more than 8 characters.",
+      });
+
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const data = {
+        name,
+        email,
+        contact: Number(contact),
+        username,
+        agency,
+        password,
+        ProfilePictureUrl,
+      };
+
+      await registerContractorAccountAPI(data)
+        .then((res) => {
+          console.log(res.status);
+          console.log(res.data.message);
+
+          setName("");
+          setEmail("");
+          setContact("");
+          setUsername("");
+          setRegion("");
+          setUsername("");
+          setAgency({ name: "", yoe: "", location: "" });
           setConfirmPassword("");
           setProfilePictureUrl("");
 
@@ -557,8 +687,13 @@ const SignUp = () => {
                       <Input
                         className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
                         placeholder="Grove Construction Group"
-                        // value={agency.name}
-                        // onChange={(e) => setAgency({ name: e.target.value })}
+                        value={agency.name}
+                        onChange={(e) =>
+                          setAgency((prev) => ({
+                            ...prev,
+                            name: e.target.value,
+                          }))
+                        }
                       />
                     </div>
                     <div className="flex flex-col gap-y-2 w-full lg:pr-0">
@@ -568,10 +703,13 @@ const SignUp = () => {
                       <Input
                         className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
                         placeholder="Kondhwa, Pune"
-                        // value={agency.location}
-                        // onChange={(e) =>
-                        //   setAgency({ location: e.target.value })
-                        // }
+                        value={agency.location}
+                        onChange={(e) =>
+                          setAgency((prev) => ({
+                            ...prev,
+                            location: e.target.value,
+                          }))
+                        }
                       />
                     </div>
                     <div className="flex flex-col gap-y-2 w-full">
@@ -584,8 +722,13 @@ const SignUp = () => {
                         placeholder="10"
                         min="0"
                         max="50"
-                        // value={agency.yoe}
-                        // onChange={(e) => setAgency({ yoe: e.target.value })}
+                        value={agency.yoe}
+                        onChange={(e) =>
+                          setAgency((prev) => ({
+                            ...prev,
+                            yoe: e.target.value,
+                          }))
+                        }
                       />
                     </div>
                   </motion.div>
@@ -636,7 +779,7 @@ const SignUp = () => {
                   onClick={
                     activeRole == "officer"
                       ? handleOfficerSignUp
-                      : () => console.log("Create handler for contractor")
+                      : handleContractorSignUp
                   }
                   disabled={loading}
                   className="shrink-0 lg:py-3 lg:px-8 bg-neutral-200 text-black cursor-pointer font-medium tracking-wide uppercase lg:text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"

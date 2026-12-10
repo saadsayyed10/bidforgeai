@@ -9,11 +9,7 @@ export interface RegisterContractorType {
   email: string;
   contact: number;
   username: string;
-  agency: {
-    name: string;
-    yoe: number;
-    location: string;
-  };
+  agency: AgencyType;
   password: string;
   profilePictureUrl?: string;
 }
