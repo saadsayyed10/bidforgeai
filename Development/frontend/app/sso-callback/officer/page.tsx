@@ -3,12 +3,25 @@
 import { fetchOfficerAccountAPI } from "@/api/officer.api";
 import { toast } from "@/components/ui/toast";
 import { useAuth } from "@/hooks/useAuth";
+import { useUser } from "@/hooks/useUser";
 import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const SSOCallbackOfficer = () => {
   const { token } = useAuth();
+  const {
+    setId,
+    setName,
+    setEmail,
+    setUsername,
+    setContact,
+    setRegion,
+    setBranch,
+    setProfilePictureUrl,
+    setVerification,
+    setCreatedAt,
+  } = useUser();
 
   const [loading, setLoading] = useState<boolean>(false);
   const router = useRouter();
@@ -18,14 +31,24 @@ const SSOCallbackOfficer = () => {
     try {
       await fetchOfficerAccountAPI(token!)
         .then((res) => {
-          console.log(res.data);
+          const data = res.data.data;
 
-          if (res.data.data.verification === false) {
+          if (data.verification === false) {
             router.replace("/account-verification");
           }
 
-          // TODO: Assign user values to their states via custom hook
-          // router.push("/feed");
+          setId(data.id);
+          setName(data.name);
+          setEmail(data.email);
+          setUsername(data.username);
+          setContact(data.contact);
+          setRegion(data.region);
+          setBranch(data.branch);
+          setProfilePictureUrl(data.profilePictureUrl);
+          setVerification(data.verification);
+          setCreatedAt(data.createdAt);
+
+          router.push("/feed");
         })
         .catch((error) => {
           toast.add({
