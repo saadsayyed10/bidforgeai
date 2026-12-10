@@ -28,10 +28,10 @@
 ## **1.1 - Register Procurement Officer**
 
 ```jsx
-**Method:** POST
-**Endpoint:** /api/officer/signup
-**Header**: None
-**Authentication**: Not Required
+Method: POST
+Endpoint: /api/officer/signup
+Header: None
+Authentication: Not Required
 ```
 
 ![Register Procurement Officer](assets/1.1.jpg)
@@ -54,10 +54,10 @@
 ## **1.2 - Login Procurement Officer**
 
 ```jsx
-**Method:** POST
-**Endpoint:** /api/officer/signin
-**Header**: None
-**Authentication**: Not Required
+Method: POST
+Endpoint: /api/officer/signin
+Header: None
+Authentication: Not Required
 ```
 
 ![Login Procurement Officer](assets/1.2.jpg)
@@ -73,10 +73,10 @@
 ## **1.4 - Register Contractor**
 
 ```jsx
-**Method:** POST
-**Endpoint:** /api/contractor/signup
-**Header**: None
-**Authentication**: Not Required
+Method: POST
+Endpoint: /api/contractor/signup
+Header: None
+Authentication: Not Required
 ```
 
 ![Register Contractor](assets/1.4.jpg)
@@ -99,10 +99,10 @@
 ## **1.5 - Login Contractor**
 
 ```jsx
-**Method:** POST
-**Endpoint:** /api/contractor/signin
-**Header**: None
-**Authentication**: Not Required
+Method: POST
+Endpoint: /api/contractor/signin
+Header: None
+Authentication: Not Required
 ```
 
 ![Login Contractor](assets/1.5.jpg)
@@ -118,10 +118,10 @@
 ## **1.7 - Reset Procurement Officer Password**
 
 ```jsx
-**Method:** PUT
-**Endpoint:** /api/officer/reset/password
-**Header**: Authorization
-**Authentication**: Required
+Method: PUT
+Endpoint: /api/officer/reset/password
+Header: Authorization
+Authentication: Required
 ```
 
 ![Reset Procurement Officer Password](assets/1.7.jpg)
@@ -141,10 +141,10 @@
 ## **1.8 - Forget Procurement Officer Password**
 
 ```jsx
-**Method:** PATCH
-**Endpoint:** /api/officer/forget/password
-**Header**: Authorization
-**Authentication**: Required
+Method: PATCH
+Endpoint: /api/officer/forget/password
+Header: Authorization
+Authentication: Required
 ```
 
 ![Forget Procurement Officer Password](assets/1.8.jpg)
@@ -163,10 +163,10 @@
 ## **1.9 - Reset Contractor Password**
 
 ```jsx
-**Method:** PUT
-**Endpoint:** /api/contractor/reset/password
-**Header**: Authorization
-**Authentication**: Required
+Method: PUT
+Endpoint: /api/contractor/reset/password
+Header: Authorization
+Authentication: Required
 ```
 
 ![Forget Procurement Officer Password](assets/1.9.jpg)
@@ -186,10 +186,10 @@
 ## **1.10 - Forget Contractor Password**
 
 ```jsx
-**Method:** PATCH
-**Endpoint:** /api/contractor/forget/password
-**Header**: Authorization
-**Authentication**: Required
+Method: PATCH
+Endpoint: /api/contractor/forget/password
+Header: Authorization
+Authentication: Required
 ```
 
 ![Forget Procurement Officer Password](assets/1.10.jpg)
@@ -208,10 +208,10 @@
 ## **1.11 - Fetch Procurement Officer Profile**
 
 ```jsx
-**Method:** GET
-**Endpoint:** /api/officer/profile
-**Header**: Authorization
-**Authentication**: Required
+Method: GET
+Endpoint: /api/officer/profile
+Header: Authorization
+Authentication: Required
 ```
 
 ![Forget Procurement Officer Password](assets/1.11.jpg)
@@ -225,10 +225,10 @@
 ## **1.14 - Fetch Contractor Profile**
 
 ```jsx
-**Method:** GET
-**Endpoint:** /api/contractor/profile
-**Header**: Authorization
-**Authentication**: Required
+Method: GET
+Endpoint: /api/contractor/profile
+Header: Authorization
+Authentication: Required
 ```
 
 ![Forget Procurement Officer Password](assets/1.14.jpg)
@@ -242,10 +242,10 @@
 ## **1.17 - Check Procurement Officer Username Availability**
 
 ```jsx
-**Method:** GET
-**Endpoint:** /api/officer/check/username
-**Header**: None
-**Authentication**: Not Required
+Method: GET
+Endpoint: /api/officer/check/username
+Header: None
+Authentication: Not Required
 ```
 
 ![Forget Procurement Officer Password](assets/1.17.jpg)
@@ -259,10 +259,10 @@
 ## **1.18 - Check Contractor Username Availability**
 
 ```jsx
-**Method:** GET
-**Endpoint:** /api/contractor/check/username
-**Header**: None
-**Authentication**: Not Required
+Method: GET
+Endpoint: /api/contractor/check/username
+Header: None
+Authentication: Not Required
 ```
 
 ![Forget Procurement Officer Password](assets/1.18.jpg)
