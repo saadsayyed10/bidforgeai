@@ -25,7 +25,7 @@ const SSOCallbackOfficer = () => {
           }
 
           // TODO: Assign user values to their states via custom hook
-          router.push("/feed");
+          // router.push("/feed");
         })
         .catch((error) => {
           toast.add({
