@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "@/components/ui/toast";
 import { loginOfficerAccountAPI } from "@/api/officer.api";
 import { useAuth } from "@/hooks/useAuth";
+import { loginContractorAccountAPI } from "@/api/contractor.api";
 
 const SignIn = () => {
   const [cred, setCred] = useState<string>("");
@@ -191,6 +192,48 @@ const SignIn = () => {
     }
   };
 
+  const handleLoginContractor = async () => {
+    if (!cred || !password) {
+      toast.add({
+        type: "error",
+        description:
+          "Please enter your credentials to login to the application.",
+      });
+
+      return;
+    }
+
+    const data = { email, username, password };
+    setLoading(true);
+    try {
+      await loginContractorAccountAPI(data)
+        .then((res) => {
+          console.log(res.data);
+
+          setCred("");
+          setEmail("");
+          setUsername("");
+          setPassword("");
+
+          setToken(res.data.token);
+          router.push("/sso-callback/contractor");
+        })
+        .catch((error) => {
+          toast.add({
+            type: "error",
+            description: error?.response?.data?.error + ".",
+          });
+        });
+    } catch (error: any) {
+      toast.add({
+        type: "error",
+        description: error.message,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="flex justify-center items-center w-full min-h-screen bg-neutral-950 text-neutral-200 flex-col lg:px-24 lg:py-12 px-4 py-8">
       {/* Header with Role Selection */}
@@ -301,7 +344,11 @@ const SignIn = () => {
                     "0 0 0 1px #a3a3a3, 0 8px 24px rgba(229, 229, 229, 0.4)",
                 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={handleLoginOfficer}
+                onClick={
+                  activeRole === "officer"
+                    ? handleLoginOfficer
+                    : handleLoginContractor
+                }
                 disabled={loading}
                 className="w-full lg:py-3 lg:px-8 bg-neutral-200 text-black cursor-pointer font-medium tracking-wide uppercase lg:text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               >

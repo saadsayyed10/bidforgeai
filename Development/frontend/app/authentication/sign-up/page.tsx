@@ -263,7 +263,7 @@ const SignUp = () => {
 
           toast.add({
             type: "success",
-            description: res.data.message,
+            description: res.data.message + ".",
           });
 
           router.replace("/authentication/sign-in");
@@ -392,7 +392,7 @@ const SignUp = () => {
 
           toast.add({
             type: "success",
-            description: res.data.message,
+            description: res.data.message + ".",
           });
 
           router.replace("/authentication/sign-in");

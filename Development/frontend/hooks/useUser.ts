@@ -1,3 +1,4 @@
+import { AgencyType } from "@/types/contractor.type";
 import { create } from "zustand";
 
 interface User {
@@ -22,12 +23,8 @@ interface User {
   branch: string | null;
   setBranch: (branch: string) => void;
 
-  agency: {
-    name: string;
-    yoe: string;
-    location: string;
-  } | null;
-  setAgency: (agency: { name: string; yoe: string; location: string }) => void;
+  agency: AgencyType | null;
+  setAgency: (agency: AgencyType) => void;
 
   profilePictureUrl: string | null;
   setProfilePictureUrl: (profilePictureUrl: string) => void;
