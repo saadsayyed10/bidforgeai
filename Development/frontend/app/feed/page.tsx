@@ -27,10 +27,16 @@ const Feed = () => {
     router.push("/authentication/sign-in");
   };
 
+  useEffect(() => {
+    if (!token) {
+      router.replace("/authentication/sign-in");
+    }
+  }, [token]);
+
   return (
     <div className="flex flex-col gap-y-2">
       <h1>
-        {name} - {id} - {token}
+        {name} - {id}
       </h1>
       <Button onClick={handleLogout} className={"w-20"}>
         {loading ? <Loader2 className="animate-spin w-4 h-4" /> : "Logout"}
