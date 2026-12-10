@@ -12,8 +12,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { loginContractorAccountAPI } from "@/api/contractor.api";
 
 const SignIn = () => {
-  const { token } = useAuth();
-
   const [cred, setCred] = useState<string>("");
 
   const [email, setEmail] = useState<string>("");
@@ -235,12 +233,6 @@ const SignIn = () => {
       setLoading(false);
     }
   };
-
-  useEffect(() => {
-    if (token) {
-      router.replace("/feed");
-    }
-  }, [token]);
 
   return (
     <div className="flex justify-center items-center w-full min-h-screen bg-neutral-950 text-neutral-200 flex-col lg:px-24 lg:py-12 px-4 py-8">
