@@ -8,22 +8,28 @@ import {
 } from "../../types/officer.type";
 import { generateOfficerToken } from "../../lib/token";
 
+// Short alias so we don't have to type prisma.officer everywhere below
 const officerORM = prisma.officer;
 
+// Handles officer registration - creates a new account if one doesn't already exist
 export const registerOfficerService = async (data: RegisterOfficerType) => {
+  // Check if an officer is already registered with this email or username
   const existingOfficer = await officerORM.findFirst({
     where: {
       OR: [{ email: data.email }, { username: data.username }],
     },
   });
 
+  // If found, tell them to login instead of registering again
   if (existingOfficer)
     throw new Error(
       "Your account already exists on this application, please login",
     );
 
+  // Hash the password before saving it - we never store it in plain text
   const hashPassword = await bcrypt.hash(data.password, 10);
 
+  // Save the new officer to the database
   await officerORM.create({
     data: {
       name: data.name,
@@ -38,30 +44,37 @@ export const registerOfficerService = async (data: RegisterOfficerType) => {
   });
 };
 
+// Handles officer login - verifies the account and password, then returns a token
 export const loginOfficerService = async (data: LoginOfficerType) => {
+  // Look up the officer by email or username (whichever they entered)
   const officer = await officerORM.findFirst({
     where: {
       OR: [{ email: data.email }, { username: data.username }],
     },
   });
 
+  // No matching account found, so they need to register first
   if (!officer)
     throw new Error(
       "No account was found with this information. Please create your account",
     );
 
+  // Compare the entered password with the hashed password stored in the DB
   const isValidPassword = await bcrypt.compare(data.password, officer.password);
   if (!isValidPassword)
     throw new Error(
       "Entered password is incorrect. If you have forgetten your password, please reset your password",
     );
 
+  // Password is correct, generate a token for this session
   const token = generateOfficerToken(officer.id);
 
   return token;
 };
 
+// Fetches an officer's profile details by their id
 export const getOfficerProfileService = async (officerId: string) => {
+  // Only select the fields we want to return - note the password is deliberately left out
   const officer = await officerORM.findUnique({
     where: {
       id: officerId,
@@ -91,7 +104,9 @@ export const getOfficerProfileService = async (officerId: string) => {
   };
 };
 
+// Checks whether a username is already taken - used before registration
 export const checkOfficerUsernameService = async (username: string) => {
+  // We only need the id here, just to know if a matching officer exists
   const officer = await officerORM.findUnique({
     where: {
       username,
@@ -101,5 +116,34 @@ export const checkOfficerUsernameService = async (username: string) => {
     },
   });
 
+  // Return true if found, false otherwise
   return !!officer;
+};
+
+export const resetOfficerPasswordService = async (
+  officerId: string,
+  password: string,
+  newPassword: string,
+) => {
+  const officer = await officerORM.findUnique({
+    where: {
+      id: officerId,
+    },
+  });
+
+  const isValidPassword = await bcrypt.compare(password, officer?.password!);
+  if (!isValidPassword) {
+    throw new Error("Entered password does not match the current password");
+  }
+
+  const hashPassword = await bcrypt.hash(newPassword, 10);
+
+  return await officerORM.update({
+    where: {
+      id: officerId,
+    },
+    data: {
+      password: hashPassword,
+    },
+  });
 };

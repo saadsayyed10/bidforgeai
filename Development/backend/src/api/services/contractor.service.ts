@@ -8,24 +8,30 @@ import {
 } from "../../types/contractor.type";
 import { generateContractorToken } from "../../lib/token";
 
+// Short alias so we don't have to type prisma.contractor everywhere below
 const contractorORM = prisma.contractor;
 
+// Handles contractor registration - creates a new account if one doesn't already exist
 export const registerContractorService = async (
   data: RegisterContractorType,
 ) => {
+  // Check if a contractor is already registered with this email or username
   const existingContractor = await contractorORM.findFirst({
     where: {
       OR: [{ email: data.email }, { username: data.username }],
     },
   });
 
+  // If found, tell them to login instead of registering again
   if (existingContractor)
     throw new Error(
       "Your account already exists on this application, please login",
     );
 
+  // Hash the password before saving it - we never store it in plain text
   const hashPassword = await bcrypt.hash(data.password, 10);
 
+  // Save the new contractor to the database
   await contractorORM.create({
     data: {
       name: data.name,
@@ -39,18 +45,22 @@ export const registerContractorService = async (
   });
 };
 
+// Handles contractor login - verifies the account and password, then returns a token
 export const loginContractorService = async (data: LoginContractorType) => {
+  // Look up the contractor by email or username (whichever they entered)
   const contractor = await contractorORM.findFirst({
     where: {
       OR: [{ email: data.email }, { username: data.username }],
     },
   });
 
+  // No matching account found, so they need to register first
   if (!contractor)
     throw new Error(
       "No account was found with this information. Please create your account",
     );
 
+  // Compare the entered password with the hashed password stored in the DB
   const isValidPassword = await bcrypt.compare(
     data.password,
     contractor.password,
@@ -60,12 +70,15 @@ export const loginContractorService = async (data: LoginContractorType) => {
       "Entered password is incorrect. If you have forgetten your password, please reset your password",
     );
 
+  // Password is correct, generate a token for this session
   const token = generateContractorToken(contractor.id);
 
   return token;
 };
 
+// Fetches a contractor's profile details by their id
 export const getContractorProfileService = async (contractorId: string) => {
+  // Only select the fields we want to return - note the password is deliberately left out
   const contractor = await contractorORM.findUnique({
     where: {
       id: contractorId,
@@ -94,7 +107,9 @@ export const getContractorProfileService = async (contractorId: string) => {
   };
 };
 
+// Checks whether a username is already taken - used before registration
 export const checkContractorUsernameService = async (username: string) => {
+  // We only need the id here, just to know if a matching contractor exists
   const contractor = await contractorORM.findUnique({
     where: {
       username,
@@ -104,5 +119,6 @@ export const checkContractorUsernameService = async (username: string) => {
     },
   });
 
+  // Return true if found, false otherwise
   return !!contractor;
 };
