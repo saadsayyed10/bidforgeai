@@ -126,3 +126,39 @@ export const checkContractorUsernameController = async (
     return res.status(500).json({ success: false, error: error.message });
   }
 };
+
+/*
+Method: PUT
+Endpoint: /api/contractor/profile/reset-password
+Header: Authorization
+Authentication: Required
+*/
+export const resetContractorPasswordController = async (
+  req: Request,
+  res: Response,
+) => {
+  const { password, newPassword } = req.body;
+
+  try {
+    const contractorId = (req as any).user.id;
+    if (!contractorId) {
+      return res.status(401).json({
+        success: false,
+        error: "Unauthorized: Contractor ID was not found in token",
+      });
+    }
+
+    await contractorServices.resetContractorPasswordService(
+      contractorId,
+      password,
+      newPassword,
+    );
+    res.status(200).json({
+      success: true,
+      message: "Your password has been changed successfully",
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};

@@ -120,24 +120,29 @@ export const checkOfficerUsernameService = async (username: string) => {
   return !!officer;
 };
 
+// Handles resetting an officer's password - they have to enter their current password first
 export const resetOfficerPasswordService = async (
   officerId: string,
   password: string,
   newPassword: string,
 ) => {
+  // Get the officer so we can check their current password against the one they entered
   const officer = await officerORM.findUnique({
     where: {
       id: officerId,
     },
   });
 
+  // Compare the entered current password with the hashed password stored in the DB
   const isValidPassword = await bcrypt.compare(password, officer?.password!);
   if (!isValidPassword) {
     throw new Error("Entered password does not match the current password");
   }
 
+  // Current password matches, so hash the new one before saving it
   const hashPassword = await bcrypt.hash(newPassword, 10);
 
+  // Update the officer's password in the database
   await officerORM.update({
     where: {
       id: officerId,

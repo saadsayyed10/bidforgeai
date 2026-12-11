@@ -122,3 +122,39 @@ export const checkContractorUsernameService = async (username: string) => {
   // Return true if found, false otherwise
   return !!contractor;
 };
+
+// Handles resetting a contractor's password - they have to enter their current password first
+export const resetContractorPasswordService = async (
+  contractorId: string,
+  password: string,
+  newPassword: string,
+) => {
+  // Get the contractor so we can check their current password against the one they entered
+  const contractor = await contractorORM.findUnique({
+    where: {
+      id: contractorId,
+    },
+  });
+
+  // Compare the entered current password with the hashed password stored in the DB
+  const isValidPassword = await bcrypt.compare(
+    password,
+    contractor?.password!,
+  );
+  if (!isValidPassword) {
+    throw new Error("Entered password does not match the current password");
+  }
+
+  // Current password matches, so hash the new one before saving it
+  const hashPassword = await bcrypt.hash(newPassword, 10);
+
+  // Update the contractor's password in the database
+  await contractorORM.update({
+    where: {
+      id: contractorId,
+    },
+    data: {
+      password: hashPassword,
+    },
+  });
+};

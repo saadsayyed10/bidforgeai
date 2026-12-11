@@ -6,6 +6,7 @@ import {
   registerContractorController,
   getContractorProfileController,
   checkContractorUsernameController,
+  resetContractorPasswordController,
 } from "../controllers/contractor.controller";
 import { protectContractorRoute } from "../../middlewares/auth.middleware";
 
@@ -13,6 +14,7 @@ const contractorRouter = Router();
 
 contractorRouter.post("/signup", registerContractorController);
 contractorRouter.post("/signin", loginContractorController);
+
 contractorRouter.get(
   "/profile",
   protectContractorRoute,
@@ -21,6 +23,12 @@ contractorRouter.get(
 contractorRouter.get(
   "/check/username/:username",
   checkContractorUsernameController,
+);
+
+contractorRouter.put(
+  "/profile/reset-password",
+  protectContractorRoute,
+  resetContractorPasswordController,
 );
 
 export default contractorRouter;
