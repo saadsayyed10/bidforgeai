@@ -6,6 +6,7 @@ import {
   registerOfficerController,
   getOfficerProfileController,
   checkOfficerUsernameController,
+  resetOfficerPasswordController,
 } from "../controllers/officer.controller";
 import { protectOfficerRoute } from "../../middlewares/auth.middleware";
 
@@ -13,7 +14,10 @@ const officerRouter = Router();
 
 officerRouter.post("/signup", registerOfficerController);
 officerRouter.post("/signin", loginOfficerController);
+
 officerRouter.get("/profile", protectOfficerRoute, getOfficerProfileController);
 officerRouter.get("/check/username/:username", checkOfficerUsernameController);
+
+officerRouter.put("/profile/reset-password", resetOfficerPasswordController);
 
 export default officerRouter;
