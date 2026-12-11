@@ -138,7 +138,7 @@ export const resetOfficerPasswordService = async (
 
   const hashPassword = await bcrypt.hash(newPassword, 10);
 
-  return await officerORM.update({
+  await officerORM.update({
     where: {
       id: officerId,
     },
