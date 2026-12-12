@@ -1,6 +1,6 @@
 /* src\types\contractor.type.ts */
 
-export interface RegisterContractorType {
+export type RegisterContractorType = {
   name: string;
   email: string;
   contact: number;
@@ -12,10 +12,22 @@ export interface RegisterContractorType {
   };
   password: string;
   profilePictureUrl?: string;
-}
+};
 
-export interface LoginContractorType {
+export type LoginContractorType = {
   email: string;
   username: string;
   password: string;
-}
+};
+
+export type UpdateContractorType = {
+  name: string;
+  contact: number;
+  username: string;
+  agency: {
+    name: string;
+    yoe: number;
+    location: string;
+  };
+  profilePictureUrl?: string;
+};

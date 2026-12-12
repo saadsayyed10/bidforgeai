@@ -124,3 +124,99 @@ export const checkOfficerUsernameController = async (
     return res.status(500).json({ success: false, error: error.message });
   }
 };
+
+/*
+Method: PUT
+Endpoint: /api/officer/profile/reset-password
+Header: Authorization
+Authentication: Required
+*/
+export const resetOfficerPasswordController = async (
+  req: Request,
+  res: Response,
+) => {
+  const { password, newPassword } = req.body;
+
+  try {
+    const officerId = (req as any).user.id;
+    if (!officerId) {
+      return res.status(401).json({
+        success: false,
+        error: "Unauthorized: Officer ID was not found in token",
+      });
+    }
+
+    await officerServices.resetOfficerPasswordService(
+      officerId,
+      password,
+      newPassword,
+    );
+    res.status(200).json({
+      success: true,
+      message: "Your password has been changed successfully",
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+/*
+Method: PUT
+Endpoint: /api/officer/profile
+Header: Authorization
+Authentication: Required
+*/
+export const updateOfficerController = async (req: Request, res: Response) => {
+  const { name, username, contact, region, branch, profilePictureUrl } =
+    req.body;
+
+  const data = { name, username, contact, region, branch, profilePictureUrl };
+
+  try {
+    const officerId = (req as any).user.id;
+    if (!officerId) {
+      return res.status(401).json({
+        success: false,
+        error: "Unauthorized: Officer ID was not found in token",
+      });
+    }
+
+    await officerServices.updateOfficerService(officerId, data);
+    res.status(200).json({
+      success: true,
+      message: "Your profile has been updated successfully",
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+/*
+Method: DELELTE
+Endpoint: /api/officer/profile
+Header: Authorization
+Authentication: Required
+*/
+export const deleteOfficerController = async (req: Request, res: Response) => {
+  try {
+    const officerId = (req as any).user.id;
+    if (!officerId) {
+      return res.status(401).json({
+        success: false,
+        error: "Unauthorized: Officer ID was not found in token",
+      });
+    }
+
+    await officerServices.deleteOfficerService(officerId);
+    res.status(200).json({
+      success: true,
+      message:
+        "Your profile has been deleted permanently and will not be recovered in any circumstances",
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
