@@ -162,3 +162,37 @@ export const resetContractorPasswordController = async (
     return res.status(500).json({ success: false, error: error.message });
   }
 };
+
+/*
+Method: PUT
+Endpoint: /api/contractor/profile/
+Header: Authorization
+Authentication: Required
+*/
+export const updateContractorController = async (
+  req: Request,
+  res: Response,
+) => {
+  const { name, username, contact, agency, profilePictureUrl } = req.body;
+
+  const data = { name, username, contact, agency, profilePictureUrl };
+
+  try {
+    const contractorId = (req as any).user.id;
+    if (!contractorId) {
+      return res.status(401).json({
+        success: false,
+        error: "Unauthorized: Officer ID was not found in token",
+      });
+    }
+
+    await contractorServices.updateOfficerService(contractorId, data);
+    res.status(200).json({
+      success: true,
+      message: "Your profile has been updated successfully",
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
