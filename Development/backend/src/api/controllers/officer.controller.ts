@@ -163,7 +163,7 @@ export const resetOfficerPasswordController = async (
 
 /*
 Method: PUT
-Endpoint: /api/officer/profile/
+Endpoint: /api/officer/profile
 Header: Authorization
 Authentication: Required
 */
@@ -186,6 +186,34 @@ export const updateOfficerController = async (req: Request, res: Response) => {
     res.status(200).json({
       success: true,
       message: "Your profile has been updated successfully",
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+/*
+Method: DELELTE
+Endpoint: /api/officer/profile
+Header: Authorization
+Authentication: Required
+*/
+export const deleteOfficerController = async (req: Request, res: Response) => {
+  try {
+    const officerId = (req as any).user.id;
+    if (!officerId) {
+      return res.status(401).json({
+        success: false,
+        error: "Unauthorized: Officer ID was not found in token",
+      });
+    }
+
+    await officerServices.deleteOfficerService(officerId);
+    res.status(200).json({
+      success: true,
+      message:
+        "Your profile has been deleted permanently and will not be recovered in any circumstances",
     });
   } catch (error: any) {
     console.log(error.message);
