@@ -32,23 +32,24 @@ const SSOCallbackOfficer = () => {
       await fetchOfficerAccountAPI(token!)
         .then((res) => {
           const data = res.data.data;
+          console.log(data);
 
           if (data.verification === false) {
-            router.replace("/account-verification");
+            router.push("/account-verification");
+          } else {
+            setId(data.id);
+            setName(data.name);
+            setEmail(data.email);
+            setUsername(data.username);
+            setContact(data.contact);
+            setRegion(data.region);
+            setBranch(data.branch);
+            setProfilePictureUrl(data.profilePictureUrl);
+            setVerification(data.verification);
+            setCreatedAt(data.createdAt);
+
+            router.push("/feed");
           }
-
-          setId(data.id);
-          setName(data.name);
-          setEmail(data.email);
-          setUsername(data.username);
-          setContact(data.contact);
-          setRegion(data.region);
-          setBranch(data.branch);
-          setProfilePictureUrl(data.profilePictureUrl);
-          setVerification(data.verification);
-          setCreatedAt(data.createdAt);
-
-          router.push("/feed");
         })
         .catch((error) => {
           toast.add({

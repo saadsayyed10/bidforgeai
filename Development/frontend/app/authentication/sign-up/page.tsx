@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Camera, ShieldCheck, Loader2 } from "lucide-react";
+import { Camera, ShieldCheck, Loader2, Eye, EyeOff } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -34,6 +34,9 @@ const SignUp = () => {
   });
   const [password, setPassword] = useState<string>("");
   const [confirmPassword, setConfirmPassword] = useState<string>("");
+  // show/hide toggles for the two password fields
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   // Photo the user picked — kept as a File and only uploaded at sign-up time,
   // so switching roles can still re-folder it (officer/ vs contractor/).
   const [profileImage, setProfileImage] = useState<File | null>(null);
@@ -464,6 +467,23 @@ const SignUp = () => {
     }
   };
 
+  // Enter anywhere in the form (from a text input) acts like clicking
+  // "Create Account" for the active role. The INPUT check keeps Enter on
+  // selects/buttons behaving normally instead of submitting.
+  const handleEnterSubmit = (e: React.KeyboardEvent) => {
+    if (e.key !== "Enter") return;
+    if ((e.target as HTMLElement).tagName !== "INPUT") return;
+
+    e.preventDefault();
+    if (loading) return;
+
+    if (activeRole === "officer") {
+      void handleOfficerSignUp();
+    } else {
+      void handleContractorSignUp();
+    }
+  };
+
   return (
     <div className="flex justify-center items-center w-full min-h-screen bg-neutral-950 text-neutral-200 flex-col lg:gap-y-10 lg:px-24 lg:py-12 px-4 py-8">
       {/* Header with Role Selection */}
@@ -547,6 +567,7 @@ const SignUp = () => {
             variants={formVariants}
             initial="hidden"
             animate="visible"
+            onKeyDown={handleEnterSubmit}
             className="w-full bg-neutral-800 border border-neutral-400 mt-6 overflow-hidden"
           >
             {/* Profile Picture Section */}
@@ -814,25 +835,57 @@ const SignUp = () => {
                   <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
                     Access Passphrase
                   </Label>
-                  <Input
-                    type="password"
-                    className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                  />
+                  <div className="relative">
+                    <Input
+                      type={showPassword ? "text" : "password"}
+                      className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0 pr-10"
+                      placeholder="••••••••"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={
+                        showPassword ? "Hide password" : "Show password"
+                      }
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-neutral-300 cursor-pointer transition-colors"
+                    >
+                      {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                    </button>
+                  </div>
                 </div>
                 <div className="flex flex-col gap-y-2 w-full">
                   <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
                     Confirm Access Passphrase
                   </Label>
-                  <Input
-                    type="password"
-                    className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0"
-                    placeholder="••••••••"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                  />
+                  <div className="relative">
+                    <Input
+                      type={showConfirmPassword ? "text" : "password"}
+                      className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0 pr-10"
+                      placeholder="••••••••"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setShowConfirmPassword((prev) => !prev)
+                      }
+                      aria-label={
+                        showConfirmPassword
+                          ? "Hide confirm password"
+                          : "Show confirm password"
+                      }
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-neutral-300 cursor-pointer transition-colors"
+                    >
+                      {showConfirmPassword ? (
+                        <EyeOff size={20} />
+                      ) : (
+                        <Eye size={20} />
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
 
