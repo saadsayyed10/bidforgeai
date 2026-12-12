@@ -11,13 +11,13 @@ import {
 } from "@/components/ui/select";
 import { Camera, ShieldCheck, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AgencyType } from "@/types/contractor.type";
 import { registerOfficerAccountAPI } from "@/api/officer.api";
 import { toast } from "@/components/ui/toast";
 import { registerContractorAccountAPI } from "@/api/contractor.api";
-import { useAuth } from "@/hooks/useAuth";
+import { uploadImageToSupabase } from "@/util/uploadImageToSupabase";
 
 const SignUp = () => {
   const [name, setName] = useState<string>("");
@@ -34,7 +34,11 @@ const SignUp = () => {
   });
   const [password, setPassword] = useState<string>("");
   const [confirmPassword, setConfirmPassword] = useState<string>("");
-  const [ProfilePictureUrl, setProfilePictureUrl] = useState<string>("");
+  // Photo the user picked — kept as a File and only uploaded at sign-up time,
+  // so switching roles can still re-folder it (officer/ vs contractor/).
+  const [profileImage, setProfileImage] = useState<File | null>(null);
+  const [profileImagePreview, setProfileImagePreview] = useState<string>("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [activeRole, setActiveRole] = useState<"officer" | "contractor">(
     "officer",
@@ -152,6 +156,38 @@ const SignUp = () => {
     );
   };
 
+  // Remember the picked photo for later + show a little preview. The input
+  // value is cleared straight away so picking the same file again still fires.
+  const handleProfileImageChange = (
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+
+    if (!file) return;
+
+    if (profileImagePreview) URL.revokeObjectURL(profileImagePreview);
+    setProfileImage(file);
+    setProfileImagePreview(URL.createObjectURL(file));
+  };
+
+  const clearProfileImage = () => {
+    if (profileImagePreview) URL.revokeObjectURL(profileImagePreview);
+    setProfileImage(null);
+    setProfileImagePreview("");
+  };
+
+  // Uploads the picked photo (if any) to officer/ or contractor/ depending on
+  // the active role and hands back its public URL. No photo = empty string,
+  // sign-up just carries on without one.
+  const uploadProfileImageIfSelected = async (): Promise<string> => {
+    if (!profileImage) return "";
+
+    const folder = activeRole === "officer" ? "officer" : "contractor";
+    const uploaded = await uploadImageToSupabase(profileImage, folder);
+    return uploaded.url;
+  };
+
   const handleOfficerSignUp = async () => {
     if (!name || !email || !contact || !username || !region || !branch) {
       toast.add({
@@ -235,6 +271,10 @@ const SignUp = () => {
 
     setLoading(true);
     try {
+      // photo goes up first — if this throws we bail out below and no
+      // account gets created
+      const profilePictureUrl = await uploadProfileImageIfSelected();
+
       const data = {
         name,
         email,
@@ -243,7 +283,7 @@ const SignUp = () => {
         region,
         branch,
         password,
-        ProfilePictureUrl,
+        profilePictureUrl,
       };
 
       await registerOfficerAccountAPI(data)
@@ -260,7 +300,7 @@ const SignUp = () => {
           setBranch("");
           setPassword("");
           setConfirmPassword("");
-          setProfilePictureUrl("");
+          clearProfileImage();
 
           toast.add({
             type: "success",
@@ -278,6 +318,10 @@ const SignUp = () => {
         });
     } catch (error: any) {
       console.log(error.message);
+      toast.add({
+        type: "error",
+        description: error.message + ".",
+      });
     } finally {
       setLoading(false);
     }
@@ -366,6 +410,10 @@ const SignUp = () => {
 
     setLoading(true);
     try {
+      // photo goes up first — if this throws we bail out below and no
+      // account gets created
+      const profilePictureUrl = await uploadProfileImageIfSelected();
+
       const data = {
         name,
         email,
@@ -373,7 +421,7 @@ const SignUp = () => {
         username,
         agency,
         password,
-        ProfilePictureUrl,
+        profilePictureUrl,
       };
 
       await registerContractorAccountAPI(data)
@@ -389,7 +437,7 @@ const SignUp = () => {
           setUsername("");
           setAgency({ name: "", yoe: "", location: "" });
           setConfirmPassword("");
-          setProfilePictureUrl("");
+          clearProfileImage();
 
           toast.add({
             type: "success",
@@ -407,6 +455,10 @@ const SignUp = () => {
         });
     } catch (error: any) {
       console.log(error.message);
+      toast.add({
+        type: "error",
+        description: error.message + ".",
+      });
     } finally {
       setLoading(false);
     }
@@ -498,22 +550,42 @@ const SignUp = () => {
             className="w-full bg-neutral-800 border border-neutral-400 mt-6 overflow-hidden"
           >
             {/* Profile Picture Section */}
-            {/* TODO: Supabase bucket uploading... */}
             <div className="flex justify-start items-center w-full gap-x-4 lg:pb-6 lg:px-6 border-b border-neutral-400 px-4 py-4">
+              {/* hidden input — the camera button below just clicks this for us */}
+              <input
+                type="file"
+                accept="image/*"
+                hidden
+                ref={fileInputRef}
+                onChange={handleProfileImageChange}
+              />
               <motion.button
+                type="button"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="shrink-0 p-4 bg-neutral-950 border border-neutral-400 cursor-pointer transition-colors hover:border-neutral-300"
+                onClick={() => fileInputRef.current?.click()}
+                className={`shrink-0 ${profileImagePreview ? "p-0" : "p-4"} bg-neutral-950 border border-neutral-400 cursor-pointer transition-colors hover:border-neutral-300`}
                 aria-label="Upload identity photo"
               >
-                <Camera color="lightgray" size={26} />
+                {profileImagePreview ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- local blob preview, nothing to optimize
+                  <img
+                    src={profileImagePreview}
+                    alt="Profile photo preview"
+                    className="h-14 w-14 object-cover"
+                  />
+                ) : (
+                  <Camera color="lightgray" size={26} />
+                )}
               </motion.button>
               <div className="flex justify-start items-start w-full flex-col lg:gap-y-1 lg:text-sm">
                 <p className="font-medium tracking-wide text-neutral-200">
-                  +Add Identity Photo
+                  {profileImagePreview
+                    ? "Identity Photo Selected"
+                    : "+Add Identity Photo"}
                 </p>
                 <p className="text-neutral-400 uppercase lg:text-xs">
-                  Biometric Badge Format (PNG or JPG with Max 4MB)
+                  Biometric Badge Format (Image files only)
                 </p>
               </div>
             </div>

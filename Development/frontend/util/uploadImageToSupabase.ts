@@ -26,7 +26,7 @@ export const uploadImageToSupabase = async (
   const filePath = folder ? `${folder}/${fileName}` : fileName;
 
   // bucket name comes from the env
-  const bucket = process.env.SUPABASE_BUCKET!;
+  const bucket = "bidforgeai_blob";
 
   // off it goes
   const { data, error } = await supabase.storage

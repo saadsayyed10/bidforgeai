@@ -9,7 +9,7 @@ export const deleteImageFromSupabase = async (path: string): Promise<void> => {
   }
 
   // bucket name comes from the env
-  const bucket = process.env.SUPABASE_BUCKET!;
+  const bucket = "bidforgeai_blob";
 
   // remove() takes a list of paths, so wrap the single path in an array
   const { data, error } = await supabase.storage.from(bucket).remove([path]);
