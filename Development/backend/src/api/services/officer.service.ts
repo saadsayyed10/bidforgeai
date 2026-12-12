@@ -145,6 +145,7 @@ export const getOfficerProfileService = async (officerId: string) => {
       profilePictureUrl: true,
       createdAt: true,
       verification: true,
+      type: true,
     },
   });
 

@@ -147,6 +147,7 @@ export const getContractorProfileService = async (contractorId: string) => {
       profilePictureUrl: true,
       createdAt: true,
       verification: true,
+      type: true,
     },
   });
 

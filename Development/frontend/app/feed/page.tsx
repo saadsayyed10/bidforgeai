@@ -9,8 +9,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 const Feed = () => {
-  const { token, logout } = useAuth();
-  const { id, name, reset } = useUser();
+  const { logout } = useAuth();
+  const { reset } = useUser();
 
   const [loading, setLoading] = useState<boolean>(false);
   const router = useRouter();
@@ -27,12 +27,6 @@ const Feed = () => {
 
     router.push("/authentication/sign-in");
   };
-
-  useEffect(() => {
-    if (!token) {
-      router.replace("/authentication/sign-in");
-    }
-  }, [token]);
 
   return (
     <div className="flex flex-col gap-y-2">

@@ -29,6 +29,9 @@ interface User {
   profilePictureUrl: string | null;
   setProfilePictureUrl: (profilePictureUrl: string) => void;
 
+  type: string | null;
+  setType: (type: string) => void;
+
   verification: boolean | null;
   setVerification: (verification: boolean) => void;
 
@@ -49,6 +52,7 @@ export const useUser = create<User>((set) => ({
   branch: null,
   agency: null,
   profilePictureUrl: null,
+  type: null,
   verification: null,
   createdAt: null,
 
@@ -97,6 +101,11 @@ export const useUser = create<User>((set) => ({
     set({ profilePictureUrl });
   },
 
+  setType: (type) => {
+    localStorage.setItem("type", type);
+    set({ type });
+  },
+
   setVerification: (verification) => {
     localStorage.setItem("verification", String(verification));
     set({ verification });
@@ -118,6 +127,7 @@ export const useUser = create<User>((set) => ({
     const region = localStorage.getItem("region");
     const branch = localStorage.getItem("branch");
     const profilePictureUrl = localStorage.getItem("profilePictureUrl");
+    const type = localStorage.getItem("type");
     const verification = localStorage.getItem("verification");
     const createdAt = localStorage.getItem("createdAt");
 
@@ -130,6 +140,7 @@ export const useUser = create<User>((set) => ({
       region: region,
       branch: branch,
       profilePictureUrl: profilePictureUrl,
+      type: type,
       verification: verification !== null ? verification === "true" : null,
       createdAt: createdAt,
     });
@@ -144,6 +155,7 @@ export const useUser = create<User>((set) => ({
     localStorage.removeItem("region");
     localStorage.removeItem("branch");
     localStorage.removeItem("profilePictureUrl");
+    localStorage.removeItem("type");
     localStorage.removeItem("verification");
     localStorage.removeItem("createdAt");
 
@@ -156,6 +168,7 @@ export const useUser = create<User>((set) => ({
       region: null,
       branch: null,
       profilePictureUrl: null,
+      type: null,
       verification: null,
       createdAt: null,
     });

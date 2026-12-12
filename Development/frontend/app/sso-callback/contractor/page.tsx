@@ -19,6 +19,7 @@ const SSOCallbackContractor = () => {
     setContact,
     setAgency,
     setProfilePictureUrl,
+    setType,
     setVerification,
     setCreatedAt,
   } = useUser();
@@ -44,6 +45,7 @@ const SSOCallbackContractor = () => {
             setContact(data.contact);
             setAgency(data.agency);
             setProfilePictureUrl(data.profilePictureUrl);
+            setType(data.type);
             setVerification(data.verification);
             setCreatedAt(data.createdAt);
 

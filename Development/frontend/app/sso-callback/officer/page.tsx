@@ -21,6 +21,7 @@ const SSOCallbackOfficer = () => {
     setProfilePictureUrl,
     setVerification,
     setCreatedAt,
+    setType,
   } = useUser();
 
   const [loading, setLoading] = useState<boolean>(false);
@@ -45,6 +46,7 @@ const SSOCallbackOfficer = () => {
             setRegion(data.region);
             setBranch(data.branch);
             setProfilePictureUrl(data.profilePictureUrl);
+            setType(data.type);
             setVerification(data.verification);
             setCreatedAt(data.createdAt);
 

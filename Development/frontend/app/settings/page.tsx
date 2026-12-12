@@ -18,6 +18,14 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 // one label/value row, styled like the auth pages' fields
 const InfoRow = ({
@@ -85,6 +93,7 @@ const Settings = () => {
     reset,
   } = useUser();
 
+  const [openEditDialog, setOpenEditDialog] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
@@ -252,6 +261,7 @@ const Settings = () => {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="border border-neutral-400 bg-neutral-950 text-neutral-200 lg:px-4 lg:py-1.5 px-3 py-1 cursor-pointer flex items-center gap-x-2 text-sm transition-colors hover:border-neutral-300"
+                  onClick={() => setOpenEditDialog(true)}
                 >
                   <Pen size={14} /> Edit
                 </motion.button>
@@ -361,6 +371,19 @@ const Settings = () => {
           </button>
         </motion.div>
       </motion.div>
+
+      <Dialog open={openEditDialog} onOpenChange={setOpenEditDialog}>
+        <DialogContent className="bg-neutral-950 border border-neutral-600">
+          <DialogHeader>
+            <DialogTitle className="lg:text-xl text-neutral-200">
+              Update your account
+            </DialogTitle>
+          </DialogHeader>
+          <DialogClose className={"bg-neutral-200 cursor-pointer"}>
+            Cancel
+          </DialogClose>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
