@@ -160,3 +160,35 @@ export const resetOfficerPasswordController = async (
     return res.status(500).json({ success: false, error: error.message });
   }
 };
+
+/*
+Method: PUT
+Endpoint: /api/officer/profile/
+Header: Authorization
+Authentication: Required
+*/
+export const updateOfficerController = async (req: Request, res: Response) => {
+  const { name, username, contact, region, branch, profilePictureUrl } =
+    req.body;
+
+  const data = { name, username, contact, region, branch, profilePictureUrl };
+
+  try {
+    const officerId = (req as any).user.id;
+    if (!officerId) {
+      return res.status(401).json({
+        success: false,
+        error: "Unauthorized: Officer ID was not found in token",
+      });
+    }
+
+    await officerServices.updateOfficerService(officerId, data);
+    res.status(200).json({
+      success: true,
+      message: "Your profile has been updated successfully",
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
