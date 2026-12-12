@@ -10,6 +10,7 @@ import {
   updateOfficerController,
   deleteOfficerController,
 } from "../controllers/officer.controller";
+
 import { protectOfficerRoute } from "../../middlewares/auth.middleware";
 
 const officerRouter = Router();
