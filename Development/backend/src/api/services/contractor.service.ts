@@ -286,3 +286,13 @@ export const updateOfficerService = async (
     },
   });
 };
+
+// Handles permanent deletion of a contractor's account
+export const deleteContractorService = async (contractorId: string) => {
+  // Get the ID from the token and delete the user from the database
+  await contractorORM.delete({
+    where: {
+      id: contractorId,
+    },
+  });
+};

@@ -8,6 +8,7 @@ import {
   checkContractorUsernameController,
   resetContractorPasswordController,
   updateContractorController,
+  deleteContractorController,
 } from "../controllers/contractor.controller";
 import { protectContractorRoute } from "../../middlewares/auth.middleware";
 
@@ -35,6 +36,11 @@ contractorRouter.put(
   "/profile",
   protectContractorRoute,
   updateContractorController,
+);
+contractorRouter.delete(
+  "/profile",
+  protectContractorRoute,
+  deleteContractorController,
 );
 
 export default contractorRouter;

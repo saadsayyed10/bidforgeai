@@ -196,3 +196,34 @@ export const updateContractorController = async (
     return res.status(500).json({ success: false, error: error.message });
   }
 };
+
+/*
+Method: DELETE
+Endpoint: /api/contractor/profile
+Header: Authorization
+Authentication: Required
+*/
+export const deleteContractorController = async (
+  req: Request,
+  res: Response,
+) => {
+  try {
+    const contractorId = (req as any).user.id;
+    if (!contractorId) {
+      return res.status(401).json({
+        success: false,
+        error: "Unauthorized: Contractor ID was not found in token",
+      });
+    }
+
+    await contractorServices.deleteContractorService(contractorId);
+    res.status(200).json({
+      success: true,
+      message:
+        "Your profile has been deleted permanently and will not be recovered in any circumstances",
+    });
+  } catch (error: any) {
+    console.log(error.message);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+};
