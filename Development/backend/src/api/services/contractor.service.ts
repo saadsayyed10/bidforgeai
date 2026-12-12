@@ -5,11 +5,13 @@ import prisma from "../../lib/prisma";
 import {
   LoginContractorType,
   RegisterContractorType,
+  UpdateContractorType,
 } from "../../types/contractor.type";
 import { generateContractorToken } from "../../lib/token";
 
-// Short alias so we don't have to type prisma.contractor everywhere below
+// Short alias so we don't have to type prisma.contractor and prisma.officer everywhere below
 const contractorORM = prisma.contractor;
+const officerORM = prisma.officer;
 
 // Handles contractor registration - creates a new account if one doesn't already exist
 export const registerContractorService = async (
@@ -27,6 +29,58 @@ export const registerContractorService = async (
     throw new Error(
       "Your account already exists on this application, please login",
     );
+
+  const [existingOfficerUsername, existingContractorUsername] =
+    await Promise.all([
+      contractorORM.findFirst({
+        where: {
+          username: data.username,
+        },
+        select: {
+          id: true,
+        },
+      }),
+      officerORM.findFirst({
+        where: {
+          username: data.username,
+        },
+        select: {
+          id: true,
+        },
+      }),
+    ]);
+
+  if (existingOfficerUsername || existingContractorUsername) {
+    throw new Error("This username is already taken");
+  }
+
+  // Same check for the mobile number - make sure no other officer or contractor is using it
+  const [existingOfficerContact, existingContractorContact] = await Promise.all(
+    [
+      contractorORM.findFirst({
+        where: {
+          contact: data.contact,
+        },
+        select: {
+          id: true,
+        },
+      }),
+      officerORM.findFirst({
+        where: {
+          contact: data.contact,
+        },
+        select: {
+          id: true,
+        },
+      }),
+    ],
+  );
+
+  if (existingOfficerContact || existingContractorContact) {
+    throw new Error(
+      "This mobile number has already been used by another account",
+    );
+  }
 
   // Hash the password before saving it - we never store it in plain text
   const hashPassword = await bcrypt.hash(data.password, 10);
@@ -152,6 +206,83 @@ export const resetContractorPasswordService = async (
     },
     data: {
       password: hashPassword,
+    },
+  });
+};
+
+// Handles updating an contractors's profile details
+export const updateOfficerService = async (
+  contractorId: string,
+  data: UpdateContractorType,
+) => {
+  // Check if another account already uses this username - we exclude this officer
+  // themselves (id: { not: officerId }) so keeping their own username is not a problem.
+  // We check both officers and contractors, and run the two lookups together to save time
+  const [existingOfficerUsername, existingContractorUsername] =
+    await Promise.all([
+      contractorORM.findFirst({
+        where: {
+          username: data.username,
+          id: { not: contractorId },
+        },
+        select: {
+          id: true,
+        },
+      }),
+      officerORM.findFirst({
+        where: {
+          username: data.username,
+        },
+        select: {
+          id: true,
+        },
+      }),
+    ]);
+
+  if (existingOfficerUsername || existingContractorUsername) {
+    throw new Error("This username is already taken");
+  }
+
+  // Same check for the mobile number - make sure no other officer or contractor is using it
+  const [existingOfficerContact, existingContractorContact] = await Promise.all(
+    [
+      contractorORM.findFirst({
+        where: {
+          contact: data.contact,
+          id: { not: contractorId },
+        },
+        select: {
+          id: true,
+        },
+      }),
+      officerORM.findFirst({
+        where: {
+          contact: data.contact,
+        },
+        select: {
+          id: true,
+        },
+      }),
+    ],
+  );
+
+  if (existingOfficerContact || existingContractorContact) {
+    throw new Error(
+      "This mobile number has already been used by another account",
+    );
+  }
+
+  // Both checks passed, so save the updated details
+  await contractorORM.update({
+    where: {
+      id: contractorId,
+    },
+    data: {
+      name: data.name,
+      username: data.username,
+      contact: data.contact,
+      agency: data.agency,
+      profilePictureUrl: data.profilePictureUrl,
     },
   });
 };
