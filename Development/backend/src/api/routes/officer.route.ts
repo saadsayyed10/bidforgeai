@@ -7,6 +7,7 @@ import {
   getOfficerProfileController,
   checkOfficerUsernameController,
   resetOfficerPasswordController,
+  updateOfficerController,
 } from "../controllers/officer.controller";
 import { protectOfficerRoute } from "../../middlewares/auth.middleware";
 
@@ -23,5 +24,6 @@ officerRouter.put(
   protectOfficerRoute,
   resetOfficerPasswordController,
 );
+officerRouter.put("/profile", protectOfficerRoute, updateOfficerController);
 
 export default officerRouter;
