@@ -208,10 +208,14 @@ export const resetOfficerPasswordService = async (
   });
 };
 
+// Handles updating an officer's profile details
 export const updateOfficerService = async (
   officerId: string,
   data: UpdateOfficerType,
 ) => {
+  // Check if another account already uses this username - we exclude this officer
+  // themselves (id: { not: officerId }) so keeping their own username is not a problem.
+  // We check both officers and contractors, and run the two lookups together to save time
   const [existingOfficerUsername, existingContractorUsername] =
     await Promise.all([
       officerORM.findFirst({
@@ -237,6 +241,7 @@ export const updateOfficerService = async (
     throw new Error("This username is already taken");
   }
 
+  // Same check for the mobile number - make sure no other officer or contractor is using it
   const [existingOfficerContact, existingContractorContact] = await Promise.all(
     [
       officerORM.findFirst({
@@ -265,6 +270,7 @@ export const updateOfficerService = async (
     );
   }
 
+  // Both checks passed, so save the updated details
   await officerORM.update({
     where: {
       id: officerId,
