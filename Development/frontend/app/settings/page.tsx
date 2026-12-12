@@ -1,0 +1,368 @@
+"use client";
+
+import { useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { useUser } from "@/hooks/useUser";
+import {
+  ArrowLeft,
+  BadgeCheck,
+  Eye,
+  EyeOff,
+  Fingerprint,
+  KeyRound,
+  Loader2,
+  LogOut,
+  Pen,
+} from "lucide-react";
+import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+// one label/value row, styled like the auth pages' fields
+const InfoRow = ({
+  label,
+  value,
+}: {
+  label: string;
+  value: React.ReactNode;
+}) => (
+  <div className="flex flex-col gap-y-1">
+    <span className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+      {label}
+    </span>
+    <span className="text-neutral-200 font-medium wrap-break-word">
+      {value}
+    </span>
+  </div>
+);
+
+// password field with the same eye toggle as sign-in / sign-up
+const PasswordField = ({
+  label,
+  show,
+  onToggle,
+}: {
+  label: string;
+  show: boolean;
+  onToggle: () => void;
+}) => (
+  <div className="flex flex-col gap-y-2 w-full">
+    <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+      {label}
+    </Label>
+    <div className="relative">
+      <Input
+        type={show ? "text" : "password"}
+        className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0 pr-10"
+        placeholder="••••••••••••••••"
+      />
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-label={show ? "Hide password" : "Show password"}
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-neutral-300 cursor-pointer transition-colors"
+      >
+        {show ? <EyeOff size={20} /> : <Eye size={20} />}
+      </button>
+    </div>
+  </div>
+);
+
+const Settings = () => {
+  const { logout } = useAuth();
+  const {
+    name,
+    email,
+    contact,
+    profilePictureUrl,
+    region,
+    branch,
+    agency,
+    verification,
+    createdAt,
+    username,
+    reset,
+  } = useUser();
+
+  const [loading, setLoading] = useState<boolean>(false);
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const router = useRouter();
+
+  const handleLogout = () => {
+    setLoading(true);
+
+    setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+
+    logout();
+    reset();
+
+    router.push("/authentication/sign-in");
+  };
+
+  // same motion language as the sign-in / sign-up pages
+  const containerVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        staggerChildren: 0.08,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5, ease: "easeOut" as const },
+    },
+  };
+
+  const panelVariants = {
+    hidden: { opacity: 0, x: -20, filter: "blur(4px)" },
+    visible: {
+      opacity: 1,
+      x: 0,
+      filter: "blur(0px)",
+      transition: { duration: 0.4, ease: "easeOut" as const },
+    },
+  };
+
+  const issuedOn = createdAt
+    ? new Date(createdAt).toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      })
+    : null;
+
+  const initials =
+    name
+      ?.split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase())
+      .join("") || "?";
+
+  return (
+    <div className="flex justify-center items-center w-full min-h-screen bg-neutral-950 text-neutral-200 flex-col">
+      {/* Settings Navbar */}
+      <div className="flex justify-between items-center w-full lg:py-4 lg:px-8 px-4 py-4 bg-black border-b border-neutral-400">
+        <h5 className="uppercase tracking-wide text-neutral-200 lg:text-sm font-medium w-full">
+          Terminal Settings &amp; Profile
+        </h5>
+        <div className="flex justify-end items-center w-full lg:gap-x-8 gap-x-4 text-neutral-400 font-medium lg:text-xs uppercase tracking-wide">
+          <span className="hover:text-neutral-200 transition-colors cursor-pointer">
+            Uploaded Tenders
+          </span>
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={handleLogout}
+            disabled={loading}
+            className="flex items-center gap-x-2 border border-neutral-400 bg-neutral-950 text-neutral-200 lg:px-4 lg:py-2 px-3 py-1.5 cursor-pointer transition-colors hover:border-neutral-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {loading ? (
+              <Loader2 className="animate-spin w-4 h-4" />
+            ) : (
+              <LogOut size={14} />
+            )}
+            Logout
+          </motion.button>
+        </div>
+      </div>
+
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="w-full max-w-4xl flex flex-col lg:gap-y-10 lg:px-24 lg:py-12 px-4 py-8"
+      >
+        {/* Header */}
+        <motion.div variants={itemVariants} className="w-full">
+          <motion.h4
+            variants={itemVariants}
+            className="lg:text-4xl font-medium w-full mb-4 text-center lg:text-left"
+          >
+            Identity &amp; Credential Settings
+          </motion.h4>
+          <motion.p
+            variants={itemVariants}
+            className="text-neutral-400 uppercase lg:text-sm text-center lg:text-left tracking-wide"
+          >
+            Sovereign Identity Registry — personal terminal
+          </motion.p>
+        </motion.div>
+
+        <div className="w-full flex flex-col gap-y-10">
+          {/* User Identification */}
+          <motion.div
+            variants={panelVariants}
+            className="w-full bg-neutral-800 border border-neutral-400 overflow-hidden"
+          >
+            {/* Section heading, same pattern as the officer notice on sign-up */}
+            <div className="flex justify-start items-center w-full bg-neutral-800 gap-x-4 border-b border-neutral-400 lg:py-4 lg:px-6 px-4 py-4">
+              <span className="shrink-0 p-2 bg-neutral-950 border border-neutral-400">
+                <Fingerprint color="lightgray" size={20} />
+              </span>
+              <div className="flex justify-start items-start w-full flex-col lg:gap-y-1 lg:text-sm">
+                <div className="flex items-center gap-x-3">
+                  <p className="font-medium uppercase tracking-wide text-neutral-200">
+                    Verified Identity
+                  </p>
+                  {verification && (
+                    <span className="flex items-center gap-x-1.5 border border-neutral-400 bg-neutral-950 text-neutral-300 px-2 py-0.5 lg:text-xs uppercase tracking-wide">
+                      <BadgeCheck size={12} />
+                      Verified
+                    </span>
+                  )}
+                </div>
+                <p className="text-neutral-400">
+                  The credential tied to this terminal.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col lg:flex-row justify-start items-start w-full gap-x-6 gap-y-6 lg:px-6 lg:py-6 px-4 py-4">
+              {/* Avatar — photo if we have one, initials if not */}
+              <div className="shrink-0 flex flex-col items-center gap-y-3">
+                {profilePictureUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- remote Supabase URL, same as before
+                  <img
+                    src={profilePictureUrl}
+                    alt="Profile picture"
+                    className="w-28 h-28 object-cover border border-neutral-400 bg-neutral-950"
+                  />
+                ) : (
+                  <span className="w-28 h-28 flex items-center justify-center border border-neutral-400 bg-neutral-950 text-neutral-200 lg:text-3xl font-medium">
+                    {initials}
+                  </span>
+                )}
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="border border-neutral-400 bg-neutral-950 text-neutral-200 lg:px-4 lg:py-1.5 px-3 py-1 cursor-pointer flex items-center gap-x-2 text-sm transition-colors hover:border-neutral-300"
+                >
+                  <Pen size={14} /> Edit
+                </motion.button>
+              </div>
+
+              {/* Identity details */}
+              <div className="flex flex-col justify-start items-start w-full gap-y-5">
+                <div>
+                  <h4 className="lg:text-2xl font-medium tracking-wide text-neutral-200">
+                    {name || "—"}
+                  </h4>
+                  <p className="text-neutral-400 lg:text-sm">
+                    @{username || "—"}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-5 w-full lg:text-sm">
+                  <InfoRow label="Official Email" value={email || "—"} />
+                  <InfoRow
+                    label="Contact Phone"
+                    value={contact ? `+91 ${contact}` : "—"}
+                  />
+                  {branch && (
+                    <InfoRow label="Government Branch" value={branch} />
+                  )}
+                  {region && <InfoRow label="Region" value={region} />}
+                  {agency?.name && (
+                    <InfoRow label="Agency" value={agency.name} />
+                  )}
+                  {agency?.location && (
+                    <InfoRow label="Agency Location" value={agency.location} />
+                  )}
+                  {issuedOn && issuedOn !== "Invalid Date" && (
+                    <InfoRow label="Credential Issued" value={issuedOn} />
+                  )}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Reset Password */}
+          <motion.div
+            variants={panelVariants}
+            className="w-full bg-neutral-800 border border-neutral-400 overflow-hidden"
+          >
+            <div className="flex justify-start items-center w-full bg-neutral-800 gap-x-4 border-b border-neutral-400 lg:py-4 lg:px-6 px-4 py-4">
+              <span className="shrink-0 p-2 bg-neutral-950 border border-neutral-400">
+                <KeyRound color="lightgray" size={20} />
+              </span>
+              <div className="flex justify-start items-start w-full flex-col lg:gap-y-1 lg:text-sm">
+                <p className="font-medium uppercase tracking-wide text-neutral-200">
+                  Reset Passphrase
+                </p>
+                <p className="text-neutral-400">
+                  Rotate the passphrase protecting this credential.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col w-full gap-y-6 lg:px-6 lg:py-6 px-4 py-4 lg:text-sm">
+              <PasswordField
+                label="Current Passphrase"
+                show={showCurrentPassword}
+                onToggle={() => setShowCurrentPassword((prev) => !prev)}
+              />
+              <PasswordField
+                label="New Passphrase"
+                show={showNewPassword}
+                onToggle={() => setShowNewPassword((prev) => !prev)}
+              />
+              <PasswordField
+                label="Confirm New Passphrase"
+                show={showConfirmPassword}
+                onToggle={() => setShowConfirmPassword((prev) => !prev)}
+              />
+
+              <div className="flex justify-end items-center w-full pt-2">
+                <motion.button
+                  type="button"
+                  whileHover={{
+                    scale: 1.02,
+                    boxShadow:
+                      "0 0 0 1px #a3a3a3, 0 8px 24px rgba(229, 229, 229, 0.4)",
+                  }}
+                  whileTap={{ scale: 0.98 }}
+                  className="shrink-0 lg:py-3 lg:px-8 py-2.5 px-6 bg-neutral-200 text-black cursor-pointer font-medium tracking-wide uppercase lg:text-sm text-xs transition-all duration-200"
+                >
+                  Update Passphrase
+                </motion.button>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Back to feed */}
+        <motion.div
+          variants={itemVariants}
+          className="flex justify-center items-center w-full lg:text-sm"
+        >
+          <button
+            type="button"
+            onClick={() => router.push("/feed")}
+            className="flex items-center gap-x-2 text-neutral-400 hover:text-neutral-200 cursor-pointer transition-colors uppercase tracking-wide"
+          >
+            <ArrowLeft size={16} />
+            Back to Feed
+          </button>
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+};
+
+export default Settings;
