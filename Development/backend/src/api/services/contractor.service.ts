@@ -137,10 +137,7 @@ export const resetContractorPasswordService = async (
   });
 
   // Compare the entered current password with the hashed password stored in the DB
-  const isValidPassword = await bcrypt.compare(
-    password,
-    contractor?.password!,
-  );
+  const isValidPassword = await bcrypt.compare(password, contractor?.password!);
   if (!isValidPassword) {
     throw new Error("Entered password does not match the current password");
   }

@@ -2,14 +2,18 @@
 
 import bcrypt from "bcryptjs";
 import prisma from "../../lib/prisma";
-import {
+
+import type {
   LoginOfficerType,
   RegisterOfficerType,
+  UpdateOfficerType,
 } from "../../types/officer.type";
+
 import { generateOfficerToken } from "../../lib/token";
 
-// Short alias so we don't have to type prisma.officer everywhere below
+// Short alias so we don't have to type prisma.officer and prisma.contractor everywhere below
 const officerORM = prisma.officer;
+const contractorORM = prisma.contractor;
 
 // Handles officer registration - creates a new account if one doesn't already exist
 export const registerOfficerService = async (data: RegisterOfficerType) => {
@@ -25,6 +29,57 @@ export const registerOfficerService = async (data: RegisterOfficerType) => {
     throw new Error(
       "Your account already exists on this application, please login",
     );
+
+  const [existingOfficerUsername, existingContractorUsername] =
+    await Promise.all([
+      officerORM.findFirst({
+        where: {
+          username: data.username,
+        },
+        select: {
+          id: true,
+        },
+      }),
+      contractorORM.findFirst({
+        where: {
+          username: data.username,
+        },
+        select: {
+          id: true,
+        },
+      }),
+    ]);
+
+  if (existingOfficerUsername || existingContractorUsername) {
+    throw new Error("This username is already taken");
+  }
+
+  const [existingOfficerContact, existingContractorContact] = await Promise.all(
+    [
+      officerORM.findFirst({
+        where: {
+          contact: data.contact,
+        },
+        select: {
+          id: true,
+        },
+      }),
+      contractorORM.findFirst({
+        where: {
+          contact: data.contact,
+        },
+        select: {
+          id: true,
+        },
+      }),
+    ],
+  );
+
+  if (existingOfficerContact || existingContractorContact) {
+    throw new Error(
+      "This mobile number has already been used by another account",
+    );
+  }
 
   // Hash the password before saving it - we never store it in plain text
   const hashPassword = await bcrypt.hash(data.password, 10);
@@ -149,6 +204,78 @@ export const resetOfficerPasswordService = async (
     },
     data: {
       password: hashPassword,
+    },
+  });
+};
+
+export const updateOfficerService = async (
+  officerId: string,
+  data: UpdateOfficerType,
+) => {
+  const [existingOfficerUsername, existingContractorUsername] =
+    await Promise.all([
+      officerORM.findFirst({
+        where: {
+          username: data.username,
+          id: { not: officerId },
+        },
+        select: {
+          id: true,
+        },
+      }),
+      contractorORM.findFirst({
+        where: {
+          username: data.username,
+        },
+        select: {
+          id: true,
+        },
+      }),
+    ]);
+
+  if (existingOfficerUsername || existingContractorUsername) {
+    throw new Error("This username is already taken");
+  }
+
+  const [existingOfficerContact, existingContractorContact] = await Promise.all(
+    [
+      officerORM.findFirst({
+        where: {
+          contact: data.contact,
+          id: { not: officerId },
+        },
+        select: {
+          id: true,
+        },
+      }),
+      contractorORM.findFirst({
+        where: {
+          contact: data.contact,
+        },
+        select: {
+          id: true,
+        },
+      }),
+    ],
+  );
+
+  if (existingOfficerContact || existingContractorContact) {
+    throw new Error(
+      "This mobile number has already been used by another account",
+    );
+  }
+
+  await officerORM.update({
+    where: {
+      id: officerId,
+    },
+    data: {
+      name: data.name,
+      username: data.username,
+      contact: data.contact,
+      region: data.region,
+      branch: data.branch,
+      profilePictureUrl: data.profilePictureUrl,
     },
   });
 };
