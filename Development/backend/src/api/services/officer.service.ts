@@ -285,3 +285,13 @@ export const updateOfficerService = async (
     },
   });
 };
+
+// Handles permanet deletion of an officer's account
+export const deleteOfficerService = async (officerId: string) => {
+  // Get the ID from the token and delete the user from the database
+  await officerORM.delete({
+    where: {
+      id: officerId,
+    },
+  });
+};
