@@ -23,7 +23,6 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -33,7 +32,6 @@ import { toast } from "@/components/ui/toast";
 import {
   AlertDialog,
   AlertDialogAction,
-  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
@@ -62,20 +60,38 @@ const InfoRow = ({
 // password field with the same eye toggle as sign-in / sign-up
 const PasswordField = ({
   label,
+  id,
+  value,
+  onChange,
   show,
   onToggle,
+  autoComplete,
+  disabled,
 }: {
   label: string;
+  id?: string;
+  value: string;
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   show: boolean;
   onToggle: () => void;
+  autoComplete?: string;
+  disabled?: boolean;
 }) => (
   <div className="flex flex-col gap-y-2 w-full">
-    <Label className="text-neutral-400 uppercase lg:text-xs tracking-wide">
+    <Label
+      htmlFor={id}
+      className="text-neutral-400 uppercase lg:text-xs tracking-wide"
+    >
       {label}
     </Label>
     <div className="relative">
       <Input
+        id={id}
         type={show ? "text" : "password"}
+        value={value}
+        onChange={onChange}
+        autoComplete={autoComplete}
+        disabled={disabled}
         className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0 pr-10"
         placeholder="••••••••••••••••"
       />
@@ -108,6 +124,12 @@ const Settings = () => {
     reset,
   } = useUser();
 
+  const [currentPassword, setCurrentPassword] = useState<string>("");
+  const [newPassword, setNewPassword] = useState<string>("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState<string>("");
+
+  const [openResetPasswordDialog, setOpenResetPasswordDialog] =
+    useState<boolean>(false);
   const [openEditDialog, setOpenEditDialog] = useState<boolean>(false);
   const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
@@ -422,19 +444,31 @@ const Settings = () => {
 
             <div className="flex flex-col w-full gap-y-6 lg:px-6 lg:py-6 px-4 py-4 lg:text-sm">
               <PasswordField
+                id="current-password"
                 label="Current Passphrase"
+                value={currentPassword}
+                onChange={(event) => setCurrentPassword(event.target.value)}
                 show={showCurrentPassword}
                 onToggle={() => setShowCurrentPassword((prev) => !prev)}
+                autoComplete="current-password"
               />
               <PasswordField
+                id="new-password"
                 label="New Passphrase"
+                value={newPassword}
+                onChange={(event) => setNewPassword(event.target.value)}
                 show={showNewPassword}
                 onToggle={() => setShowNewPassword((prev) => !prev)}
+                autoComplete="new-password"
               />
               <PasswordField
+                id="confirm-new-password"
                 label="Confirm New Passphrase"
+                value={confirmNewPassword}
+                onChange={(event) => setConfirmNewPassword(event.target.value)}
                 show={showConfirmPassword}
                 onToggle={() => setShowConfirmPassword((prev) => !prev)}
+                autoComplete="new-password"
               />
 
               <div className="flex justify-end items-center w-full pt-2">
@@ -447,6 +481,7 @@ const Settings = () => {
                   }}
                   whileTap={{ scale: 0.98 }}
                   className="shrink-0 lg:py-3 lg:px-8 py-2.5 px-6 bg-neutral-200 text-black cursor-pointer font-medium tracking-wide uppercase lg:text-sm text-xs transition-all duration-200"
+                  onClick={() => setOpenResetPasswordDialog(true)}
                 >
                   Update Passphrase
                 </motion.button>
@@ -518,6 +553,48 @@ const Settings = () => {
             >
               {isDeleting && <Loader2 className="w-4 h-4 animate-spin" />}{" "}
               Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {/* Reset user password dialog */}
+      <AlertDialog
+        open={openResetPasswordDialog}
+        onOpenChange={setOpenResetPasswordDialog}
+      >
+        <AlertDialogContent
+          className={"bg-neutral-900 border border-neutral-400 rounded-none"}
+        >
+          <AlertDialogHeader>
+            <AlertDialogTitle className={"text-neutral-200"}>
+              Are you sure that you want to change your password?
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              Please remember your new password. This will permanently change
+              your old password from our servers.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction
+              className={"rounded-none cursor-pointer"}
+              onClick={() => setOpenResetPasswordDialog(false)}
+            >
+              Cancel
+            </AlertDialogAction>
+            <AlertDialogAction
+              className={
+                "rounded-none bg-neutral-200 hover:bg-neutral-300 text-neutral-800 hover:text-neutral-800 cursor-pointer flex items-center lg:gap-x-2"
+              }
+              // disabled={isDeleting}
+              // onClick={
+              //   type === "officer"
+              //     ? handleDeleteOfficerAccount
+              //     : handleDeleteContractorAccount
+              // }
+            >
+              {/* {isDeleting && <Loader2 className="w-4 h-4 animate-spin" />}{" "} */}
+              Change Password
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
