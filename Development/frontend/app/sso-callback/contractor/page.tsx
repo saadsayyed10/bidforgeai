@@ -36,6 +36,7 @@ const SSOCallbackContractor = () => {
           console.log(data);
 
           if (data.verification === false) {
+            setType(data.type);
             router.replace("/account-verification");
           } else {
             setId(data.id);

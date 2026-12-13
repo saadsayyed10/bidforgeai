@@ -5,11 +5,16 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
+import { useUser } from "@/hooks/useUser";
+import { deleteContractorAccountAPI } from "@/api/contractor.api";
+import { toast } from "@/components/ui/toast";
 
 const AccountVerification = () => {
   const { logout, token } = useAuth();
+  const { type, reset } = useUser();
 
   const [isSigningOut, setIsSigningOut] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const router = useRouter();
 
@@ -41,14 +46,46 @@ const AccountVerification = () => {
       setIsSigningOut(false);
     }, 3000);
 
+    reset();
     logout();
   };
 
-  useEffect(() => {
+  const handleDeleteContractorAccount = async () => {
     if (!token) {
-      router.replace("/authentication/sign-in");
+      toast.add({
+        type: "error",
+        description: "You need to be authenticated to delete the account.",
+      });
+
+      return;
     }
-  }, [token]);
+
+    setIsDeleting(true);
+    try {
+      await deleteContractorAccountAPI(token!)
+        .then((res) => {
+          toast.add({
+            type: "success",
+            description: res.data.message + ".",
+          });
+
+          reset();
+          logout();
+
+          router.push("/");
+        })
+        .catch((error) => {
+          toast.add({
+            type: "error",
+            description: error?.response?.data?.error + ".",
+          });
+        });
+    } catch (error: any) {
+      console.log(error.message);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   return (
     <div className="flex justify-center items-center w-full min-h-screen bg-neutral-950 px-4 py-8">
@@ -203,8 +240,18 @@ const AccountVerification = () => {
               }}
               whileTap={{ scale: 0.98 }}
               className="shrink-0 lg:py-3 lg:px-8 bg-transparent text-red-700 cursor-pointer font-medium tracking-wide uppercase lg:text-sm transition-all duration-200 border border-red-400 hover:border-red-300 lg:w-60 w-full sm:w-auto"
+              disabled={isDeleting}
+              onClick={
+                type === "contractor"
+                  ? handleDeleteContractorAccount
+                  : () => console.log("TODO: create for officer")
+              }
             >
-              Delete Account
+              {isDeleting ? (
+                <Loader2 className="w-4 h-4 animate-spin" color="red" />
+              ) : (
+                "Delete Account"
+              )}
             </motion.button>
           </motion.div>
         </motion.div>
