@@ -22,3 +22,11 @@ export const fetchContractorAccountAPI = async (token: string) => {
     },
   });
 };
+
+export const deleteContractorAccountAPI = async (token: string) => {
+  return axios.delete(`${apiUrl}/contractor/profile`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+};
