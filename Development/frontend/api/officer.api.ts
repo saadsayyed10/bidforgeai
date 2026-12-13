@@ -17,3 +17,11 @@ export const fetchOfficerAccountAPI = async (token: string) => {
     },
   });
 };
+
+export const deleteOfficerAccountAPI = async (token: string) => {
+  return axios.delete(`${apiUrl}/officer/profile`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+};
