@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useUser } from "@/hooks/useUser";
 import { deleteContractorAccountAPI } from "@/api/contractor.api";
 import { toast } from "@/components/ui/toast";
+import { deleteOfficerAccountAPI } from "@/api/officer.api";
 
 const AccountVerification = () => {
   const { logout, token } = useAuth();
@@ -48,6 +49,43 @@ const AccountVerification = () => {
 
     reset();
     logout();
+  };
+
+  const handleDeleteOfficerAccount = async () => {
+    if (!token) {
+      toast.add({
+        type: "error",
+        description: "You need to be authenticated to delete the account.",
+      });
+
+      return;
+    }
+
+    setIsDeleting(true);
+    try {
+      await deleteOfficerAccountAPI(token!)
+        .then((res) => {
+          toast.add({
+            type: "success",
+            description: res.data.message + ".",
+          });
+
+          reset();
+          logout();
+
+          router.push("/");
+        })
+        .catch((error) => {
+          toast.add({
+            type: "error",
+            description: error?.response?.data?.error + ".",
+          });
+        });
+    } catch (error: any) {
+      console.log(error.message);
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   const handleDeleteContractorAccount = async () => {
@@ -244,7 +282,7 @@ const AccountVerification = () => {
               onClick={
                 type === "contractor"
                   ? handleDeleteContractorAccount
-                  : () => console.log("TODO: create for officer")
+                  : handleDeleteOfficerAccount
               }
             >
               {isDeleting ? (

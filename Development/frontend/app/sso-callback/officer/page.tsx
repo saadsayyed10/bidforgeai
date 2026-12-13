@@ -36,6 +36,7 @@ const SSOCallbackOfficer = () => {
           console.log(data);
 
           if (data.verification === false) {
+            setType(data.type);
             router.push("/account-verification");
           } else {
             setId(data.id);
