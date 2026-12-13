@@ -1,35 +1,50 @@
 import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 
 interface Authentication {
   token: string | null;
   setToken: (token: string) => void;
 
-  hydrate: () => void;
   logout: () => void;
 }
 
-export const useAuth = create<Authentication>((set) => ({
-  token: null,
+export const useAuth = create<Authentication>()(
+  persist(
+    (set) => ({
+      token: null,
 
-  setToken: (token) => {
-    localStorage.setItem("token", token);
-    set({ token });
-  },
+      setToken: (token) => set({ token }),
 
-  hydrate: () => {
-    if (typeof window === "undefined") return;
+      logout: () => {
+        // Clean up the pre-persist storage key so it can't be
+        // mistaken for a live session by the migration below.
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("token");
+        }
 
-    const token = localStorage.getItem("token");
-    set({ token });
-  },
+        set({ token: null });
+      },
+    }),
+    {
+      name: "bidforge-auth",
+      version: 1,
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({ token: state.token }),
 
-  logout: () => {
-    localStorage.removeItem("token");
+      // One-time migration: fold the old standalone "token" key (written
+      // by the previous manual localStorage code) into this store, then
+      // remove it so it doesn't linger or resurrect after a logout.
+      onRehydrateStorage: () => (state, error) => {
+        if (error || !state || state.token || typeof window === "undefined") {
+          return;
+        }
 
-    set({ token: null });
-  },
-}));
+        const legacyToken = localStorage.getItem("token");
+        if (!legacyToken) return;
 
-if (typeof window !== "undefined") {
-  useAuth.getState().hydrate();
-}
+        localStorage.removeItem("token");
+        state.setToken(legacyToken);
+      },
+    },
+  ),
+);
