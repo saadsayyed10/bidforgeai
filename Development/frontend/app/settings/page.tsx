@@ -26,8 +26,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { deleteContractorAccountAPI } from "@/api/contractor.api";
-import { deleteOfficerAccountAPI } from "@/api/officer.api";
+import {
+  deleteContractorAccountAPI,
+  resetContractorPasswordAPI,
+} from "@/api/contractor.api";
+import {
+  deleteOfficerAccountAPI,
+  resetOfficerPasswordAPI,
+} from "@/api/officer.api";
 import { toast } from "@/components/ui/toast";
 import {
   AlertDialog,
@@ -134,6 +140,7 @@ const Settings = () => {
   const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
+  const [isReseting, setIsReseting] = useState<boolean>(false);
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -200,6 +207,82 @@ const Settings = () => {
       .map((part) => part[0]?.toUpperCase())
       .join("") || "?";
 
+  const handleResetOfficerPassword = async () => {
+    if (!currentPassword || !newPassword || !confirmNewPassword) {
+      toast.add({
+        type: "error",
+        description: "Please enter all the required fields to change password.",
+      });
+
+      setOpenResetPasswordDialog(false);
+      return;
+    }
+
+    setIsReseting(true);
+    try {
+      await resetOfficerPasswordAPI(currentPassword, newPassword, token!)
+        .then((res) => {
+          toast.add({
+            type: "success",
+            description: res.data.message + ".",
+          });
+
+          setCurrentPassword("");
+          setNewPassword("");
+          setConfirmNewPassword("");
+        })
+        .catch((error) => {
+          toast.add({
+            type: "error",
+            description: error?.response?.data?.error + ".",
+          });
+        });
+    } catch (error: any) {
+      console.log(error.message);
+    } finally {
+      setIsReseting(false);
+      setOpenResetPasswordDialog(false);
+    }
+  };
+
+  const handleResetContractorPassword = async () => {
+    if (!currentPassword || !newPassword || !confirmNewPassword) {
+      toast.add({
+        type: "error",
+        description: "Please enter all the required fields to change password.",
+      });
+
+      setOpenResetPasswordDialog(false);
+      return;
+    }
+
+    setIsReseting(true);
+    try {
+      await resetContractorPasswordAPI(currentPassword, newPassword, token!)
+        .then((res) => {
+          toast.add({
+            type: "success",
+            description: res.data.message + ".",
+          });
+
+          setCurrentPassword("");
+          setNewPassword("");
+          setConfirmNewPassword("");
+        })
+        .catch((error) => {
+          toast.add({
+            type: "error",
+            description: error?.response?.data?.error + ".",
+          });
+        });
+    } catch (error: any) {
+      console.log(error.message);
+    } finally {
+      setOpenResetPasswordDialog(false);
+      setIsReseting(false);
+    }
+  };
+
   const handleDeleteOfficerAccount = async () => {
     if (!token) {
       toast.add({
@@ -233,6 +316,7 @@ const Settings = () => {
     } catch (error: any) {
       console.log(error.message);
     } finally {
+      setOpenDeleteDialog(false);
       setIsDeleting(false);
     }
   };
@@ -270,6 +354,7 @@ const Settings = () => {
     } catch (error: any) {
       console.log(error.message);
     } finally {
+      setOpenDeleteDialog(false);
       setIsDeleting(false);
     }
   };
@@ -586,14 +671,14 @@ const Settings = () => {
               className={
                 "rounded-none bg-neutral-200 hover:bg-neutral-300 text-neutral-800 hover:text-neutral-800 cursor-pointer flex items-center lg:gap-x-2"
               }
-              // disabled={isDeleting}
-              // onClick={
-              //   type === "officer"
-              //     ? handleDeleteOfficerAccount
-              //     : handleDeleteContractorAccount
-              // }
+              disabled={isReseting}
+              onClick={
+                type === "officer"
+                  ? handleResetOfficerPassword
+                  : handleResetContractorPassword
+              }
             >
-              {/* {isDeleting && <Loader2 className="w-4 h-4 animate-spin" />}{" "} */}
+              {isReseting && <Loader2 className="w-4 h-4 animate-spin" />}{" "}
               Change Password
             </AlertDialogAction>
           </AlertDialogFooter>
