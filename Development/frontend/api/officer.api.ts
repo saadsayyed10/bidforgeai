@@ -23,11 +23,15 @@ export const resetOfficerPasswordAPI = async (
   newPassword: string,
   token: string,
 ) => {
-  return axios.put(`${apiUrl}/officer/profile/reset-password`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
+  return axios.put(
+    `${apiUrl}/officer/profile/reset-password`,
+    { password, newPassword },
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     },
-  });
+  );
 };
 
 export const deleteOfficerAccountAPI = async (token: string) => {

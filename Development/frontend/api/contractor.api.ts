@@ -23,6 +23,22 @@ export const fetchContractorAccountAPI = async (token: string) => {
   });
 };
 
+export const resetContractorPasswordAPI = async (
+  password: string,
+  newPassword: string,
+  token: string,
+) => {
+  return axios.put(
+    `${apiUrl}/contractor/profile/reset-password`,
+    { password, newPassword },
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    },
+  );
+};
+
 export const deleteContractorAccountAPI = async (token: string) => {
   return axios.delete(`${apiUrl}/contractor/profile`, {
     headers: {
