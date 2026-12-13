@@ -182,12 +182,16 @@ const SignIn = () => {
             type: "error",
             description: error?.response?.data?.error + ".",
           });
+
+          setPassword("");
         });
     } catch (error: any) {
       toast.add({
         type: "error",
         description: error.message,
       });
+
+      setPassword("");
     } finally {
       setLoading(false);
     }

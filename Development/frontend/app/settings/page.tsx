@@ -13,6 +13,7 @@ import {
   Loader2,
   LogOut,
   Pen,
+  Trash,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
@@ -26,6 +27,19 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { deleteContractorAccountAPI } from "@/api/contractor.api";
+import { deleteOfficerAccountAPI } from "@/api/officer.api";
+import { toast } from "@/components/ui/toast";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 // one label/value row, styled like the auth pages' fields
 const InfoRow = ({
@@ -78,7 +92,7 @@ const PasswordField = ({
 );
 
 const Settings = () => {
-  const { logout } = useAuth();
+  const { token, logout } = useAuth();
   const {
     name,
     email,
@@ -88,13 +102,16 @@ const Settings = () => {
     branch,
     agency,
     verification,
+    type,
     createdAt,
     username,
     reset,
   } = useUser();
 
   const [openEditDialog, setOpenEditDialog] = useState<boolean>(false);
+  const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
+  const [isDeleting, setIsDeleting] = useState<boolean>(false);
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -161,6 +178,80 @@ const Settings = () => {
       .map((part) => part[0]?.toUpperCase())
       .join("") || "?";
 
+  const handleDeleteOfficerAccount = async () => {
+    if (!token) {
+      toast.add({
+        type: "error",
+        description: "You need to be authenticated to delete the account.",
+      });
+
+      return;
+    }
+
+    setIsDeleting(true);
+    try {
+      await deleteOfficerAccountAPI(token!)
+        .then((res) => {
+          toast.add({
+            type: "success",
+            description: res.data.message + ".",
+          });
+
+          reset();
+          logout();
+
+          router.push("/");
+        })
+        .catch((error) => {
+          toast.add({
+            type: "error",
+            description: error?.response?.data?.error + ".",
+          });
+        });
+    } catch (error: any) {
+      console.log(error.message);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  const handleDeleteContractorAccount = async () => {
+    if (!token) {
+      toast.add({
+        type: "error",
+        description: "You need to be authenticated to delete the account.",
+      });
+
+      return;
+    }
+
+    setIsDeleting(true);
+    try {
+      await deleteContractorAccountAPI(token!)
+        .then((res) => {
+          toast.add({
+            type: "success",
+            description: res.data.message + ".",
+          });
+
+          reset();
+          logout();
+
+          router.push("/");
+        })
+        .catch((error) => {
+          toast.add({
+            type: "error",
+            description: error?.response?.data?.error + ".",
+          });
+        });
+    } catch (error: any) {
+      console.log(error.message);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   return (
     <div className="flex justify-center items-center w-full min-h-screen bg-neutral-950 text-neutral-200 flex-col">
       {/* Settings Navbar */}
@@ -208,7 +299,7 @@ const Settings = () => {
             variants={itemVariants}
             className="text-neutral-400 uppercase lg:text-sm text-center lg:text-left tracking-wide"
           >
-            Sovereign Identity Registry — personal terminal
+            Sovereign Identity Registry &amp; personal terminal
           </motion.p>
         </motion.div>
 
@@ -224,21 +315,19 @@ const Settings = () => {
                 <Fingerprint color="lightgray" size={20} />
               </span>
               <div className="flex justify-start items-start w-full flex-col lg:gap-y-1 lg:text-sm">
-                <div className="flex items-center gap-x-3">
-                  <p className="font-medium uppercase tracking-wide text-neutral-200">
-                    Verified Identity
-                  </p>
-                  {verification && (
-                    <span className="flex items-center gap-x-1.5 border border-neutral-400 bg-neutral-950 text-neutral-300 px-2 py-0.5 lg:text-xs uppercase tracking-wide">
-                      <BadgeCheck size={12} />
-                      Verified
-                    </span>
-                  )}
-                </div>
+                <p className="font-medium uppercase tracking-wide text-neutral-200">
+                  {type} Identity
+                </p>
                 <p className="text-neutral-400">
                   The credential tied to this terminal.
                 </p>
               </div>
+              {verification && (
+                <span className="ml-auto shrink-0 flex items-center gap-x-1.5 border border-neutral-400 bg-neutral-950 text-neutral-300 px-2 py-0.5 lg:text-xs uppercase tracking-wide">
+                  <BadgeCheck size={12} />
+                  Verified
+                </span>
+              )}
             </div>
 
             <div className="flex flex-col lg:flex-row justify-start items-start w-full gap-x-6 gap-y-6 lg:px-6 lg:py-6 px-4 py-4">
@@ -263,7 +352,17 @@ const Settings = () => {
                   className="border border-neutral-400 bg-neutral-950 text-neutral-200 lg:px-4 lg:py-1.5 px-3 py-1 cursor-pointer flex items-center gap-x-2 text-sm transition-colors hover:border-neutral-300"
                   onClick={() => setOpenEditDialog(true)}
                 >
-                  <Pen size={14} /> Edit
+                  <Pen size={14} /> Update
+                </motion.button>
+
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="border border-neutral-400 bg-neutral-950 text-red-500 lg:px-4 lg:py-1.5 px-3 py-1 cursor-pointer flex items-center gap-x-2 text-sm transition-colors hover:border-neutral-300"
+                  onClick={() => setOpenDeleteDialog(true)}
+                >
+                  <Trash size={14} color="red" /> Delete
                 </motion.button>
               </div>
 
@@ -371,7 +470,7 @@ const Settings = () => {
           </button>
         </motion.div>
       </motion.div>
-
+      {/* Update user dialog */}
       <Dialog open={openEditDialog} onOpenChange={setOpenEditDialog}>
         <DialogContent className="bg-neutral-950 border border-neutral-600">
           <DialogHeader>
@@ -384,6 +483,45 @@ const Settings = () => {
           </DialogClose>
         </DialogContent>
       </Dialog>
+
+      {/* Delete user dialog */}
+      <AlertDialog open={openDeleteDialog} onOpenChange={setOpenDeleteDialog}>
+        <AlertDialogContent
+          className={"bg-neutral-900 border border-neutral-400 rounded-none"}
+        >
+          <AlertDialogHeader>
+            <AlertDialogTitle className={"text-neutral-200"}>
+              Are you absolutely sure?
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete your
+              account from our servers.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction
+              className={"rounded-none cursor-pointer"}
+              onClick={() => setOpenDeleteDialog(false)}
+            >
+              Cancel
+            </AlertDialogAction>
+            <AlertDialogAction
+              className={
+                "rounded-none bg-red-700 hover:bg-red-800 text-neutral-800 hover:text-neutral-800 cursor-pointer flex items-center lg:gap-x-2"
+              }
+              disabled={isDeleting}
+              onClick={
+                type === "officer"
+                  ? handleDeleteOfficerAccount
+                  : handleDeleteContractorAccount
+              }
+            >
+              {isDeleting && <Loader2 className="w-4 h-4 animate-spin" />}{" "}
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
