@@ -1,6 +1,6 @@
 /* src\types\officer.type.ts */
 
-export interface RegisterOfficerType {
+export type RegisterOfficerType = {
   name: string;
   email: string;
   contact: number;
@@ -9,10 +9,19 @@ export interface RegisterOfficerType {
   branch: string;
   password: string;
   profilePictureUrl?: string;
-}
+};
 
-export interface LoginOfficerType {
+export type LoginOfficerType = {
   email: string;
   username: string;
   password: string;
-}
+};
+
+export type UpdateOfficerType = {
+  name: string;
+  username: string;
+  contact: number;
+  region: string;
+  branch: string;
+  profilePictureUrl: string;
+};

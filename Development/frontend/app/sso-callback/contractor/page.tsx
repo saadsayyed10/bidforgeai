@@ -19,6 +19,7 @@ const SSOCallbackContractor = () => {
     setContact,
     setAgency,
     setProfilePictureUrl,
+    setType,
     setVerification,
     setCreatedAt,
   } = useUser();
@@ -36,19 +37,20 @@ const SSOCallbackContractor = () => {
 
           if (data.verification === false) {
             router.replace("/account-verification");
+          } else {
+            setId(data.id);
+            setName(data.name);
+            setEmail(data.email);
+            setUsername(data.username);
+            setContact(data.contact);
+            setAgency(data.agency);
+            setProfilePictureUrl(data.profilePictureUrl);
+            setType(data.type);
+            setVerification(data.verification);
+            setCreatedAt(data.createdAt);
+
+            router.push("/feed");
           }
-
-          setId(data.id);
-          setName(data.name);
-          setEmail(data.email);
-          setUsername(data.username);
-          setContact(data.contact);
-          setAgency(data.agency);
-          setProfilePictureUrl(data.profilePictureUrl);
-          setVerification(data.verification);
-          setCreatedAt(data.createdAt);
-
-          router.push("/feed");
         })
         .catch((error) => {
           toast.add({

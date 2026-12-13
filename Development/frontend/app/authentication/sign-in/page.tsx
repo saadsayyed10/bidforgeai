@@ -2,7 +2,7 @@
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ShieldCheck, Loader2, Lock, AtSign } from "lucide-react";
+import { ShieldCheck, Loader2, Lock, AtSign, Eye, EyeOff } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -12,13 +12,12 @@ import { useAuth } from "@/hooks/useAuth";
 import { loginContractorAccountAPI } from "@/api/contractor.api";
 
 const SignIn = () => {
-  const { token } = useAuth();
-
   const [cred, setCred] = useState<string>("");
 
   const [email, setEmail] = useState<string>("");
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const { setToken } = useAuth();
 
@@ -236,11 +235,21 @@ const SignIn = () => {
     }
   };
 
-  useEffect(() => {
-    if (token) {
-      router.replace("/feed");
+  // Enter in either field acts like clicking "Sign In" for the active role.
+  // The INPUT check keeps Enter on buttons behaving normally instead.
+  const handleEnterSubmit = (e: React.KeyboardEvent) => {
+    if (e.key !== "Enter") return;
+    if ((e.target as HTMLElement).tagName !== "INPUT") return;
+
+    e.preventDefault();
+    if (loading) return;
+
+    if (activeRole === "officer") {
+      void handleLoginOfficer();
+    } else {
+      void handleLoginContractor();
     }
-  }, [token]);
+  };
 
   return (
     <div className="flex justify-center items-center w-full min-h-screen bg-neutral-950 text-neutral-200 flex-col lg:px-24 lg:py-12 px-4 py-8">
@@ -307,6 +316,7 @@ const SignIn = () => {
             variants={formVariants}
             initial="hidden"
             animate="visible"
+            onKeyDown={handleEnterSubmit}
             className="w-full bg-neutral-800 border border-neutral-400 overflow-hidden"
           >
             {/* Form Fields */}
@@ -334,13 +344,23 @@ const SignIn = () => {
                 </Label>
                 <div className="relative">
                   <Input
-                    type="password"
-                    className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0 pl-10"
+                    type={showPassword ? "text" : "password"}
+                    className="rounded-none bg-neutral-950 border-neutral-400 focus:border-neutral-200 focus:ring-0 pl-10 pr-10"
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                   />
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-500 pointer-events-none" />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-neutral-300 cursor-pointer transition-colors"
+                  >
+                    {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                  </button>
                 </div>
               </div>
 
